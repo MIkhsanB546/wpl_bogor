@@ -6,13 +6,26 @@ use Illuminate\Http\JsonResponse;
 
 class ApiResponse
 {
-    public static function success(mixed $data = null, string $message = 'OK', int $status = 200): JsonResponse
-    {
-        return response()->json([
+    /**
+     * @param  array<string, mixed>  $meta
+     */
+    public static function success(
+        mixed $data = null,
+        string $message = 'OK',
+        int $status = 200,
+        array $meta = [],
+    ): JsonResponse {
+        $payload = [
             'success' => true,
             'message' => $message,
             'data' => $data,
-        ], $status);
+        ];
+
+        if ($meta !== []) {
+            $payload['meta'] = $meta;
+        }
+
+        return response()->json($payload, $status);
     }
 
     /**

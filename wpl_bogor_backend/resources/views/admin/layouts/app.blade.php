@@ -25,13 +25,15 @@
                 <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? $navAktif : $navBiasa }}">
                     Dashboard
                 </a>
+                <a href="{{ route('admin.pemesanan.index') }}" class="{{ request()->routeIs('admin.pemesanan.*') ? $navAktif : $navBiasa }}">
+                    Pemesanan
+                </a>
                 <a href="{{ route('admin.fasilitas.index') }}" class="{{ request()->routeIs('admin.fasilitas.*') ? $navAktif : $navBiasa }}">
                     Fasilitas
                 </a>
                 <a href="{{ route('admin.pengaturan.edit') }}" class="{{ request()->routeIs('admin.pengaturan.*') ? $navAktif : $navBiasa }}">
                     Pengaturan
                 </a>
-                <span class="block cursor-not-allowed rounded-lg px-3 py-2 text-slate-500">Pemesanan (segera)</span>
                 <span class="block cursor-not-allowed rounded-lg px-3 py-2 text-slate-500">Pembayaran (segera)</span>
                 <span class="block cursor-not-allowed rounded-lg px-3 py-2 text-slate-500">Laporan (segera)</span>
             </nav>

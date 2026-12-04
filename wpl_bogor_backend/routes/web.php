@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FasilitasController;
+use App\Http\Controllers\Admin\PemesananController;
 use App\Http\Controllers\Admin\PengaturanController;
 use App\Http\Controllers\Admin\TarifFasilitasController;
 use Illuminate\Support\Facades\Route;
@@ -40,5 +41,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('pengaturan', [PengaturanController::class, 'edit'])->name('pengaturan.edit');
         Route::put('pengaturan', [PengaturanController::class, 'update'])->name('pengaturan.update');
+
+        Route::get('pemesanan', [PemesananController::class, 'index'])->name('pemesanan.index');
+        Route::get('pemesanan/{pemesanan}', [PemesananController::class, 'show'])->name('pemesanan.show');
+        Route::post('pemesanan/{pemesanan}/setujui', [PemesananController::class, 'setujui'])
+            ->name('pemesanan.setujui');
+        Route::post('pemesanan/{pemesanan}/tolak', [PemesananController::class, 'tolak'])
+            ->name('pemesanan.tolak');
     });
 });
