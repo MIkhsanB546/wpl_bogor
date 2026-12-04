@@ -25,7 +25,7 @@ class PengaturanSistemSeeder extends Seeder
             ],
             [
                 'kunci' => PengaturanSistem::KONTAK_INSTAGRAM,
-                'nilai' => '@wplbogor',
+                'nilai' => '@perpusbogor',
                 'keterangan' => 'Akun Instagram resmi WPL Bogor.',
             ],
         ];
