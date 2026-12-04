@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FasilitasController;
+use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\PemesananController;
 use App\Http\Controllers\Admin\PengaturanController;
 use App\Http\Controllers\Admin\TarifFasilitasController;
@@ -54,5 +55,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
             ->name('pemesanan.pembayaran');
         Route::post('pemesanan/{pemesanan}/selesai', [PemesananController::class, 'selesaikan'])
             ->name('pemesanan.selesai');
+
+        Route::get('laporan', [LaporanController::class, 'index'])->name('laporan.index');
+        Route::get('laporan/pdf', [LaporanController::class, 'pdf'])->name('laporan.pdf');
+        Route::get('laporan/excel', [LaporanController::class, 'excel'])->name('laporan.excel');
     });
 });

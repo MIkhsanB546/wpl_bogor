@@ -34,8 +34,9 @@
                 <a href="{{ route('admin.pengaturan.edit') }}" class="{{ request()->routeIs('admin.pengaturan.*') ? $navAktif : $navBiasa }}">
                     Pengaturan
                 </a>
-                <span class="block cursor-not-allowed rounded-lg px-3 py-2 text-slate-500">Pembayaran (segera)</span>
-                <span class="block cursor-not-allowed rounded-lg px-3 py-2 text-slate-500">Laporan (segera)</span>
+                <a href="{{ route('admin.laporan.index') }}" class="{{ request()->routeIs('admin.laporan.*') ? $navAktif : $navBiasa }}">
+                    Laporan
+                </a>
             </nav>
         </aside>
 
