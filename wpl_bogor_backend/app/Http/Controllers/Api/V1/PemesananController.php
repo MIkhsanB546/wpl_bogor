@@ -6,7 +6,9 @@ use App\Enums\StatusPemesanan;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\BatalkanPemesananRequest;
 use App\Http\Requests\Api\BuatPemesananRequest;
+use App\Http\Requests\Api\TolakAlternatifRequest;
 use App\Http\Resources\PemesananResource;
+use App\Models\AlternatifJadwal;
 use App\Models\Pemesanan;
 use App\Services\PemesananService;
 use App\Support\ApiResponse;
@@ -62,9 +64,45 @@ class PemesananController extends Controller
     {
         Gate::authorize('view', $pemesanan);
 
-        $pemesanan->load(['fasilitas', 'riwayat.pengguna']);
+        $pemesanan->load(['fasilitas', 'riwayat.pengguna', 'alternatifJadwal']);
 
         return ApiResponse::success(new PemesananResource($pemesanan));
+    }
+
+    public function terimaAlternatif(
+        Request $request,
+        Pemesanan $pemesanan,
+        AlternatifJadwal $alternatif,
+        PemesananService $service,
+    ): JsonResponse {
+        Gate::authorize('konfirmasiAlternatif', $pemesanan);
+        abort_unless($alternatif->pemesanan_id === $pemesanan->id, 404);
+
+        $pemesanan = $service->terimaAlternatif($pemesanan, $alternatif, $request->user());
+
+        return ApiResponse::success(
+            new PemesananResource($pemesanan),
+            'Alternatif jadwal diterima. Pemesanan menunggu persetujuan admin.',
+        );
+    }
+
+    public function tolakAlternatif(
+        TolakAlternatifRequest $request,
+        Pemesanan $pemesanan,
+        PemesananService $service,
+    ): JsonResponse {
+        Gate::authorize('konfirmasiAlternatif', $pemesanan);
+
+        $pemesanan = $service->tolakSemuaAlternatif(
+            $pemesanan,
+            $request->user(),
+            $request->validated('alasan'),
+        );
+
+        return ApiResponse::success(
+            new PemesananResource($pemesanan),
+            'Semua alternatif jadwal ditolak. Pemesanan menunggu persetujuan admin.',
+        );
     }
 
     public function batalkan(

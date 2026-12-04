@@ -2,7 +2,6 @@
 
 namespace App\Policies;
 
-use App\Enums\StatusPemesanan;
 use App\Models\Pemesanan;
 use App\Models\User;
 
@@ -16,18 +15,30 @@ class PemesananPolicy
     public function batalkan(User $user, Pemesanan $pemesanan): bool
     {
         return $user->id === $pemesanan->pengguna_id
-            && $pemesanan->status === StatusPemesanan::MenungguPersetujuan;
+            && (bool) $pemesanan->status?->bisaDibatalkan();
     }
 
     public function setujui(User $user, Pemesanan $pemesanan): bool
     {
         return $this->admin($user)
-            && $pemesanan->status === StatusPemesanan::MenungguPersetujuan;
+            && (bool) $pemesanan->status?->bisaDisetujui();
     }
 
     public function tolak(User $user, Pemesanan $pemesanan): bool
     {
         return $this->setujui($user, $pemesanan);
+    }
+
+    public function tawarkanAlternatif(User $user, Pemesanan $pemesanan): bool
+    {
+        return $this->admin($user)
+            && (bool) $pemesanan->status?->bisaDitawariAlternatif();
+    }
+
+    public function konfirmasiAlternatif(User $user, Pemesanan $pemesanan): bool
+    {
+        return $user->id === $pemesanan->pengguna_id
+            && (bool) $pemesanan->status?->bisaKonfirmasiAlternatif();
     }
 
     private function admin(User $user): bool

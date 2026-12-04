@@ -26,5 +26,7 @@ Route::prefix('v1')->group(function () {
         Route::post('/pemesanan', [PemesananController::class, 'store']);
         Route::get('/pemesanan/{pemesanan}', [PemesananController::class, 'show']);
         Route::post('/pemesanan/{pemesanan}/batalkan', [PemesananController::class, 'batalkan']);
+        Route::post('/pemesanan/{pemesanan}/alternatif/{alternatif}/terima', [PemesananController::class, 'terimaAlternatif']);
+        Route::post('/pemesanan/{pemesanan}/alternatif/tolak', [PemesananController::class, 'tolakAlternatif']);
     });
 });

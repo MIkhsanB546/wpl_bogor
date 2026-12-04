@@ -48,5 +48,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             ->name('pemesanan.setujui');
         Route::post('pemesanan/{pemesanan}/tolak', [PemesananController::class, 'tolak'])
             ->name('pemesanan.tolak');
+        Route::post('pemesanan/{pemesanan}/alternatif', [PemesananController::class, 'tawarkanAlternatif'])
+            ->name('pemesanan.alternatif');
     });
 });

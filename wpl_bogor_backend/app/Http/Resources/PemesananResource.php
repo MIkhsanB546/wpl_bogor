@@ -40,6 +40,10 @@ class PemesananResource extends JsonResource
                 'riwayat',
                 fn () => RiwayatPemesananResource::collection($this->riwayat),
             ),
+            'alternatif_jadwal' => $this->whenLoaded(
+                'alternatifJadwal',
+                fn () => AlternatifJadwalResource::collection($this->alternatifJadwal),
+            ),
             'dibuat_pada' => $this->created_at?->toIso8601String(),
             'diperbarui_pada' => $this->updated_at?->toIso8601String(),
         ];

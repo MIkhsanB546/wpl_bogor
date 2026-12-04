@@ -105,6 +105,35 @@
             </div>
 
             <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-base font-semibold">Alternatif Jadwal</h2>
+                    @if ($pemesanan->status === \App\Enums\StatusPemesanan::MenungguKonfirmasiAlternatif)
+                        <span class="text-xs font-medium text-amber-600">Menunggu konfirmasi pengunjung</span>
+                    @endif
+                </div>
+
+                @if ($pemesanan->alternatifJadwal->isEmpty())
+                    <p class="mt-3 text-sm text-slate-500">Belum ada alternatif jadwal.</p>
+                @else
+                    <ul class="mt-4 divide-y divide-slate-100">
+                        @foreach ($pemesanan->alternatifJadwal as $alternatif)
+                            <li class="flex items-center justify-between gap-3 py-2.5">
+                                <div>
+                                    <p class="text-sm font-medium text-slate-800">
+                                        {{ $alternatif->tanggal?->format('d M Y') }}
+                                    </p>
+                                    @if ($alternatif->catatan)
+                                        <p class="text-xs text-slate-500">{{ $alternatif->catatan }}</p>
+                                    @endif
+                                </div>
+                                @include('admin.pemesanan._status_alternatif', ['status' => $alternatif->status])
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+            </div>
+
+            <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
                 <h2 class="text-base font-semibold">Riwayat</h2>
                 <ol class="mt-4 space-y-4">
                     @forelse ($pemesanan->riwayat as $riwayat)
@@ -128,9 +157,16 @@
                                 @if ($riwayat->catatan)
                                     <p class="mt-1 text-sm text-slate-600">{{ $riwayat->catatan }}</p>
                                 @endif
-                                @if ($riwayat->tanggal_baru)
+                                @if ($riwayat->tanggal_lama || $riwayat->tanggal_baru)
                                     <p class="mt-1 text-xs text-slate-500">
-                                        Tanggal: {{ $riwayat->tanggal_baru->format('d M Y') }}
+                                        @if ($riwayat->tanggal_lama && $riwayat->tanggal_baru)
+                                            Tanggal: {{ $riwayat->tanggal_lama->format('d M Y') }}
+                                            &rarr; {{ $riwayat->tanggal_baru->format('d M Y') }}
+                                        @elseif ($riwayat->tanggal_baru)
+                                            Tanggal alternatif: {{ $riwayat->tanggal_baru->format('d M Y') }}
+                                        @else
+                                            Tanggal diajukan: {{ $riwayat->tanggal_lama->format('d M Y') }}
+                                        @endif
                                     </p>
                                 @endif
                             </div>
@@ -164,6 +200,42 @@
                     </div>
                 </dl>
             </div>
+
+            @if ($pemesanan->status === \App\Enums\StatusPemesanan::MenungguPersetujuan)
+                <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+                    <h2 class="text-base font-semibold">Tawarkan Alternatif Jadwal</h2>
+                    <p class="mt-1 text-xs leading-5 text-slate-500">
+                        Pengunjung harus menerima salah satu tanggal sebelum pemesanan dapat disetujui.
+                    </p>
+                    <form method="POST" action="{{ route('admin.pemesanan.alternatif', $pemesanan) }}" class="mt-4">
+                        @csrf
+                        <div id="daftar-tanggal" class="space-y-2">
+                            <input
+                                type="date"
+                                name="tanggal[]"
+                                required
+                                min="{{ now()->toDateString() }}"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none"
+                            >
+                        </div>
+                        <button type="button" onclick="tambahTanggalAlternatif()" class="mt-2 text-xs font-medium text-slate-600 hover:text-slate-900">
+                            + Tambah tanggal
+                        </button>
+                        <label for="catatan_alternatif" class="mt-3 mb-1 block text-sm font-medium text-slate-700">
+                            Catatan (opsional)
+                        </label>
+                        <textarea
+                            id="catatan_alternatif"
+                            name="catatan"
+                            rows="2"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none"
+                        ></textarea>
+                        <button type="submit" class="mt-3 w-full rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">
+                            Tawarkan Alternatif
+                        </button>
+                    </form>
+                </div>
+            @endif
 
             @if ($pemesanan->status === \App\Enums\StatusPemesanan::MenungguPersetujuan)
                 <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
@@ -207,4 +279,22 @@
             @endif
         </div>
     </div>
+
+    <script>
+        function tambahTanggalAlternatif() {
+            const wadah = document.getElementById('daftar-tanggal');
+
+            if (! wadah) {
+                return;
+            }
+
+            const input = document.createElement('input');
+            input.type = 'date';
+            input.name = 'tanggal[]';
+            input.required = true;
+            input.min = '{{ now()->toDateString() }}';
+            input.className = 'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none';
+            wadah.appendChild(input);
+        }
+    </script>
 @endsection

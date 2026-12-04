@@ -25,11 +25,24 @@ enum StatusPemesanan: string
 
     public function bisaDibatalkan(): bool
     {
-        return $this === self::MenungguPersetujuan;
+        return in_array($this, [
+            self::MenungguPersetujuan,
+            self::MenungguKonfirmasiAlternatif,
+        ], true);
     }
 
     public function bisaDisetujui(): bool
     {
         return $this === self::MenungguPersetujuan;
+    }
+
+    public function bisaDitawariAlternatif(): bool
+    {
+        return $this === self::MenungguPersetujuan;
+    }
+
+    public function bisaKonfirmasiAlternatif(): bool
+    {
+        return $this === self::MenungguKonfirmasiAlternatif;
     }
 }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\StatusPemesanan;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\SetujuiPemesananRequest;
+use App\Http\Requests\Admin\TawarkanAlternatifRequest;
 use App\Http\Requests\Admin\TolakPemesananRequest;
 use App\Models\Pemesanan;
 use App\Services\PemesananService;
@@ -44,9 +45,26 @@ class PemesananController extends Controller
 
     public function show(Pemesanan $pemesanan): View
     {
-        $pemesanan->load(['pengguna', 'fasilitas', 'riwayat.pengguna']);
+        $pemesanan->load(['pengguna', 'fasilitas', 'riwayat.pengguna', 'alternatifJadwal']);
 
         return view('admin.pemesanan.show', compact('pemesanan'));
+    }
+
+    public function tawarkanAlternatif(
+        TawarkanAlternatifRequest $request,
+        Pemesanan $pemesanan,
+        PemesananService $service,
+    ): RedirectResponse {
+        Gate::authorize('tawarkanAlternatif', $pemesanan);
+
+        $service->tawarkanAlternatif(
+            $pemesanan,
+            $request->user(),
+            $request->validated('tanggal'),
+            $request->validated('catatan'),
+        );
+
+        return back()->with('status', 'Alternatif jadwal berhasil ditawarkan.');
     }
 
     public function setujui(

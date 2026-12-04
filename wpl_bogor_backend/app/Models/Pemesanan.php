@@ -78,4 +78,11 @@ class Pemesanan extends Model
             ->orderBy('created_at')
             ->orderBy('id');
     }
+
+    public function alternatifJadwal(): HasMany
+    {
+        return $this->hasMany(AlternatifJadwal::class)
+            ->orderBy('tanggal')
+            ->orderBy('id');
+    }
 }

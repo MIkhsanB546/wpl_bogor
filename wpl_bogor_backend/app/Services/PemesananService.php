@@ -2,13 +2,16 @@
 
 namespace App\Services;
 
+use App\Enums\StatusAlternatif;
 use App\Enums\StatusPembayaran;
 use App\Enums\StatusPemesanan;
+use App\Models\AlternatifJadwal;
 use App\Models\Fasilitas;
 use App\Models\Pemesanan;
 use App\Models\RiwayatPemesanan;
 use App\Models\TarifFasilitas;
 use App\Models\User;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -93,6 +96,13 @@ class PemesananService
             $pemesanan->status = StatusPemesanan::Dibatalkan;
             $pemesanan->save();
 
+            $pemesanan->alternatifJadwal()
+                ->where('status', StatusAlternatif::Ditawarkan->value)
+                ->update([
+                    'status' => StatusAlternatif::Ditolak->value,
+                    'dijawab_pada' => now(),
+                ]);
+
             $this->catatRiwayat(
                 $pemesanan,
                 $pengguna,
@@ -101,7 +111,7 @@ class PemesananService
                 $alasan ?: 'Dibatalkan oleh pengunjung.',
             );
 
-            return $pemesanan->load(['fasilitas', 'riwayat.pengguna']);
+            return $pemesanan->load(['fasilitas', 'riwayat.pengguna', 'alternatifJadwal']);
         });
     }
 
@@ -118,6 +128,181 @@ class PemesananService
     public function tolak(Pemesanan $pemesanan, User $admin, string $alasan): Pemesanan
     {
         return $this->ubahStatus($pemesanan, $admin, StatusPemesanan::Ditolak, $alasan);
+    }
+
+    /**
+     * @param  array<int, string>  $tanggal
+     */
+    public function tawarkanAlternatif(
+        Pemesanan $pemesanan,
+        User $admin,
+        array $tanggal,
+        ?string $catatan = null,
+    ): Pemesanan {
+        return DB::transaction(function () use ($pemesanan, $admin, $tanggal, $catatan) {
+            $pemesanan = $this->kunciPemesanan($pemesanan);
+
+            if (! $pemesanan->status?->bisaDitawariAlternatif()) {
+                throw ValidationException::withMessages([
+                    'status' => 'Alternatif jadwal hanya dapat ditawarkan pada pemesanan yang menunggu persetujuan.',
+                ]);
+            }
+
+            $daftarTanggal = collect($tanggal)
+                ->map(fn (string $item): string => Carbon::parse($item)->toDateString())
+                ->unique()
+                ->values();
+
+            foreach ($daftarTanggal as $item) {
+                $alternatif = $pemesanan->alternatifJadwal()
+                    ->whereDate('tanggal', $item)
+                    ->first();
+
+                if ($alternatif) {
+                    $alternatif->update([
+                        'status' => StatusAlternatif::Ditawarkan,
+                        'catatan' => $catatan,
+                        'dijawab_pada' => null,
+                    ]);
+
+                    continue;
+                }
+
+                $pemesanan->alternatifJadwal()->create([
+                    'tanggal' => $item,
+                    'status' => StatusAlternatif::Ditawarkan,
+                    'catatan' => $catatan,
+                ]);
+            }
+
+            $teks = 'Admin menawarkan tanggal alternatif: '
+                .$daftarTanggal
+                    ->map(fn (string $item): string => Carbon::parse($item)->translatedFormat('d M Y'))
+                    ->join(', ')
+                .'.';
+
+            if ($catatan) {
+                $teks .= ' '.$catatan;
+            }
+
+            $statusLama = $pemesanan->status;
+            $pemesanan->status = StatusPemesanan::MenungguKonfirmasiAlternatif;
+            $pemesanan->save();
+
+            $this->catatRiwayat(
+                $pemesanan,
+                $admin,
+                $statusLama,
+                StatusPemesanan::MenungguKonfirmasiAlternatif,
+                $teks,
+                $pemesanan->tanggal_kunjungan?->toDateString(),
+                null,
+            );
+
+            return $pemesanan->load(['fasilitas', 'riwayat.pengguna', 'alternatifJadwal']);
+        });
+    }
+
+    public function terimaAlternatif(
+        Pemesanan $pemesanan,
+        AlternatifJadwal $alternatif,
+        User $pengguna,
+    ): Pemesanan {
+        return DB::transaction(function () use ($pemesanan, $alternatif, $pengguna) {
+            $pemesanan = $this->kunciPemesanan($pemesanan);
+
+            if (! $pemesanan->status?->bisaKonfirmasiAlternatif()) {
+                throw ValidationException::withMessages([
+                    'status' => 'Pemesanan tidak sedang menunggu konfirmasi alternatif.',
+                ]);
+            }
+
+            if (
+                $alternatif->pemesanan_id !== $pemesanan->id
+                || $alternatif->status !== StatusAlternatif::Ditawarkan
+            ) {
+                throw ValidationException::withMessages([
+                    'alternatif' => 'Alternatif jadwal tidak valid atau sudah dijawab.',
+                ]);
+            }
+
+            $tanggalLama = $pemesanan->tanggal_kunjungan?->toDateString();
+
+            $pemesanan->alternatifJadwal()
+                ->whereKey($alternatif->id)
+                ->update([
+                    'status' => StatusAlternatif::Diterima->value,
+                    'dijawab_pada' => now(),
+                ]);
+
+            $pemesanan->alternatifJadwal()
+                ->whereKeyNot($alternatif->id)
+                ->where('status', StatusAlternatif::Ditawarkan->value)
+                ->update([
+                    'status' => StatusAlternatif::Ditolak->value,
+                    'dijawab_pada' => now(),
+                ]);
+
+            $pemesanan->tanggal_kunjungan = $alternatif->tanggal;
+            $pemesanan->status = StatusPemesanan::MenungguPersetujuan;
+            $pemesanan->save();
+
+            $this->catatRiwayat(
+                $pemesanan,
+                $pengguna,
+                StatusPemesanan::MenungguKonfirmasiAlternatif,
+                StatusPemesanan::MenungguPersetujuan,
+                'Pengunjung menerima alternatif jadwal.',
+                $tanggalLama,
+                $alternatif->tanggal->toDateString(),
+            );
+
+            return $pemesanan->load(['fasilitas', 'riwayat.pengguna', 'alternatifJadwal']);
+        });
+    }
+
+    public function tolakSemuaAlternatif(
+        Pemesanan $pemesanan,
+        User $pengguna,
+        ?string $alasan = null,
+    ): Pemesanan {
+        return DB::transaction(function () use ($pemesanan, $pengguna, $alasan) {
+            $pemesanan = $this->kunciPemesanan($pemesanan);
+
+            if (! $pemesanan->status?->bisaKonfirmasiAlternatif()) {
+                throw ValidationException::withMessages([
+                    'status' => 'Pemesanan tidak sedang menunggu konfirmasi alternatif.',
+                ]);
+            }
+
+            $pemesanan->alternatifJadwal()
+                ->where('status', StatusAlternatif::Ditawarkan->value)
+                ->update([
+                    'status' => StatusAlternatif::Ditolak->value,
+                    'dijawab_pada' => now(),
+                ]);
+
+            $pemesanan->status = StatusPemesanan::MenungguPersetujuan;
+            $pemesanan->save();
+
+            $catatan = 'Pengunjung menolak semua alternatif jadwal.';
+
+            if ($alasan) {
+                $catatan .= ' Alasan: '.$alasan;
+            }
+
+            $this->catatRiwayat(
+                $pemesanan,
+                $pengguna,
+                StatusPemesanan::MenungguKonfirmasiAlternatif,
+                StatusPemesanan::MenungguPersetujuan,
+                $catatan,
+                $pemesanan->tanggal_kunjungan?->toDateString(),
+                null,
+            );
+
+            return $pemesanan->load(['fasilitas', 'riwayat.pengguna', 'alternatifJadwal']);
+        });
     }
 
     private function ubahStatus(
