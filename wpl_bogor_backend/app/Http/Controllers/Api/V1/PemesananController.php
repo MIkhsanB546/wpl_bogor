@@ -64,7 +64,12 @@ class PemesananController extends Controller
     {
         Gate::authorize('view', $pemesanan);
 
-        $pemesanan->load(['fasilitas', 'riwayat.pengguna', 'alternatifJadwal']);
+        $pemesanan->load([
+            'fasilitas',
+            'riwayat.pengguna',
+            'alternatifJadwal',
+            'pembayaran.dicatatOleh',
+        ]);
 
         return ApiResponse::success(new PemesananResource($pemesanan));
     }

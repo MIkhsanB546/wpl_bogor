@@ -77,7 +77,7 @@ class PemesananService
                 $pemesanan->tanggal_kunjungan?->toDateString(),
             );
 
-            return $pemesanan->load(['fasilitas', 'riwayat.pengguna']);
+            return $pemesanan->load(['fasilitas', 'riwayat.pengguna', 'pembayaran']);
         });
     }
 
@@ -111,18 +111,142 @@ class PemesananService
                 $alasan ?: 'Dibatalkan oleh pengunjung.',
             );
 
-            return $pemesanan->load(['fasilitas', 'riwayat.pengguna', 'alternatifJadwal']);
+            return $pemesanan->load(['fasilitas', 'riwayat.pengguna', 'alternatifJadwal', 'pembayaran']);
         });
     }
 
     public function setujui(Pemesanan $pemesanan, User $admin, ?string $catatan = null): Pemesanan
     {
-        return $this->ubahStatus(
-            $pemesanan,
-            $admin,
-            StatusPemesanan::Disetujui,
-            $catatan ?: 'Pemesanan disetujui oleh admin.',
-        );
+        return DB::transaction(function () use ($pemesanan, $admin, $catatan) {
+            $pemesanan = $this->kunciPemesanan($pemesanan);
+
+            if (! $pemesanan->status?->bisaDisetujui()) {
+                throw ValidationException::withMessages([
+                    'status' => 'Status pemesanan tidak dapat diubah.',
+                ]);
+            }
+
+            $catatanRiwayat = $catatan ?: 'Pemesanan disetujui oleh admin.';
+            $statusPembayaranLama = $pemesanan->status_pembayaran;
+            $statusPembayaranBaru = $statusPembayaranLama;
+
+            if (
+                (int) $pemesanan->total_harga === 0
+                && $pemesanan->status_pembayaran === StatusPembayaran::BelumDibayar
+            ) {
+                $pemesanan->status_pembayaran = StatusPembayaran::Lunas;
+                $statusPembayaranBaru = StatusPembayaran::Lunas;
+                $catatanRiwayat .= ' Tidak ada biaya; status pembayaran ditandai lunas otomatis.';
+            }
+
+            $statusLama = $pemesanan->status;
+            $pemesanan->status = StatusPemesanan::Disetujui;
+            $pemesanan->save();
+
+            $this->catatRiwayat(
+                $pemesanan,
+                $admin,
+                $statusLama,
+                StatusPemesanan::Disetujui,
+                $catatanRiwayat,
+                null,
+                null,
+                $statusPembayaranLama,
+                $statusPembayaranBaru,
+            );
+
+            return $pemesanan->load(['fasilitas', 'riwayat.pengguna', 'alternatifJadwal', 'pembayaran']);
+        });
+    }
+
+    public function catatPembayaran(Pemesanan $pemesanan, User $admin, ?string $catatan = null): Pemesanan
+    {
+        return DB::transaction(function () use ($pemesanan, $admin, $catatan) {
+            $pemesanan = $this->kunciPemesanan($pemesanan);
+
+            if ($pemesanan->status !== StatusPemesanan::Disetujui) {
+                throw ValidationException::withMessages([
+                    'status' => 'Pembayaran hanya dapat dicatat setelah pemesanan disetujui.',
+                ]);
+            }
+
+            if ($pemesanan->status_pembayaran === StatusPembayaran::Lunas) {
+                throw ValidationException::withMessages([
+                    'status_pembayaran' => 'Pemesanan ini sudah lunas.',
+                ]);
+            }
+
+            if ((int) $pemesanan->total_harga <= 0) {
+                throw ValidationException::withMessages([
+                    'total_harga' => 'Pemesanan tanpa biaya tidak memerlukan pembayaran.',
+                ]);
+            }
+
+            if (now()->toDateString() > $pemesanan->tanggal_kunjungan?->toDateString()) {
+                throw ValidationException::withMessages([
+                    'tanggal_kunjungan' => 'Pembayaran tidak dapat dicatat setelah tanggal kunjungan.',
+                ]);
+            }
+
+            $pemesanan->pembayaran()->create([
+                'jumlah' => $pemesanan->total_harga,
+                'metode' => 'tunai',
+                'dicatat_oleh' => $admin->id,
+                'dibayar_pada' => now(),
+                'catatan' => $catatan,
+            ]);
+
+            $pemesanan->status_pembayaran = StatusPembayaran::Lunas;
+            $pemesanan->save();
+
+            $this->catatRiwayat(
+                $pemesanan,
+                $admin,
+                StatusPemesanan::Disetujui,
+                StatusPemesanan::Disetujui,
+                'Pembayaran tunai dicatat admin sebesar Rp '
+                    .number_format($pemesanan->total_harga, 0, ',', '.')
+                    .'.',
+                null,
+                null,
+                StatusPembayaran::BelumDibayar,
+                StatusPembayaran::Lunas,
+            );
+
+            return $pemesanan->load(['fasilitas', 'riwayat.pengguna', 'alternatifJadwal', 'pembayaran']);
+        });
+    }
+
+    public function selesaikan(Pemesanan $pemesanan, User $admin, ?string $catatan = null): Pemesanan
+    {
+        return DB::transaction(function () use ($pemesanan, $admin, $catatan) {
+            $pemesanan = $this->kunciPemesanan($pemesanan);
+
+            if ($pemesanan->status !== StatusPemesanan::Disetujui) {
+                throw ValidationException::withMessages([
+                    'status' => 'Hanya pemesanan yang disetujui yang dapat diselesaikan.',
+                ]);
+            }
+
+            if (now()->toDateString() < $pemesanan->tanggal_kunjungan?->toDateString()) {
+                throw ValidationException::withMessages([
+                    'tanggal_kunjungan' => 'Pemesanan baru dapat diselesaikan pada atau setelah tanggal kunjungan.',
+                ]);
+            }
+
+            $pemesanan->status = StatusPemesanan::Selesai;
+            $pemesanan->save();
+
+            $this->catatRiwayat(
+                $pemesanan,
+                $admin,
+                StatusPemesanan::Disetujui,
+                StatusPemesanan::Selesai,
+                $catatan ?: 'Kunjungan ditandai selesai oleh admin.',
+            );
+
+            return $pemesanan->load(['fasilitas', 'riwayat.pengguna', 'alternatifJadwal', 'pembayaran']);
+        });
     }
 
     public function tolak(Pemesanan $pemesanan, User $admin, string $alasan): Pemesanan
@@ -199,7 +323,7 @@ class PemesananService
                 null,
             );
 
-            return $pemesanan->load(['fasilitas', 'riwayat.pengguna', 'alternatifJadwal']);
+            return $pemesanan->load(['fasilitas', 'riwayat.pengguna', 'alternatifJadwal', 'pembayaran']);
         });
     }
 
@@ -257,7 +381,7 @@ class PemesananService
                 $alternatif->tanggal->toDateString(),
             );
 
-            return $pemesanan->load(['fasilitas', 'riwayat.pengguna', 'alternatifJadwal']);
+            return $pemesanan->load(['fasilitas', 'riwayat.pengguna', 'alternatifJadwal', 'pembayaran']);
         });
     }
 
@@ -301,7 +425,7 @@ class PemesananService
                 null,
             );
 
-            return $pemesanan->load(['fasilitas', 'riwayat.pengguna', 'alternatifJadwal']);
+            return $pemesanan->load(['fasilitas', 'riwayat.pengguna', 'alternatifJadwal', 'pembayaran']);
         });
     }
 
@@ -326,7 +450,7 @@ class PemesananService
 
             $this->catatRiwayat($pemesanan, $oleh, $statusLama, $statusBaru, $catatan);
 
-            return $pemesanan->load(['fasilitas', 'riwayat.pengguna']);
+            return $pemesanan->load(['fasilitas', 'riwayat.pengguna', 'pembayaran']);
         });
     }
 
@@ -412,11 +536,15 @@ class PemesananService
         ?string $catatan = null,
         ?string $tanggalLama = null,
         ?string $tanggalBaru = null,
+        ?StatusPembayaran $statusPembayaranLama = null,
+        ?StatusPembayaran $statusPembayaranBaru = null,
     ): RiwayatPemesanan {
         return $pemesanan->riwayat()->create([
             'pengguna_id' => $oleh?->id,
             'status_lama' => $statusLama,
             'status_baru' => $statusBaru,
+            'status_pembayaran_lama' => $statusPembayaranLama,
+            'status_pembayaran_baru' => $statusPembayaranBaru,
             'tanggal_lama' => $tanggalLama,
             'tanggal_baru' => $tanggalBaru,
             'catatan' => $catatan,

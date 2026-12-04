@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\StatusPemesanan;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\CatatPembayaranRequest;
+use App\Http\Requests\Admin\SelesaikanPemesananRequest;
 use App\Http\Requests\Admin\SetujuiPemesananRequest;
 use App\Http\Requests\Admin\TawarkanAlternatifRequest;
 use App\Http\Requests\Admin\TolakPemesananRequest;
@@ -18,7 +20,7 @@ class PemesananController extends Controller
 {
     public function index(Request $request): View
     {
-        $query = Pemesanan::query()->with('pengguna')->latest();
+        $query = Pemesanan::query()->with(['pengguna', 'pembayaran'])->latest();
 
         $status = StatusPemesanan::tryFrom((string) $request->query('status', ''));
 
@@ -45,7 +47,13 @@ class PemesananController extends Controller
 
     public function show(Pemesanan $pemesanan): View
     {
-        $pemesanan->load(['pengguna', 'fasilitas', 'riwayat.pengguna', 'alternatifJadwal']);
+        $pemesanan->load([
+            'pengguna',
+            'fasilitas',
+            'riwayat.pengguna',
+            'alternatifJadwal',
+            'pembayaran.dicatatOleh',
+        ]);
 
         return view('admin.pemesanan.show', compact('pemesanan'));
     }
@@ -65,6 +73,30 @@ class PemesananController extends Controller
         );
 
         return back()->with('status', 'Alternatif jadwal berhasil ditawarkan.');
+    }
+
+    public function catatPembayaran(
+        CatatPembayaranRequest $request,
+        Pemesanan $pemesanan,
+        PemesananService $service,
+    ): RedirectResponse {
+        Gate::authorize('catatPembayaran', $pemesanan);
+
+        $service->catatPembayaran($pemesanan, $request->user(), $request->validated('catatan'));
+
+        return back()->with('status', 'Pembayaran berhasil dicatat. Pemesanan telah lunas.');
+    }
+
+    public function selesaikan(
+        SelesaikanPemesananRequest $request,
+        Pemesanan $pemesanan,
+        PemesananService $service,
+    ): RedirectResponse {
+        Gate::authorize('selesaikan', $pemesanan);
+
+        $service->selesaikan($pemesanan, $request->user(), $request->validated('catatan'));
+
+        return back()->with('status', 'Kunjungan berhasil ditandai selesai.');
     }
 
     public function setujui(

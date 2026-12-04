@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 #[Fillable([
     'pengguna_id',
@@ -84,5 +85,10 @@ class Pemesanan extends Model
         return $this->hasMany(AlternatifJadwal::class)
             ->orderBy('tanggal')
             ->orderBy('id');
+    }
+
+    public function pembayaran(): HasOne
+    {
+        return $this->hasOne(Pembayaran::class);
     }
 }

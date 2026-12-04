@@ -141,13 +141,24 @@
                             <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-slate-400"></span>
                             <div>
                                 <p class="text-sm font-medium text-slate-800">
-                                    {{ $riwayat->status_baru?->label() }}
-                                    @if ($riwayat->status_lama)
-                                        <span class="font-normal text-slate-400">
-                                            (dari {{ $riwayat->status_lama->label() }})
-                                        </span>
+                                    @if ($riwayat->status_lama && $riwayat->status_lama !== $riwayat->status_baru)
+                                        {{ $riwayat->status_lama->label() }}
+                                        &rarr; {{ $riwayat->status_baru?->label() }}
+                                    @else
+                                        {{ $riwayat->status_baru?->label() }}
                                     @endif
                                 </p>
+                                @if ($riwayat->status_pembayaran_baru)
+                                    <p class="mt-0.5 text-xs text-slate-500">
+                                        Pembayaran:
+                                        @if ($riwayat->status_pembayaran_lama && $riwayat->status_pembayaran_lama !== $riwayat->status_pembayaran_baru)
+                                            {{ $riwayat->status_pembayaran_lama->label() }}
+                                            &rarr; {{ $riwayat->status_pembayaran_baru->label() }}
+                                        @else
+                                            {{ $riwayat->status_pembayaran_baru->label() }}
+                                        @endif
+                                    </p>
+                                @endif
                                 <p class="text-xs text-slate-500">
                                     {{ $riwayat->created_at?->format('d M Y H:i') }}
                                     @if ($riwayat->pengguna)
@@ -200,6 +211,113 @@
                     </div>
                 </dl>
             </div>
+
+            <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-base font-semibold">Pembayaran</h2>
+                    @include('admin.pemesanan._status_pembayaran', ['status' => $pemesanan->status_pembayaran])
+                </div>
+
+                <dl class="mt-4 space-y-2 text-sm">
+                    <div class="flex items-center justify-between">
+                        <dt class="text-slate-500">Total tagihan</dt>
+                        <dd class="font-semibold text-slate-900">
+                            Rp {{ number_format($pemesanan->total_harga, 0, ',', '.') }}
+                        </dd>
+                    </div>
+
+                    @if ($pemesanan->pembayaran)
+                        <div class="flex items-center justify-between">
+                            <dt class="text-slate-500">Jumlah dibayar</dt>
+                            <dd class="text-slate-800">
+                                Rp {{ number_format($pemesanan->pembayaran->jumlah, 0, ',', '.') }}
+                            </dd>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <dt class="text-slate-500">Metode</dt>
+                            <dd class="text-slate-800">Tunai</dd>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <dt class="text-slate-500">Dibayar pada</dt>
+                            <dd class="text-slate-800">
+                                {{ $pemesanan->pembayaran->dibayar_pada?->format('d M Y H:i') }}
+                            </dd>
+                        </div>
+                        @if ($pemesanan->pembayaran->dicatatOleh)
+                            <div class="flex items-center justify-between">
+                                <dt class="text-slate-500">Dicatat oleh</dt>
+                                <dd class="text-slate-800">{{ $pemesanan->pembayaran->dicatatOleh->nama }}</dd>
+                            </div>
+                        @endif
+                        @if ($pemesanan->pembayaran->catatan)
+                            <p class="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600">
+                                {{ $pemesanan->pembayaran->catatan }}
+                            </p>
+                        @endif
+                    @endif
+                </dl>
+
+                @can('catatPembayaran', $pemesanan)
+                    <form method="POST" action="{{ route('admin.pemesanan.pembayaran', $pemesanan) }}" class="mt-4 border-t border-slate-100 pt-4">
+                        @csrf
+                        <label for="catatan_pembayaran" class="mb-1 block text-sm font-medium text-slate-700">
+                            Catatan (opsional)
+                        </label>
+                        <textarea
+                            id="catatan_pembayaran"
+                            name="catatan"
+                            rows="2"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none"
+                        ></textarea>
+                        <button type="submit" class="mt-3 w-full rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
+                            Catat Pembayaran Lunas
+                        </button>
+                    </form>
+                @endcan
+
+                @if (
+                    $pemesanan->status === \App\Enums\StatusPemesanan::Disetujui
+                    && $pemesanan->status_pembayaran === \App\Enums\StatusPembayaran::BelumDibayar
+                    && (int) $pemesanan->total_harga > 0
+                    && now()->toDateString() > $pemesanan->tanggal_kunjungan?->toDateString()
+                )
+                    <p class="mt-3 rounded-lg bg-rose-50 px-3 py-2 text-xs text-rose-700">
+                        Batas pencatatan pembayaran sudah lewat. Hubungi admin lain atau periksa kebijakan pembayaran.
+                    </p>
+                @endif
+            </div>
+
+            @if ($pemesanan->status === \App\Enums\StatusPemesanan::Disetujui)
+                <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+                    <h2 class="text-base font-semibold">Selesaikan Kunjungan</h2>
+
+                    @can('selesaikan', $pemesanan)
+                        <p class="mt-1 text-xs leading-5 text-slate-500">
+                            Tandai selesai setelah kunjungan kelompok berlangsung.
+                        </p>
+                        <form method="POST" action="{{ route('admin.pemesanan.selesai', $pemesanan) }}" class="mt-4">
+                            @csrf
+                            <label for="catatan_selesai" class="mb-1 block text-sm font-medium text-slate-700">
+                                Catatan (opsional)
+                            </label>
+                            <textarea
+                                id="catatan_selesai"
+                                name="catatan"
+                                rows="2"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none"
+                            ></textarea>
+                            <button type="submit" class="mt-3 w-full rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700">
+                                Tandai Selesai
+                            </button>
+                        </form>
+                    @else
+                        <p class="mt-2 text-xs leading-5 text-slate-500">
+                            Tombol aktif pada atau setelah tanggal kunjungan
+                            ({{ $pemesanan->tanggal_kunjungan?->format('d M Y') }}).
+                        </p>
+                    @endcan
+                </div>
+            @endif
 
             @if ($pemesanan->status === \App\Enums\StatusPemesanan::MenungguPersetujuan)
                 <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">

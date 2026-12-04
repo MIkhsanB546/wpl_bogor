@@ -55,6 +55,7 @@
                         <th class="px-4 py-3 font-medium">Peserta</th>
                         <th class="px-4 py-3 font-medium text-right">Total</th>
                         <th class="px-4 py-3 font-medium">Status</th>
+                        <th class="px-4 py-3 font-medium">Pembayaran</th>
                         <th class="px-4 py-3 text-right font-medium">Aksi</th>
                     </tr>
                 </thead>
@@ -76,6 +77,9 @@
                             <td class="px-4 py-3">
                                 @include('admin.pemesanan._status', ['status' => $item->status])
                             </td>
+                            <td class="px-4 py-3">
+                                @include('admin.pemesanan._status_pembayaran', ['status' => $item->status_pembayaran])
+                            </td>
                             <td class="px-4 py-3 text-right">
                                 <a href="{{ route('admin.pemesanan.show', $item) }}" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
                                     Detail
@@ -84,7 +88,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="px-4 py-10 text-center text-sm text-slate-500">
+                            <td colspan="8" class="px-4 py-10 text-center text-sm text-slate-500">
                                 Belum ada pemesanan.
                             </td>
                         </tr>

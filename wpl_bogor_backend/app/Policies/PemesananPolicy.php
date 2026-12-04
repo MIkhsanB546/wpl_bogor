@@ -2,6 +2,8 @@
 
 namespace App\Policies;
 
+use App\Enums\StatusPembayaran;
+use App\Enums\StatusPemesanan;
 use App\Models\Pemesanan;
 use App\Models\User;
 
@@ -39,6 +41,22 @@ class PemesananPolicy
     {
         return $user->id === $pemesanan->pengguna_id
             && (bool) $pemesanan->status?->bisaKonfirmasiAlternatif();
+    }
+
+    public function catatPembayaran(User $user, Pemesanan $pemesanan): bool
+    {
+        return $this->admin($user)
+            && $pemesanan->status === StatusPemesanan::Disetujui
+            && $pemesanan->status_pembayaran === StatusPembayaran::BelumDibayar
+            && (int) $pemesanan->total_harga > 0
+            && now()->toDateString() <= $pemesanan->tanggal_kunjungan?->toDateString();
+    }
+
+    public function selesaikan(User $user, Pemesanan $pemesanan): bool
+    {
+        return $this->admin($user)
+            && $pemesanan->status === StatusPemesanan::Disetujui
+            && now()->toDateString() >= $pemesanan->tanggal_kunjungan?->toDateString();
     }
 
     private function admin(User $user): bool

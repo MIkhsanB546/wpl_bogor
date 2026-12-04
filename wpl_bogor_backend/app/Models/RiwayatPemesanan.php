@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\StatusPembayaran;
 use App\Enums\StatusPemesanan;
 use Database\Factories\RiwayatPemesananFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -14,6 +15,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'pengguna_id',
     'status_lama',
     'status_baru',
+    'status_pembayaran_lama',
+    'status_pembayaran_baru',
     'tanggal_lama',
     'tanggal_baru',
     'catatan',
@@ -33,6 +36,8 @@ class RiwayatPemesanan extends Model
         return [
             'status_lama' => StatusPemesanan::class,
             'status_baru' => StatusPemesanan::class,
+            'status_pembayaran_lama' => StatusPembayaran::class,
+            'status_pembayaran_baru' => StatusPembayaran::class,
             'tanggal_lama' => 'date',
             'tanggal_baru' => 'date',
         ];

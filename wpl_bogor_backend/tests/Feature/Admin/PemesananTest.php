@@ -51,7 +51,7 @@ class PemesananTest extends TestCase
 
     public function test_admin_dapat_menyetujui_pemesanan(): void
     {
-        $pemesanan = Pemesanan::factory()->create();
+        $pemesanan = Pemesanan::factory()->create(['total_harga' => 50000]);
         $admin = $this->admin();
 
         $this->actingAs($admin)

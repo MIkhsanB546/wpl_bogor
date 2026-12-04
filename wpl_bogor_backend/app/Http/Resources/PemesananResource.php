@@ -44,6 +44,12 @@ class PemesananResource extends JsonResource
                 'alternatifJadwal',
                 fn () => AlternatifJadwalResource::collection($this->alternatifJadwal),
             ),
+            'pembayaran' => $this->whenLoaded(
+                'pembayaran',
+                fn () => $this->pembayaran
+                    ? new PembayaranResource($this->pembayaran)
+                    : null,
+            ),
             'dibuat_pada' => $this->created_at?->toIso8601String(),
             'diperbarui_pada' => $this->updated_at?->toIso8601String(),
         ];
