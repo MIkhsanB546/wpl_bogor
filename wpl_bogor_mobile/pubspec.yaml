@@ -1,5 +1,5 @@
 name: wpl_bogor_mobile
-description: "A new Flutter project."
+description: "Aplikasi pengunjung WPL Bogor untuk pemesanan kunjungan kelompok."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -34,6 +34,13 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
+  dio: ^5.11.1
+  provider: ^6.1.5+1
+  flutter_secure_storage: ^11.2.0
+  intl: 0.20.2
+  url_launcher: ^6.3.3
+  flutter_localizations:
+    sdk: flutter
 
 dev_dependencies:
   flutter_test:

@@ -1,4 +1,4 @@
-package com.example.wpl_bogor_mobile
+package id.bogor.wplbogor
 
 import io.flutter.embedding.android.FlutterActivity
 
