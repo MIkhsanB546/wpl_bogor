@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', 'Dashboard') — {{ config('app.name') }}</title>
+    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
+        @vite('resources/css/app.css')
+    @endif
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-800 antialiased">
+    <div class="flex min-h-screen">
+        <aside class="hidden w-64 flex-col bg-slate-900 text-slate-100 md:flex">
+            <div class="border-b border-slate-800 px-6 py-5">
+                <p class="text-lg font-semibold">WPL Bogor</p>
+                <p class="text-xs text-slate-400">Admin Dashboard</p>
+            </div>
+
+            <nav class="flex-1 space-y-1 px-3 py-4 text-sm">
+                <a href="{{ route('admin.dashboard') }}" class="block rounded-lg bg-slate-800 px-3 py-2 font-medium">
+                    Dashboard
+                </a>
+                <span class="block cursor-not-allowed rounded-lg px-3 py-2 text-slate-500">Pemesanan (segera)</span>
+                <span class="block cursor-not-allowed rounded-lg px-3 py-2 text-slate-500">Fasilitas (segera)</span>
+                <span class="block cursor-not-allowed rounded-lg px-3 py-2 text-slate-500">Pembayaran (segera)</span>
+                <span class="block cursor-not-allowed rounded-lg px-3 py-2 text-slate-500">Laporan (segera)</span>
+            </nav>
+        </aside>
+
+        <div class="flex min-w-0 flex-1 flex-col">
+            <header class="flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 py-4 sm:px-6">
+                <div class="min-w-0">
+                    <h1 class="truncate text-lg font-semibold">@yield('title', 'Dashboard')</h1>
+                    <p class="truncate text-sm text-slate-500">@yield('subtitle', 'Ringkasan aktivitas WPL Bogor')</p>
+                </div>
+
+                <div class="flex shrink-0 items-center gap-4 text-sm">
+                    <div class="hidden text-right sm:block">
+                        <p class="font-medium">{{ auth()->user()->nama }}</p>
+                        <p class="text-xs text-slate-500">{{ auth()->user()->peran?->label() }}</p>
+                    </div>
+                    <form method="POST" action="{{ route('admin.logout') }}">
+                        @csrf
+                        <button type="submit" class="rounded-lg border border-slate-300 px-3 py-2 font-medium text-slate-700 hover:bg-slate-50">
+                            Keluar
+                        </button>
+                    </form>
+                </div>
+            </header>
+
+            <main class="flex-1 p-4 sm:p-6">
+                @if (session('status'))
+                    <div class="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+                        {{ session('status') }}
+                    </div>
+                @endif
+
+                @yield('content')
+            </main>
+        </div>
+    </div>
+</body>
+</html>
