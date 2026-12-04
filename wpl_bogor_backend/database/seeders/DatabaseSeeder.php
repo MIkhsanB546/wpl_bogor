@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Enums\Peran;
-use App\Models\Pengguna;
+use App\Enums\Role;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 use RuntimeException;
 
@@ -21,11 +21,11 @@ class DatabaseSeeder extends Seeder
             throw new RuntimeException('SUPER_ADMIN_PASSWORD belum diisi pada file .env.');
         }
 
-        $pengguna = Pengguna::firstOrNew(['email' => $email]);
-        $pengguna->nama = env('SUPER_ADMIN_NAME', 'admin');
-        $pengguna->kata_sandi = $password;
-        $pengguna->peran = Peran::SuperAdmin;
-        $pengguna->aktif = true;
-        $pengguna->save();
+        $user = User::firstOrNew(['email' => $email]);
+        $user->nama = env('SUPER_ADMIN_NAME', 'admin');
+        $user->password = $password;
+        $user->role = Role::SuperAdmin;
+        $user->aktif = true;
+        $user->save();
     }
 }

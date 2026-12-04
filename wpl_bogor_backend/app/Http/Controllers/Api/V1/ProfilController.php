@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\UpdateProfilRequest;
-use App\Http\Resources\PenggunaResource;
+use App\Http\Resources\UserResource;
 use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -13,16 +13,16 @@ class ProfilController extends Controller
 {
     public function show(Request $request): JsonResponse
     {
-        return ApiResponse::success(new PenggunaResource($request->user()));
+        return ApiResponse::success(new UserResource($request->user()));
     }
 
     public function update(UpdateProfilRequest $request): JsonResponse
     {
-        $pengguna = $request->user();
-        $pengguna->nama = $request->validated('nama');
-        $pengguna->nomor_telepon = $request->validated('nomor_telepon');
-        $pengguna->save();
+        $user = $request->user();
+        $user->nama = $request->validated('nama');
+        $user->nomor_telepon = $request->validated('nomor_telepon');
+        $user->save();
 
-        return ApiResponse::success(new PenggunaResource($pengguna), 'Profil berhasil diperbarui.');
+        return ApiResponse::success(new UserResource($user), 'Profil berhasil diperbarui.');
     }
 }

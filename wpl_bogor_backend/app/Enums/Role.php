@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum Peran: string
+enum Role: string
 {
     case Pengunjung = 'pengunjung';
     case Admin = 'admin';

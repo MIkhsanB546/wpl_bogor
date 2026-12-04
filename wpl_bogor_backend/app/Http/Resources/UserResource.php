@@ -2,14 +2,14 @@
 
 namespace App\Http\Resources;
 
-use App\Models\Pengguna;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * @mixin Pengguna
+ * @mixin User
  */
-class PenggunaResource extends JsonResource
+class UserResource extends JsonResource
 {
     /**
      * @return array<string, mixed>
@@ -20,8 +20,8 @@ class PenggunaResource extends JsonResource
             'id' => $this->id,
             'nama' => $this->nama,
             'email' => $this->email,
-            'peran' => $this->peran?->value,
-            'peran_label' => $this->peran?->label(),
+            'role' => $this->role?->value,
+            'role_label' => $this->role?->label(),
             'nomor_telepon' => $this->nomor_telepon,
             'aktif' => $this->aktif,
             'dibuat_pada' => $this->created_at?->toIso8601String(),

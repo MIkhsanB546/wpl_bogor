@@ -6,8 +6,8 @@
 @section('content')
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-            <p class="text-sm text-slate-500">Total Pengguna</p>
-            <p class="mt-2 text-3xl font-semibold">{{ $jumlahPengguna }}</p>
+            <p class="text-sm text-slate-500">Total User</p>
+            <p class="mt-2 text-3xl font-semibold">{{ $jumlahUser }}</p>
         </div>
 
         <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
@@ -31,7 +31,7 @@
     <div class="mt-6 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
         <h2 class="text-base font-semibold">Fondasi selesai</h2>
         <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
-            Autentikasi API, login admin, role, dan tabel pengguna sudah aktif. Modul fasilitas,
+            Autentikasi API, login admin, role, dan tabel users sudah aktif. Modul fasilitas,
             pemesanan, jadwal, pembayaran, dan laporan akan ditambahkan bertahap.
         </p>
     </div>

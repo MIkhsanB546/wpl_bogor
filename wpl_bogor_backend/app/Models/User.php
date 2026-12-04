@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use App\Enums\Peran;
-use Database\Factories\PenggunaFactory;
+use App\Enums\Role;
+use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,14 +11,14 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['nama', 'email', 'kata_sandi', 'nomor_telepon', 'aktif'])]
-#[Hidden(['kata_sandi', 'token_ingat'])]
-class Pengguna extends Authenticatable
+#[Fillable(['nama', 'email', 'password', 'nomor_telepon', 'aktif'])]
+#[Hidden(['password', 'token_ingat'])]
+class User extends Authenticatable
 {
-    /** @use HasFactory<PenggunaFactory> */
+    /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, Notifiable;
 
-    protected $table = 'pengguna';
+    protected $table = 'users';
 
     /**
      * @return array<string, string>
@@ -26,15 +26,10 @@ class Pengguna extends Authenticatable
     protected function casts(): array
     {
         return [
-            'peran' => Peran::class,
+            'role' => Role::class,
             'aktif' => 'boolean',
-            'kata_sandi' => 'hashed',
+            'password' => 'hashed',
         ];
-    }
-
-    public function getAuthPasswordName(): string
-    {
-        return 'kata_sandi';
     }
 
     public function getRememberTokenName(): string

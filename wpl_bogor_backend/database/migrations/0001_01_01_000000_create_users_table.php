@@ -11,18 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('pengguna', function (Blueprint $table) {
+        Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('nama', 100);
             $table->string('email', 150)->unique();
-            $table->string('kata_sandi');
-            $table->enum('peran', ['pengunjung', 'admin', 'super_admin'])->default('pengunjung');
+            $table->string('password');
+            $table->enum('role', ['pengunjung', 'admin', 'super_admin'])->default('pengunjung');
             $table->string('nomor_telepon', 20)->nullable();
             $table->boolean('aktif')->default(true);
             $table->string('token_ingat', 100)->nullable();
             $table->timestamps();
 
-            $table->index(['peran', 'aktif']);
+            $table->index(['role', 'aktif']);
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
@@ -48,6 +48,6 @@ return new class extends Migration
     {
         Schema::dropIfExists('sessions');
         Schema::dropIfExists('password_reset_tokens');
-        Schema::dropIfExists('pengguna');
+        Schema::dropIfExists('users');
     }
 };

@@ -37,7 +37,7 @@
                 <div class="flex shrink-0 items-center gap-4 text-sm">
                     <div class="hidden text-right sm:block">
                         <p class="font-medium">{{ auth()->user()->nama }}</p>
-                        <p class="text-xs text-slate-500">{{ auth()->user()->peran?->label() }}</p>
+                        <p class="text-xs text-slate-500">{{ auth()->user()->role?->label() }}</p>
                     </div>
                     <form method="POST" action="{{ route('admin.logout') }}">
                         @csrf

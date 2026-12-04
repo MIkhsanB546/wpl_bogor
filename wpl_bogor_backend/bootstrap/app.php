@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Middleware\EnsurePeran;
+use App\Http\Middleware\EnsureRole;
 use App\Support\ApiResponse;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
@@ -20,7 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'peran' => EnsurePeran::class,
+            'role' => EnsureRole::class,
         ]);
 
         $middleware->redirectGuestsTo(

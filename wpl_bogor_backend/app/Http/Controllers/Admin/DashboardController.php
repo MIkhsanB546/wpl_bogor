@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Enums\Peran;
+use App\Enums\Role;
 use App\Http\Controllers\Controller;
-use App\Models\Pengguna;
+use App\Models\User;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -12,10 +12,10 @@ class DashboardController extends Controller
     public function index(): View
     {
         return view('admin.dashboard', [
-            'jumlahPengguna' => Pengguna::count(),
-            'jumlahAdmin' => Pengguna::whereIn('peran', [
-                Peran::Admin->value,
-                Peran::SuperAdmin->value,
+            'jumlahUser' => User::count(),
+            'jumlahAdmin' => User::whereIn('role', [
+                Role::Admin->value,
+                Role::SuperAdmin->value,
             ])->count(),
         ]);
     }

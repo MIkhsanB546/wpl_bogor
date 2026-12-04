@@ -2,16 +2,16 @@
 
 namespace Database\Factories;
 
-use App\Enums\Peran;
-use App\Models\Pengguna;
+use App\Enums\Role;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<Pengguna>
+ * @extends Factory<User>
  */
-class PenggunaFactory extends Factory
+class UserFactory extends Factory
 {
-    protected $model = Pengguna::class;
+    protected $model = User::class;
 
     /**
      * @return array<string, mixed>
@@ -21,7 +21,7 @@ class PenggunaFactory extends Factory
         return [
             'nama' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
-            'kata_sandi' => 'password',
+            'password' => 'password',
             'nomor_telepon' => fake()->optional()->phoneNumber(),
             'aktif' => true,
         ];
@@ -29,12 +29,12 @@ class PenggunaFactory extends Factory
 
     public function admin(): static
     {
-        return $this->afterMaking(fn (Pengguna $pengguna) => $pengguna->peran = Peran::Admin);
+        return $this->afterMaking(fn (User $user) => $user->role = Role::Admin);
     }
 
     public function superAdmin(): static
     {
-        return $this->afterMaking(fn (Pengguna $pengguna) => $pengguna->peran = Peran::SuperAdmin);
+        return $this->afterMaking(fn (User $user) => $user->role = Role::SuperAdmin);
     }
 
     public function tidakAktif(): static

@@ -16,7 +16,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             ->name('login.store');
     });
 
-    Route::middleware(['auth', 'peran:admin,super_admin'])->group(function () {
+    Route::middleware(['auth', 'role:admin,super_admin'])->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
         Route::post('logout', [AuthController::class, 'destroy'])->name('logout');
     });

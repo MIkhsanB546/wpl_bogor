@@ -18,7 +18,7 @@ class LoginRequest extends FormRequest
     {
         return [
             'email' => ['required', 'string', 'email'],
-            'kata_sandi' => ['required', 'string'],
+            'password' => ['required', 'string'],
         ];
     }
 
@@ -30,7 +30,7 @@ class LoginRequest extends FormRequest
         return [
             'email.required' => 'Email wajib diisi.',
             'email.email' => 'Format email tidak valid.',
-            'kata_sandi.required' => 'Kata sandi wajib diisi.',
+            'password.required' => 'Kata sandi wajib diisi.',
         ];
     }
 }

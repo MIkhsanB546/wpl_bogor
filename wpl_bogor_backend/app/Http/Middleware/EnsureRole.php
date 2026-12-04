@@ -6,14 +6,14 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class EnsurePeran
+class EnsureRole
 {
-    public function handle(Request $request, Closure $next, string ...$peran): Response
+    public function handle(Request $request, Closure $next, string ...$roles): Response
     {
-        $pengguna = $request->user();
-        $peranPengguna = $pengguna?->peran?->value;
+        $user = $request->user();
+        $userRole = $user?->role?->value;
 
-        if (! $pengguna || ! $pengguna->aktif || ! in_array($peranPengguna, $peran, true)) {
+        if (! $user || ! $user->aktif || ! in_array($userRole, $roles, true)) {
             if ($request->is('api/*') || $request->expectsJson()) {
                 return response()->json([
                     'success' => false,

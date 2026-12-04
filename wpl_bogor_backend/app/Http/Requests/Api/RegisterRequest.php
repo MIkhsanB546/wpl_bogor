@@ -18,8 +18,8 @@ class RegisterRequest extends FormRequest
     {
         return [
             'nama' => ['required', 'string', 'max:100'],
-            'email' => ['required', 'string', 'email', 'max:150', 'unique:pengguna,email'],
-            'kata_sandi' => ['required', 'string', 'min:8', 'confirmed'],
+            'email' => ['required', 'string', 'email', 'max:150', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
             'nomor_telepon' => ['nullable', 'string', 'max:20'],
         ];
     }
@@ -34,9 +34,9 @@ class RegisterRequest extends FormRequest
             'email.required' => 'Email wajib diisi.',
             'email.email' => 'Format email tidak valid.',
             'email.unique' => 'Email sudah terdaftar.',
-            'kata_sandi.required' => 'Kata sandi wajib diisi.',
-            'kata_sandi.min' => 'Kata sandi minimal 8 karakter.',
-            'kata_sandi.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
+            'password.required' => 'Kata sandi wajib diisi.',
+            'password.min' => 'Kata sandi minimal 8 karakter.',
+            'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
         ];
     }
 }

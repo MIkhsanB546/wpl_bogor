@@ -24,9 +24,9 @@ class AuthController extends Controller
                 ->withErrors(['email' => 'Email atau kata sandi salah.']);
         }
 
-        $pengguna = Auth::user();
+        $user = Auth::user();
 
-        if (! $pengguna->aktif || ! $pengguna->peran?->isAdmin()) {
+        if (! $user->aktif || ! $user->role?->isAdmin()) {
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();

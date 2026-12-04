@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Admin;
 
-use App\Models\Pengguna;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -12,9 +12,9 @@ class AuthTest extends TestCase
 
     public function test_admin_dapat_login_dan_melihat_dashboard(): void
     {
-        $admin = Pengguna::factory()->admin()->create([
+        $admin = User::factory()->admin()->create([
             'email' => 'admin@example.com',
-            'kata_sandi' => 'password123',
+            'password' => 'password123',
         ]);
 
         $response = $this->post('/admin/login', [
@@ -29,9 +29,9 @@ class AuthTest extends TestCase
 
     public function test_super_admin_dapat_login(): void
     {
-        $superAdmin = Pengguna::factory()->superAdmin()->create([
+        $superAdmin = User::factory()->superAdmin()->create([
             'email' => 'superadmin@example.com',
-            'kata_sandi' => 'password123',
+            'password' => 'password123',
         ]);
 
         $this->post('/admin/login', [
@@ -44,9 +44,9 @@ class AuthTest extends TestCase
 
     public function test_pengunjung_tidak_dapat_login_admin(): void
     {
-        Pengguna::factory()->create([
+        User::factory()->create([
             'email' => 'budi@example.com',
-            'kata_sandi' => 'password123',
+            'password' => 'password123',
         ]);
 
         $this->post('/admin/login', [
@@ -59,9 +59,9 @@ class AuthTest extends TestCase
 
     public function test_pengunjung_tidak_dapat_mengakses_dashboard_admin(): void
     {
-        $pengguna = Pengguna::factory()->create();
+        $user = User::factory()->create();
 
-        $this->actingAs($pengguna)
+        $this->actingAs($user)
             ->get(route('admin.dashboard'))
             ->assertForbidden();
     }

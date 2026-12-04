@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use App\Enums\Peran;
+use App\Enums\Role;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\LoginRequest;
 use App\Http\Requests\Api\RegisterRequest;
-use App\Http\Resources\PenggunaResource;
-use App\Models\Pengguna;
+use App\Http\Resources\UserResource;
+use App\Models\User;
 use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -17,39 +17,39 @@ class AuthController extends Controller
 {
     public function register(RegisterRequest $request): JsonResponse
     {
-        $pengguna = new Pengguna;
-        $pengguna->nama = $request->validated('nama');
-        $pengguna->email = $request->validated('email');
-        $pengguna->kata_sandi = $request->validated('kata_sandi');
-        $pengguna->nomor_telepon = $request->validated('nomor_telepon');
-        $pengguna->peran = Peran::Pengunjung;
-        $pengguna->aktif = true;
-        $pengguna->save();
+        $user = new User;
+        $user->nama = $request->validated('nama');
+        $user->email = $request->validated('email');
+        $user->password = $request->validated('password');
+        $user->nomor_telepon = $request->validated('nomor_telepon');
+        $user->role = Role::Pengunjung;
+        $user->aktif = true;
+        $user->save();
 
-        $token = $pengguna->createToken('mobile')->plainTextToken;
+        $token = $user->createToken('mobile')->plainTextToken;
 
         return ApiResponse::success([
-            'pengguna' => new PenggunaResource($pengguna),
+            'user' => new UserResource($user),
             'token' => $token,
         ], 'Registrasi berhasil.', 201);
     }
 
     public function login(LoginRequest $request): JsonResponse
     {
-        $pengguna = Pengguna::where('email', $request->validated('email'))->first();
+        $user = User::where('email', $request->validated('email'))->first();
 
-        if (! $pengguna || ! $pengguna->aktif || ! Hash::check($request->validated('kata_sandi'), $pengguna->kata_sandi)) {
+        if (! $user || ! $user->aktif || ! Hash::check($request->validated('password'), $user->password)) {
             return ApiResponse::error('Email atau kata sandi salah.', 401);
         }
 
-        if ($pengguna->peran !== Peran::Pengunjung) {
+        if ($user->role !== Role::Pengunjung) {
             return ApiResponse::error('Akun admin harus login melalui dashboard web.', 403);
         }
 
-        $token = $pengguna->createToken('mobile')->plainTextToken;
+        $token = $user->createToken('mobile')->plainTextToken;
 
         return ApiResponse::success([
-            'pengguna' => new PenggunaResource($pengguna),
+            'user' => new UserResource($user),
             'token' => $token,
         ], 'Login berhasil.');
     }
