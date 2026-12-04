@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\Role;
 use App\Http\Controllers\Controller;
+use App\Models\Fasilitas;
 use App\Models\User;
 use Illuminate\View\View;
 
@@ -17,6 +18,8 @@ class DashboardController extends Controller
                 Role::Admin->value,
                 Role::SuperAdmin->value,
             ])->count(),
+            'jumlahFasilitas' => Fasilitas::count(),
+            'jumlahFasilitasAktif' => Fasilitas::where('aktif', true)->count(),
         ]);
     }
 }

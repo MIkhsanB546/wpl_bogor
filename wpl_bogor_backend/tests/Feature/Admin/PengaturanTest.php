@@ -1,0 +1,69 @@
+<?php
+
+namespace Tests\Feature\Admin;
+
+use App\Models\PengaturanSistem;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class PengaturanTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_admin_dapat_melihat_pengaturan_kontak(): void
+    {
+        PengaturanSistem::simpan(PengaturanSistem::KONTAK_WHATSAPP, '628111');
+        PengaturanSistem::simpan(PengaturanSistem::KONTAK_EMAIL, 'halo@example.com');
+        PengaturanSistem::simpan(PengaturanSistem::KONTAK_INSTAGRAM, '@halo');
+
+        $this->actingAs(User::factory()->admin()->create())
+            ->get(route('admin.pengaturan.edit'))
+            ->assertOk()
+            ->assertSee('628111')
+            ->assertSee('halo@example.com')
+            ->assertSee('@halo');
+    }
+
+    public function test_admin_dapat_menyimpan_pengaturan_kontak(): void
+    {
+        $this->actingAs(User::factory()->admin()->create())
+            ->put(route('admin.pengaturan.update'), [
+                'kontak_whatsapp' => '628222',
+                'kontak_email' => 'kontak@example.com',
+                'kontak_instagram' => '@kontak',
+            ])
+            ->assertRedirect(route('admin.pengaturan.edit'));
+
+        $this->assertDatabaseHas('pengaturan_sistem', [
+            'kunci' => PengaturanSistem::KONTAK_WHATSAPP,
+            'nilai' => '628222',
+        ]);
+        $this->assertDatabaseHas('pengaturan_sistem', [
+            'kunci' => PengaturanSistem::KONTAK_EMAIL,
+            'nilai' => 'kontak@example.com',
+        ]);
+        $this->assertDatabaseHas('pengaturan_sistem', [
+            'kunci' => PengaturanSistem::KONTAK_INSTAGRAM,
+            'nilai' => '@kontak',
+        ]);
+    }
+
+    public function test_email_kontak_harus_valid(): void
+    {
+        $this->actingAs(User::factory()->admin()->create())
+            ->put(route('admin.pengaturan.update'), [
+                'kontak_whatsapp' => '628222',
+                'kontak_email' => 'bukan-email',
+                'kontak_instagram' => '@kontak',
+            ])
+            ->assertSessionHasErrors('kontak_email');
+    }
+
+    public function test_pengunjung_tidak_dapat_mengakses_pengaturan(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->get(route('admin.pengaturan.edit'))
+            ->assertForbidden();
+    }
+}

@@ -27,5 +27,10 @@ class DatabaseSeeder extends Seeder
         $user->role = Role::SuperAdmin;
         $user->aktif = true;
         $user->save();
+
+        $this->call([
+            FasilitasSeeder::class,
+            PengaturanSistemSeeder::class,
+        ]);
     }
 }
