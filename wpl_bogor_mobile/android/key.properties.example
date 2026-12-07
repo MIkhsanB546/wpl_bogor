@@ -1,0 +1,8 @@
+# Salin file ini menjadi android/key.properties, lalu isi nilainya.
+# Jangan commit key.properties atau file keystore ke repositori.
+#
+# storeFile relatif terhadap direktori android/app.
+storePassword=ganti-dengan-password-keystore
+keyPassword=ganti-dengan-password-key
+keyAlias=wplbogor
+storeFile=../keystore/wpl-bogor-release.jks

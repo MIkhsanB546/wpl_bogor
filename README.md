@@ -36,3 +36,20 @@ flutter run --dart-define=API_BASE_URL=http://IP_LAN:8000/api/v1
 ```
 
 Detail fitur dan perintah build ada di `wpl_bogor_mobile/README.md`.
+
+## Build rilis
+
+Panduan lengkap deploy backend, signing Android, build APK/App Bundle, dan
+checklist UAT ada di [`DEPLOYMENT.md`](DEPLOYMENT.md).
+
+Ringkasan build Android release:
+
+```bash
+cd wpl_bogor_mobile
+flutter build apk --release \
+  --dart-define=API_BASE_URL=https://domain-anda/api/v1
+```
+
+APK release berada di `build/app/outputs/flutter-apk/app-release.apk`.
+App Bundle untuk Play Store berada di
+`build/app/outputs/bundle/release/app-release.aab`.
