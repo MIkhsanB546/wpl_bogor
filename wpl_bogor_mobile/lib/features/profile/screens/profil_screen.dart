@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/config/app_config.dart';
+import '../../../core/utils/formatters.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../master_data/models/master_data_models.dart';
 import '../../master_data/providers/master_data_provider.dart';
@@ -311,7 +312,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                       label: const Text('WhatsApp'),
                       onPressed: () => _bukaTautan(
                         Uri.parse(
-                          'https://wa.me/${kontak.whatsapp.replaceAll(RegExp(r'[^0-9]'), '')}',
+                          'https://wa.me/${nomorWhatsapp(kontak.whatsapp)}',
                         ),
                       ),
                     ),

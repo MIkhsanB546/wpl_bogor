@@ -32,6 +32,12 @@ void main() {
       expect(parseTanggal(null), isNull);
       expect(parseTanggal('bukan tanggal'), isNull);
     });
+
+    test('menormalkan nomor WhatsApp ke format internasional', () {
+      expect(nomorWhatsapp('0812-3456-7890'), '6281234567890');
+      expect(nomorWhatsapp('+62 812 3456 7890'), '6281234567890');
+      expect(nomorWhatsapp('6281234567890'), '6281234567890');
+    });
   });
 
   group('Fasilitas', () {

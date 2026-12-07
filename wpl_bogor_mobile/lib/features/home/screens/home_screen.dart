@@ -237,7 +237,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     'WhatsApp',
                     () => _bukaTautan(
                       Uri.parse(
-                        'https://wa.me/${_angkaSaja(kontak.whatsapp)}',
+                        'https://wa.me/${nomorWhatsapp(kontak.whatsapp)}',
                       ),
                     ),
                   ),
@@ -497,6 +497,4 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
-
-  String _angkaSaja(String nilai) => nilai.replaceAll(RegExp(r'[^0-9]'), '');
 }
