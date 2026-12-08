@@ -14,4 +14,12 @@ enum StatusPembayaran: string
             self::Lunas => 'Lunas',
         };
     }
+
+    public function tone(): string
+    {
+        return match ($this) {
+            self::BelumDibayar => 'warning',
+            self::Lunas => 'success',
+        };
+    }
 }

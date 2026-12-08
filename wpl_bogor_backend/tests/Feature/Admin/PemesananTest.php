@@ -2,7 +2,9 @@
 
 namespace Tests\Feature\Admin;
 
+use App\Enums\StatusPembayaran;
 use App\Enums\StatusPemesanan;
+use App\Models\Pembayaran;
 use App\Models\Pemesanan;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -47,6 +49,63 @@ class PemesananTest extends TestCase
             ->get(route('admin.pemesanan.show', $pemesanan))
             ->assertOk()
             ->assertSee('SMA Harapan');
+    }
+
+    public function test_detail_pemesanan_menampilkan_ringkasan_dan_langkah_berikutnya(): void
+    {
+        $pemesanan = Pemesanan::factory()->create([
+            'nama_kelompok' => 'SMA Harapan',
+            'total_harga' => 750000,
+        ]);
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.pemesanan.show', $pemesanan))
+            ->assertOk()
+            ->assertSee('Perlu tindakan')
+            ->assertSee('Pemesanan baru. Tinjau, lalu setujui, tawarkan tanggal alternatif, atau tolak.')
+            ->assertSee('Tanggal kunjungan')
+            ->assertSee('Total tagihan')
+            ->assertSee('Setujui Pemesanan')
+            ->assertSee('Tawarkan tanggal alternatif')
+            ->assertSee('Tolak pemesanan');
+    }
+
+    public function test_detail_pemesanan_disetujui_menampilkan_aksi_pembayaran_dan_selesai(): void
+    {
+        $pemesanan = Pemesanan::factory()->disetujui()->create([
+            'total_harga' => 90000,
+            'tanggal_kunjungan' => now()->toDateString(),
+        ]);
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.pemesanan.show', $pemesanan))
+            ->assertOk()
+            ->assertSee('Catat Pembayaran Lunas')
+            ->assertSee('Tandai Selesai')
+            ->assertSee('Pembayaran belum dicatat');
+    }
+
+    public function test_detail_pemesanan_lunas_menampilkan_data_pembayaran(): void
+    {
+        $pemesanan = Pemesanan::factory()->disetujui()->create([
+            'total_harga' => 90000,
+            'status_pembayaran' => StatusPembayaran::Lunas,
+            'tanggal_kunjungan' => now()->addDays(2)->toDateString(),
+        ]);
+
+        Pembayaran::factory()->create([
+            'pemesanan_id' => $pemesanan->id,
+            'jumlah' => 90000,
+        ]);
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.pemesanan.show', $pemesanan))
+            ->assertOk()
+            ->assertSee('Jumlah dibayar')
+            ->assertSee('Tunai')
+            ->assertSee('Pembayaran sudah lunas')
+            ->assertDontSee('Catat Pembayaran Lunas')
+            ->assertDontSee('Tandai Selesai');
     }
 
     public function test_admin_dapat_menyetujui_pemesanan(): void

@@ -16,4 +16,13 @@ enum StatusAlternatif: string
             self::Ditolak => 'Ditolak',
         };
     }
+
+    public function tone(): string
+    {
+        return match ($this) {
+            self::Ditawarkan => 'warning',
+            self::Diterima => 'success',
+            self::Ditolak => 'danger',
+        };
+    }
 }

@@ -23,6 +23,30 @@ enum StatusPemesanan: string
         };
     }
 
+    public function tone(): string
+    {
+        return match ($this) {
+            self::MenungguPersetujuan => 'warning',
+            self::MenungguKonfirmasiAlternatif => 'accent',
+            self::Disetujui => 'success',
+            self::Ditolak => 'danger',
+            self::Dibatalkan => 'neutral',
+            self::Selesai => 'info',
+        };
+    }
+
+    public function deskripsi(): string
+    {
+        return match ($this) {
+            self::MenungguPersetujuan => 'Pemesanan baru menunggu peninjauan admin.',
+            self::MenungguKonfirmasiAlternatif => 'Menunggu pengunjung memilih salah satu tanggal alternatif.',
+            self::Disetujui => 'Pemesanan telah disetujui.',
+            self::Ditolak => 'Pemesanan ditolak.',
+            self::Dibatalkan => 'Pemesanan dibatalkan oleh pengunjung.',
+            self::Selesai => 'Kunjungan telah selesai.',
+        };
+    }
+
     public function bisaDibatalkan(): bool
     {
         return in_array($this, [
