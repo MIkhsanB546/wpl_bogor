@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_states.dart';
 import '../../../core/widgets/status_badge.dart';
@@ -161,7 +162,19 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Detail Pemesanan'),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            const Text('Detail Pemesanan'),
+            Text(
+              'Rincian status dan kunjungan',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: AppTheme.muted,
+                fontSize: 11,
+              ),
+            ),
+          ],
+        ),
         actions: <Widget>[
           IconButton(
             onPressed: _muatUlang,
@@ -308,7 +321,7 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
     bool sedangAksi,
   ) {
     return Card(
-      color: const Color(0xFFF5F3FF),
+      color: AppTheme.softBlue,
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Column(
@@ -316,14 +329,14 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
           children: <Widget>[
             Row(
               children: <Widget>[
-                const Icon(Icons.swap_horiz_rounded, color: Color(0xFF7C3AED)),
+                const Icon(Icons.swap_horiz_rounded, color: AppTheme.primary),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     'Konfirmasi Jadwal Alternatif',
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF5B21B6),
+                      color: AppTheme.primaryDark,
                     ),
                   ),
                 ),
@@ -342,7 +355,9 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFDDD6FE)),
+                  border: Border.all(
+                    color: AppTheme.primary.withValues(alpha: 0.14),
+                  ),
                 ),
                 child: Row(
                   children: <Widget>[
@@ -682,7 +697,7 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
                       height: 10,
                       margin: const EdgeInsets.only(top: 4),
                       decoration: const BoxDecoration(
-                        color: Color(0xFF0F766E),
+                        color: AppTheme.primary,
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -749,13 +764,22 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Icon(ikon, size: 20, color: const Color(0xFF0F766E)),
-        const SizedBox(width: 8),
+        Container(
+          width: 32,
+          height: 32,
+          decoration: BoxDecoration(
+            color: AppTheme.softBlue,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Icon(ikon, size: 18, color: AppTheme.primary),
+        ),
+        const SizedBox(width: 10),
         Text(
           judul,
-          style: Theme.of(
-            context,
-          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.2,
+          ),
         ),
       ],
     );

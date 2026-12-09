@@ -5,13 +5,15 @@ ke REST API Laravel di `wpl_bogor_backend`.
 
 ## Fitur
 
-- Registrasi dan login pengunjung
+- Halaman informasi publik Bogor Library & Gallery untuk pengunjung tanpa akun
+- Registrasi dan login pengunjung, wajib saat mengajukan pemesanan
 - Beranda fasilitas dan kontak pengelola
 - Pengajuan kunjungan kelompok
 - Daftar dan detail pemesanan
 - Konfirmasi atau penolakan jadwal alternatif
 - Pembatalan pemesanan sebelum disetujui
 - Profil dan ubah data pengunjung
+- Tampilan biru yang konsisten di seluruh layar
 
 ## Menjalankan
 

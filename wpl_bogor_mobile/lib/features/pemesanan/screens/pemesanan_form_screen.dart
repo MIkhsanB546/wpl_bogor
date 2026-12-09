@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/formatters.dart';
 import '../../master_data/models/master_data_models.dart';
 import '../../master_data/providers/master_data_provider.dart';
@@ -220,13 +221,59 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
     final pemesanan = context.watch<PemesananProvider>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Ajukan Kunjungan')),
+      appBar: AppBar(
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            const Text('Ajukan Kunjungan'),
+            Text(
+              'Lengkapi data kunjungan kelompok',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: AppTheme.muted,
+                fontSize: 11,
+              ),
+            ),
+          ],
+        ),
+      ),
       body: SafeArea(
         child: Form(
           key: _formKey,
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
             children: <Widget>[
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: AppTheme.softBlue,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: AppTheme.primary.withValues(alpha: 0.1),
+                  ),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    const Icon(
+                      Icons.info_outline_rounded,
+                      size: 19,
+                      color: AppTheme.primary,
+                    ),
+                    const SizedBox(width: 9),
+                    Expanded(
+                      child: Text(
+                        'Pemesanan akan ditinjau admin. Jika jadwal tidak '
+                        'tersedia, admin dapat menawarkan tanggal alternatif.',
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: AppTheme.primaryDark,
+                          height: 1.45,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
               _bagian(
                 judul: 'Data Kelompok',
                 ikon: Icons.groups_rounded,
@@ -413,14 +460,26 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF0F766E).withValues(alpha: 0.08),
+                  color: AppTheme.softBlue,
                   borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: AppTheme.primary.withValues(alpha: 0.12),
+                  ),
                 ),
                 child: Row(
                   children: <Widget>[
-                    const Icon(
-                      Icons.receipt_long_rounded,
-                      color: Color(0xFF0F766E),
+                    Container(
+                      width: 42,
+                      height: 42,
+                      decoration: BoxDecoration(
+                        color: AppTheme.primary,
+                        borderRadius: BorderRadius.circular(13),
+                      ),
+                      child: const Icon(
+                        Icons.receipt_long_rounded,
+                        color: Colors.white,
+                        size: 22,
+                      ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -429,12 +488,21 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
                         children: <Widget>[
                           Text(
                             'Perkiraan biaya',
-                            style: Theme.of(context).textTheme.bodySmall,
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(color: AppTheme.muted),
                           ),
                           Text(
                             formatRupiah(_estimasiTotal),
                             style: Theme.of(context).textTheme.titleLarge
-                                ?.copyWith(fontWeight: FontWeight.w700),
+                                ?.copyWith(
+                                  fontWeight: FontWeight.w800,
+                                  color: AppTheme.primaryDark,
+                                ),
+                          ),
+                          Text(
+                            '$_jumlahPeserta peserta · $_jumlahSnack snack',
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(color: AppTheme.muted, fontSize: 11),
                           ),
                         ],
                       ),
@@ -473,9 +541,7 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        border: Border.all(
-          color: dipilih ? const Color(0xFF0F766E) : const Color(0xFFE2E8F0),
-        ),
+        border: Border.all(color: dipilih ? AppTheme.primary : AppTheme.border),
         borderRadius: BorderRadius.circular(14),
       ),
       child: Column(
@@ -496,9 +562,7 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
               fasilitas.berbayar
                   ? Icons.confirmation_number_outlined
                   : Icons.check_circle_outline,
-              color: dipilih
-                  ? const Color(0xFF0F766E)
-                  : const Color(0xFF94A3B8),
+              color: dipilih ? AppTheme.primary : const Color(0xFF94A3B8),
             ),
             controlAffinity: ListTileControlAffinity.trailing,
           ),
@@ -544,12 +608,21 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
           children: <Widget>[
             Row(
               children: <Widget>[
-                Icon(ikon, size: 20, color: const Color(0xFF0F766E)),
-                const SizedBox(width: 8),
+                Container(
+                  width: 32,
+                  height: 32,
+                  decoration: BoxDecoration(
+                    color: AppTheme.softBlue,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(ikon, size: 18, color: AppTheme.primary),
+                ),
+                const SizedBox(width: 10),
                 Text(
                   judul,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.2,
                   ),
                 ),
               ],

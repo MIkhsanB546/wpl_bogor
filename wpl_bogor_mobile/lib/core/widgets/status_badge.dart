@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
 
 class StatusBadge extends StatelessWidget {
-  const StatusBadge({
-    required this.label,
-    required this.color,
-    super.key,
-  });
+  const StatusBadge({required this.label, required this.color, super.key});
 
   final String label;
   final Color color;
@@ -23,7 +19,7 @@ class StatusBadge extends StatelessWidget {
         style: TextStyle(
           color: color,
           fontSize: 12,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.w700,
         ),
       ),
     );

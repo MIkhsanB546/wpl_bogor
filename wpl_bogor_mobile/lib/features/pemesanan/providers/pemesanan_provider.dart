@@ -181,6 +181,25 @@ class PemesananProvider extends ChangeNotifier {
     );
   }
 
+  void reset() {
+    _daftar = <Pemesanan>[];
+    _filterStatus = null;
+    _isLoading = false;
+    _isLoadingLagi = false;
+    _sudahDimuat = false;
+    _errorDaftar = null;
+    _halaman = 1;
+    _lastPage = 1;
+    _total = 0;
+    _detail = null;
+    _detailId = null;
+    _isLoadingDetail = false;
+    _errorDetail = null;
+    _isLoadingAksi = false;
+    _errorAksi = null;
+    notifyListeners();
+  }
+
   void clearErrorAksi() {
     _errorAksi = null;
     notifyListeners();
