@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\StatusPembayaran;
 use App\Enums\StatusPemesanan;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\CatatPembayaranRequest;
@@ -11,6 +12,7 @@ use App\Http\Requests\Admin\TawarkanAlternatifRequest;
 use App\Http\Requests\Admin\TolakPemesananRequest;
 use App\Models\Pemesanan;
 use App\Services\PemesananService;
+use App\Support\PemesananSorter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -20,12 +22,22 @@ class PemesananController extends Controller
 {
     public function index(Request $request): View
     {
-        $query = Pemesanan::query()->with(['pengguna', 'pembayaran'])->latest();
+        $sort = PemesananSorter::resolve($request->query('sort'));
+
+        $query = Pemesanan::query()
+            ->with(['pengguna', 'pembayaran', 'dikonfirmasiOleh']);
 
         $status = StatusPemesanan::tryFrom((string) $request->query('status', ''));
+        $statusPembayaran = StatusPembayaran::tryFrom(
+            (string) $request->query('status_pembayaran', ''),
+        );
 
         if ($status) {
             $query->where('status', $status);
+        }
+
+        if ($statusPembayaran) {
+            $query->where('status_pembayaran', $statusPembayaran);
         }
 
         if ($request->filled('q')) {
@@ -33,15 +45,23 @@ class PemesananController extends Controller
 
             $query->where(function ($sub) use ($kataKunci) {
                 $sub->where('kode_pemesanan', 'like', $kataKunci)
-                    ->orWhere('nama_kelompok', 'like', $kataKunci);
+                    ->orWhere('nama_kelompok', 'like', $kataKunci)
+                    ->orWhereHas('pengguna', function ($pengguna) use ($kataKunci) {
+                        $pengguna->where('nama', 'like', $kataKunci)
+                            ->orWhere('email', 'like', $kataKunci);
+                    });
             });
         }
+
+        PemesananSorter::terapkan($query, $sort);
 
         $pemesanan = $query->paginate(10)->withQueryString();
 
         return view('admin.pemesanan.index', [
             'pemesanan' => $pemesanan,
             'status' => $status,
+            'statusPembayaran' => $statusPembayaran,
+            'sort' => $sort,
         ]);
     }
 
@@ -53,6 +73,7 @@ class PemesananController extends Controller
             'riwayat.pengguna',
             'alternatifJadwal',
             'pembayaran.dicatatOleh',
+            'dikonfirmasiOleh',
         ]);
 
         return view('admin.pemesanan.show', compact('pemesanan'));

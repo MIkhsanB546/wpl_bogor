@@ -361,6 +361,10 @@
                         {{ $pemesanan->tanggal_kunjungan?->translatedFormat('l, d F Y') ?? '—' }}
                     </x-admin.detail-item>
 
+                    <x-admin.detail-item label="Petugas konfirmasi">
+                        {{ $pemesanan->dikonfirmasiOleh?->nama ?? 'Belum dikonfirmasi' }}
+                    </x-admin.detail-item>
+
                     <x-admin.detail-item label="Jumlah peserta">
                         <span class="font-medium text-slate-900">{{ $pemesanan->jumlah_peserta }} orang</span>
                         <span class="text-slate-500">({{ $pemesanan->jumlah_anak }} anak, {{ $pemesanan->jumlah_dewasa }} dewasa)</span>

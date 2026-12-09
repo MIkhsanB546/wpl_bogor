@@ -147,6 +147,7 @@ class PemesananService
 
             $statusLama = $pemesanan->status;
             $pemesanan->status = StatusPemesanan::Disetujui;
+            $pemesanan->dikonfirmasi_oleh = $admin->id;
             $pemesanan->save();
 
             $this->catatRiwayat(

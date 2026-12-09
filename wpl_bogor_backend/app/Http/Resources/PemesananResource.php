@@ -33,6 +33,10 @@ class PemesananResource extends JsonResource
             'status_label' => $this->status?->label(),
             'status_pembayaran' => $this->status_pembayaran?->value,
             'status_pembayaran_label' => $this->status_pembayaran?->label(),
+            'dikonfirmasi_oleh' => $this->whenLoaded(
+                'dikonfirmasiOleh',
+                fn () => $this->dikonfirmasiOleh?->nama,
+            ),
             'total_harga' => (int) $this->total_harga,
             'fasilitas' => $this->whenLoaded(
                 'fasilitas',

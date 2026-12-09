@@ -41,6 +41,102 @@ class PemesananTest extends TestCase
             ->assertDontSee('Grup Antre');
     }
 
+    public function test_daftar_pemesanan_terurut_tanggal_kunjungan_terdekat_secara_bawaan(): void
+    {
+        Pemesanan::factory()->create([
+            'nama_kelompok' => 'Grup Ketiga',
+            'tanggal_kunjungan' => now()->addDays(9)->toDateString(),
+        ]);
+        Pemesanan::factory()->create([
+            'nama_kelompok' => 'Grup Pertama',
+            'tanggal_kunjungan' => now()->addDays(2)->toDateString(),
+        ]);
+        Pemesanan::factory()->create([
+            'nama_kelompok' => 'Grup Kedua',
+            'tanggal_kunjungan' => now()->addDays(5)->toDateString(),
+        ]);
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.pemesanan.index'))
+            ->assertOk()
+            ->assertSeeInOrder(['Grup Pertama', 'Grup Kedua', 'Grup Ketiga']);
+    }
+
+    public function test_daftar_pemesanan_dapat_diurutkan_berdasarkan_tanggal_terjauh(): void
+    {
+        Pemesanan::factory()->create([
+            'nama_kelompok' => 'Grup Dekat',
+            'tanggal_kunjungan' => now()->addDays(2)->toDateString(),
+        ]);
+        Pemesanan::factory()->create([
+            'nama_kelompok' => 'Grup Jauh',
+            'tanggal_kunjungan' => now()->addDays(9)->toDateString(),
+        ]);
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.pemesanan.index', ['sort' => 'tanggal_kunjungan:desc']))
+            ->assertOk()
+            ->assertSeeInOrder(['Grup Jauh', 'Grup Dekat']);
+    }
+
+    public function test_daftar_pemesanan_dapat_memfilter_status_pembayaran(): void
+    {
+        Pemesanan::factory()->disetujui()->create([
+            'nama_kelompok' => 'Grup Lunas',
+            'status_pembayaran' => StatusPembayaran::Lunas,
+        ]);
+        Pemesanan::factory()->disetujui()->create([
+            'nama_kelompok' => 'Grup Belum Bayar',
+            'status_pembayaran' => StatusPembayaran::BelumDibayar,
+        ]);
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.pemesanan.index', [
+                'status_pembayaran' => StatusPembayaran::Lunas->value,
+            ]))
+            ->assertOk()
+            ->assertSee('Grup Lunas')
+            ->assertDontSee('Grup Belum Bayar');
+    }
+
+    public function test_daftar_pemesanan_dapat_dicari_berdasarkan_nama_pemesan(): void
+    {
+        $pembuat = User::factory()->create([
+            'nama' => 'Rani Pengunjung',
+            'email' => 'rani@example.com',
+        ]);
+        Pemesanan::factory()->for($pembuat, 'pengguna')->create([
+            'nama_kelompok' => 'Grup Rani',
+        ]);
+        Pemesanan::factory()->create(['nama_kelompok' => 'Grup Lain']);
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.pemesanan.index', ['q' => 'Rani']))
+            ->assertOk()
+            ->assertSee('Grup Rani')
+            ->assertDontSee('Grup Lain');
+    }
+
+    public function test_daftar_dan_detail_pemesanan_menampilkan_petugas_konfirmasi(): void
+    {
+        $petugas = User::factory()->admin()->create(['nama' => 'Petugas Konfirmasi']);
+        $pemesanan = Pemesanan::factory()->disetujui()->create([
+            'nama_kelompok' => 'Grup Terkonfirmasi',
+            'dikonfirmasi_oleh' => $petugas->id,
+        ]);
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.pemesanan.index'))
+            ->assertOk()
+            ->assertSee('Petugas Konfirmasi');
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.pemesanan.show', $pemesanan))
+            ->assertOk()
+            ->assertSee('Petugas konfirmasi')
+            ->assertSee('Petugas Konfirmasi');
+    }
+
     public function test_admin_dapat_melihat_detail_pemesanan(): void
     {
         $pemesanan = Pemesanan::factory()->create(['nama_kelompok' => 'SMA Harapan']);
@@ -142,6 +238,7 @@ class PemesananTest extends TestCase
         $this->assertDatabaseHas('pemesanan', [
             'id' => $pemesanan->id,
             'status' => StatusPemesanan::Disetujui->value,
+            'dikonfirmasi_oleh' => $admin->id,
         ]);
         $this->assertDatabaseHas('riwayat_pemesanan', [
             'pemesanan_id' => $pemesanan->id,

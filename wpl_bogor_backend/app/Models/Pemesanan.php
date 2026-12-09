@@ -26,6 +26,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
     'catatan',
     'status',
     'status_pembayaran',
+    'dikonfirmasi_oleh',
     'total_harga',
 ])]
 class Pemesanan extends Model
@@ -94,5 +95,10 @@ class Pemesanan extends Model
     public function pembayaran(): HasOne
     {
         return $this->hasOne(Pembayaran::class);
+    }
+
+    public function dikonfirmasiOleh(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'dikonfirmasi_oleh');
     }
 }

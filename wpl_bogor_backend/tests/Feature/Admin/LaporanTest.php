@@ -3,6 +3,7 @@
 namespace Tests\Feature\Admin;
 
 use App\Enums\StatusPembayaran;
+use App\Exports\LaporanPemesananExport;
 use App\Models\Pembayaran;
 use App\Models\Pemesanan;
 use App\Models\User;
@@ -78,6 +79,59 @@ class LaporanTest extends TestCase
             ->assertOk()
             ->assertSee('Dalam Periode')
             ->assertDontSee('Luar Periode');
+    }
+
+    public function test_laporan_dapat_diurutkan_berdasarkan_tanggal_kunjungan(): void
+    {
+        Pemesanan::factory()->create([
+            'nama_kelompok' => 'Laporan Awal',
+            'tanggal_kunjungan' => now()->startOfMonth()->addDay()->toDateString(),
+        ]);
+        Pemesanan::factory()->create([
+            'nama_kelompok' => 'Laporan Akhir',
+            'tanggal_kunjungan' => now()->startOfMonth()->addDays(5)->toDateString(),
+        ]);
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.laporan.index', ['sort' => 'tanggal_kunjungan:desc']))
+            ->assertOk()
+            ->assertSeeInOrder(['Laporan Akhir', 'Laporan Awal']);
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.laporan.index', ['sort' => 'tanggal_kunjungan:asc']))
+            ->assertOk()
+            ->assertSeeInOrder(['Laporan Awal', 'Laporan Akhir']);
+    }
+
+    public function test_laporan_menampilkan_petugas_konfirmasi(): void
+    {
+        $petugas = User::factory()->admin()->create(['nama' => 'Petugas Laporan']);
+        Pemesanan::factory()->disetujui()->create([
+            'nama_kelompok' => 'Grup Petugas',
+            'tanggal_kunjungan' => now()->toDateString(),
+            'dikonfirmasi_oleh' => $petugas->id,
+        ]);
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.laporan.index'))
+            ->assertOk()
+            ->assertSee('Petugas Konfirmasi')
+            ->assertSee('Petugas Laporan');
+    }
+
+    public function test_export_excel_menyertakan_kolom_petugas_konfirmasi(): void
+    {
+        $petugas = User::factory()->admin()->create(['nama' => 'Petugas Export']);
+        $pemesanan = Pemesanan::factory()->disetujui()->create([
+            'dikonfirmasi_oleh' => $petugas->id,
+        ]);
+
+        $export = new LaporanPemesananExport(
+            collect([$pemesanan]),
+        );
+
+        $this->assertContains('Dikonfirmasi Oleh', $export->headings());
+        $this->assertSame('Petugas Export', $export->map($pemesanan)[6]);
     }
 
     public function test_laporan_pdf_dapat_diunduh(): void

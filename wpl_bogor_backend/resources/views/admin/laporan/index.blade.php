@@ -4,8 +4,12 @@
 @section('subtitle', 'Rekap kunjungan, peserta, dan pembayaran')
 
 @section('content')
+    @php
+        $sort = \App\Support\PemesananSorter::resolve($filter['sort'] ?? null);
+    @endphp
+
     <form method="GET" action="{{ route('admin.laporan.index') }}" class="mb-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
-        <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
+        <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-6">
             <div>
                 <label for="dari" class="mb-1 block text-sm font-medium text-slate-700">Dari tanggal</label>
                 <input
@@ -60,6 +64,28 @@
                 </select>
             </div>
 
+            <div>
+                <label for="sort" class="mb-1 block text-sm font-medium text-slate-700">Urutkan</label>
+                <select
+                    id="sort"
+                    name="sort"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none"
+                >
+                    @if (! array_key_exists($sort['nilai'], \App\Support\PemesananSorter::OPSI))
+                        <option value="{{ $sort['nilai'] }}" selected>
+                            {{ \App\Support\PemesananSorter::KOLOM[$sort['kolom']] }}
+                            ({{ $sort['arah'] === 'asc' ? 'naik' : 'turun' }})
+                        </option>
+                    @endif
+
+                    @foreach (\App\Support\PemesananSorter::OPSI as $nilai => $label)
+                        <option value="{{ $nilai }}" @selected($sort['nilai'] === $nilai)>
+                            {{ $label }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
             <div class="flex items-end gap-2">
                 <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">
                     Terapkan
@@ -94,6 +120,8 @@
         <p class="text-sm text-slate-600">
             Periode {{ \Illuminate\Support\Carbon::parse($filter['dari'])->translatedFormat('d M Y') }}
             &ndash; {{ \Illuminate\Support\Carbon::parse($filter['sampai'])->translatedFormat('d M Y') }}
+            &middot; {{ \App\Support\PemesananSorter::KOLOM[$sort['kolom']] }}
+            {{ $sort['arah'] === 'asc' ? 'naik' : 'turun' }}
         </p>
         <div class="flex flex-wrap gap-2">
             <a href="{{ route('admin.laporan.pdf', $filter) }}" class="rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700">
@@ -110,14 +138,15 @@
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                     <tr>
-                        <th class="px-4 py-3 font-medium">Kode</th>
-                        <th class="px-4 py-3 font-medium">Tanggal</th>
-                        <th class="px-4 py-3 font-medium">Kelompok</th>
+                        <x-admin.sort-link kolom="kode_pemesanan" label="Kode" />
+                        <x-admin.sort-link kolom="tanggal_kunjungan" label="Tanggal" />
+                        <x-admin.sort-link kolom="nama_kelompok" label="Kelompok" />
                         <th class="px-4 py-3 font-medium">Pemesan</th>
-                        <th class="px-4 py-3 font-medium text-right">Peserta</th>
-                        <th class="px-4 py-3 font-medium text-right">Total</th>
-                        <th class="px-4 py-3 font-medium">Status</th>
-                        <th class="px-4 py-3 font-medium">Pembayaran</th>
+                        <th class="px-4 py-3 font-medium">Petugas Konfirmasi</th>
+                        <x-admin.sort-link kolom="jumlah_peserta" label="Peserta" class="text-right" align="right" />
+                        <x-admin.sort-link kolom="total_harga" label="Total" class="text-right" align="right" />
+                        <x-admin.sort-link kolom="status" label="Status" />
+                        <x-admin.sort-link kolom="status_pembayaran" label="Pembayaran" />
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -134,6 +163,9 @@
                             <td class="px-4 py-3">
                                 <p class="text-slate-700">{{ $item->pengguna?->nama }}</p>
                                 <p class="text-xs text-slate-500">{{ $item->pengguna?->email }}</p>
+                            </td>
+                            <td class="whitespace-nowrap px-4 py-3 text-slate-600">
+                                {{ $item->dikonfirmasiOleh?->nama ?? '—' }}
                             </td>
                             <td class="whitespace-nowrap px-4 py-3 text-right text-slate-600">
                                 {{ $item->jumlah_peserta }}
@@ -152,7 +184,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="px-4 py-10 text-center text-sm text-slate-500">
+                            <td colspan="9" class="px-4 py-10 text-center text-sm text-slate-500">
                                 Tidak ada pemesanan pada periode dan filter ini.
                             </td>
                         </tr>

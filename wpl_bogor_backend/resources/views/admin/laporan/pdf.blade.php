@@ -149,6 +149,7 @@
                 <th>Tanggal</th>
                 <th>Kelompok</th>
                 <th>Pemesan</th>
+                <th>Petugas Konfirmasi</th>
                 <th>Peserta</th>
                 <th>Snack</th>
                 <th>Total</th>
@@ -169,6 +170,7 @@
                         {{ $item->pengguna?->nama }}<br>
                         <span style="color: #6b7280;">{{ $item->pengguna?->email }}</span>
                     </td>
+                    <td>{{ $item->dikonfirmasiOleh?->nama ?? '—' }}</td>
                     <td class="angka">
                         {{ $item->jumlah_peserta }} ({{ $item->jumlah_anak }}A/{{ $item->jumlah_dewasa }}D)
                     </td>
@@ -187,7 +189,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="9" class="kosong">Tidak ada pemesanan pada periode dan filter ini.</td>
+                    <td colspan="10" class="kosong">Tidak ada pemesanan pada periode dan filter ini.</td>
                 </tr>
             @endforelse
         </tbody>

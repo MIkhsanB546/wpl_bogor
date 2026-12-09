@@ -69,6 +69,7 @@ class PemesananController extends Controller
             'riwayat.pengguna',
             'alternatifJadwal',
             'pembayaran.dicatatOleh',
+            'dikonfirmasiOleh',
         ]);
 
         return ApiResponse::success(new PemesananResource($pemesanan));
