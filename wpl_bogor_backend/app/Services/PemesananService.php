@@ -256,6 +256,56 @@ class PemesananService
         });
     }
 
+    /**
+     * Tandai pemesanan disetujui yang sudah lunas dan tanggal kunjungannya
+     * telah lewat sebagai selesai. Mengembalikan jumlah pemesanan yang berubah.
+     */
+    public function selesaikanOtomatis(): int
+    {
+        $daftarId = Pemesanan::query()
+            ->where('status', StatusPemesanan::Disetujui->value)
+            ->where('status_pembayaran', StatusPembayaran::Lunas->value)
+            ->whereDate('tanggal_kunjungan', '<', now()->toDateString())
+            ->pluck('id');
+
+        $jumlah = 0;
+
+        foreach ($daftarId as $id) {
+            $berubah = DB::transaction(function () use ($id): bool {
+                $pemesanan = Pemesanan::query()->lockForUpdate()->find($id);
+
+                if (
+                    $pemesanan === null
+                    || $pemesanan->status !== StatusPemesanan::Disetujui
+                    || $pemesanan->status_pembayaran !== StatusPembayaran::Lunas
+                    || $pemesanan->tanggal_kunjungan === null
+                    || $pemesanan->tanggal_kunjungan->toDateString() >= now()->toDateString()
+                ) {
+                    return false;
+                }
+
+                $pemesanan->status = StatusPemesanan::Selesai;
+                $pemesanan->save();
+
+                $this->catatRiwayat(
+                    $pemesanan,
+                    null,
+                    StatusPemesanan::Disetujui,
+                    StatusPemesanan::Selesai,
+                    'Tanggal kunjungan telah lewat dan pembayaran lunas; status ditandai selesai otomatis.',
+                );
+
+                return true;
+            });
+
+            if ($berubah) {
+                $jumlah++;
+            }
+        }
+
+        return $jumlah;
+    }
+
     public function tolak(Pemesanan $pemesanan, User $admin, string $alasan): Pemesanan
     {
         return $this->ubahStatus($pemesanan, $admin, StatusPemesanan::Ditolak, $alasan);

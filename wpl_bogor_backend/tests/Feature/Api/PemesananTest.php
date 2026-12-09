@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Api;
 
+use App\Enums\StatusPembayaran;
 use App\Enums\StatusPemesanan;
 use App\Models\Fasilitas;
 use App\Models\Pemesanan;
@@ -223,6 +224,26 @@ class PemesananTest extends TestCase
         Sanctum::actingAs(User::factory()->create());
 
         $this->getJson("/api/v1/pemesanan/{$pemesanan->id}")->assertForbidden();
+    }
+
+    public function test_pemesanan_lunas_yang_lewat_otomatis_selesai_di_daftar_pengunjung(): void
+    {
+        $user = User::factory()->create();
+        $pemesanan = Pemesanan::factory()->for($user, 'pengguna')->disetujui()->create([
+            'status_pembayaran' => StatusPembayaran::Lunas,
+            'tanggal_kunjungan' => now()->subDay()->toDateString(),
+        ]);
+        Sanctum::actingAs($user);
+
+        $this->getJson('/api/v1/pemesanan')
+            ->assertOk()
+            ->assertJsonPath('data.0.id', $pemesanan->id)
+            ->assertJsonPath('data.0.status', StatusPemesanan::Selesai->value);
+
+        $this->assertDatabaseHas('pemesanan', [
+            'id' => $pemesanan->id,
+            'status' => StatusPemesanan::Selesai->value,
+        ]);
     }
 
     public function test_pengunjung_dapat_membatalkan_sebelum_disetujui(): void

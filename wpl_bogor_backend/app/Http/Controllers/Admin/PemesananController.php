@@ -20,8 +20,10 @@ use Illuminate\View\View;
 
 class PemesananController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, PemesananService $pemesananService): View
     {
+        $pemesananService->selesaikanOtomatis();
+
         $sort = PemesananSorter::resolve($request->query('sort'));
 
         $query = Pemesanan::query()
@@ -65,8 +67,11 @@ class PemesananController extends Controller
         ]);
     }
 
-    public function show(Pemesanan $pemesanan): View
+    public function show(Pemesanan $pemesanan, PemesananService $pemesananService): View
     {
+        $pemesananService->selesaikanOtomatis();
+        $pemesanan->refresh();
+
         $pemesanan->load([
             'pengguna',
             'fasilitas',

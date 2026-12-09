@@ -19,8 +19,10 @@ use Illuminate\Validation\Rule;
 
 class PemesananController extends Controller
 {
-    public function index(Request $request): JsonResponse
+    public function index(Request $request, PemesananService $service): JsonResponse
     {
+        $service->selesaikanOtomatis();
+
         $request->validate([
             'status' => ['nullable', Rule::enum(StatusPemesanan::class)],
         ]);
@@ -60,9 +62,12 @@ class PemesananController extends Controller
         );
     }
 
-    public function show(Request $request, Pemesanan $pemesanan): JsonResponse
+    public function show(Request $request, Pemesanan $pemesanan, PemesananService $service): JsonResponse
     {
         Gate::authorize('view', $pemesanan);
+
+        $service->selesaikanOtomatis();
+        $pemesanan->refresh();
 
         $pemesanan->load([
             'fasilitas',

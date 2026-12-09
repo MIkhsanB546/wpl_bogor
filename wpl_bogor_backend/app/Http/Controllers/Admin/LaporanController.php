@@ -7,6 +7,7 @@ use App\Enums\StatusPemesanan;
 use App\Exports\LaporanPemesananExport;
 use App\Http\Controllers\Controller;
 use App\Models\Pemesanan;
+use App\Services\PemesananService;
 use App\Support\PemesananSorter;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Database\Eloquent\Builder;
@@ -19,8 +20,10 @@ use Symfony\Component\HttpFoundation\Response;
 
 class LaporanController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, PemesananService $pemesananService): View
     {
+        $pemesananService->selesaikanOtomatis();
+
         $filter = $this->filter($request);
         $pemesanan = $this->query($filter)->get();
 
@@ -31,8 +34,10 @@ class LaporanController extends Controller
         ]);
     }
 
-    public function pdf(Request $request): Response
+    public function pdf(Request $request, PemesananService $pemesananService): Response
     {
+        $pemesananService->selesaikanOtomatis();
+
         $filter = $this->filter($request);
         $pemesanan = $this->query($filter)->get();
 
@@ -45,8 +50,10 @@ class LaporanController extends Controller
         return $pdf->download($this->namaBerkas($filter, 'pdf'));
     }
 
-    public function excel(Request $request): BinaryFileResponse
+    public function excel(Request $request, PemesananService $pemesananService): BinaryFileResponse
     {
+        $pemesananService->selesaikanOtomatis();
+
         $filter = $this->filter($request);
         $pemesanan = $this->query($filter)->get();
 
