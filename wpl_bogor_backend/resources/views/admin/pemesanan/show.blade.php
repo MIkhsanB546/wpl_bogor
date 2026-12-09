@@ -368,6 +368,12 @@
 
                     <x-admin.detail-item label="Snack">
                         {{ $pemesanan->jumlah_snack }} porsi
+                        @if ($pemesanan->jumlah_snack > 0)
+                            <span class="text-slate-500">
+                                &middot; Rp {{ number_format($pemesanan->harga_snack, 0, ',', '.') }}/porsi
+                                &middot; Rp {{ number_format($pemesanan->subtotal_snack, 0, ',', '.') }}
+                            </span>
+                        @endif
                     </x-admin.detail-item>
 
                     <div class="sm:col-span-2">
@@ -402,6 +408,19 @@
                                     </td>
                                 </tr>
                             @endforeach
+
+                            @if ($pemesanan->jumlah_snack > 0)
+                                <tr>
+                                    <td class="py-2 pr-4 text-slate-700">Snack</td>
+                                    <td class="py-2 pr-4 text-slate-500">{{ $pemesanan->jumlah_snack }} porsi</td>
+                                    <td class="py-2 pr-4 text-right tabular-nums text-slate-700">
+                                        Rp {{ number_format($pemesanan->harga_snack, 0, ',', '.') }}
+                                    </td>
+                                    <td class="py-2 text-right font-medium tabular-nums text-slate-800">
+                                        Rp {{ number_format($pemesanan->subtotal_snack, 0, ',', '.') }}
+                                    </td>
+                                </tr>
+                            @endif
                         </tbody>
                         <tfoot>
                             <tr>
@@ -416,7 +435,9 @@
 
                 <p class="mt-3 text-xs leading-5 text-slate-500">
                     Dihitung untuk {{ $pemesanan->jumlah_peserta }} peserta.
-                    Snack {{ $pemesanan->jumlah_snack }} porsi (gratis).
+                    Snack {{ $pemesanan->jumlah_snack }} porsi &times;
+                    Rp {{ number_format($pemesanan->harga_snack, 0, ',', '.') }} =
+                    Rp {{ number_format($pemesanan->subtotal_snack, 0, ',', '.') }}.
                 </p>
             </x-admin.card>
 

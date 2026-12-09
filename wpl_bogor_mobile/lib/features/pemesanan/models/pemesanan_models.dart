@@ -126,10 +126,10 @@ class RiwayatPemesanan {
       id: (json['id'] as num?)?.toInt() ?? 0,
       statusLamaLabel: json['status_lama_label']?.toString(),
       statusBaruLabel: json['status_baru_label']?.toString() ?? '',
-      statusPembayaranLamaLabel:
-          json['status_pembayaran_lama_label']?.toString(),
-      statusPembayaranBaruLabel:
-          json['status_pembayaran_baru_label']?.toString(),
+      statusPembayaranLamaLabel: json['status_pembayaran_lama_label']
+          ?.toString(),
+      statusPembayaranBaruLabel: json['status_pembayaran_baru_label']
+          ?.toString(),
       tanggalLama: parseTanggal(json['tanggal_lama']?.toString()),
       tanggalBaru: parseTanggal(json['tanggal_baru']?.toString()),
       catatan: json['catatan']?.toString(),
@@ -149,13 +149,15 @@ class Pemesanan {
     required this.jumlahDewasa,
     required this.jumlahPeserta,
     required this.jumlahSnack,
+    required this.hargaSnack,
+    required this.subtotalSnack,
     required this.status,
     required this.statusLabel,
     required this.statusPembayaran,
     required this.statusPembayaranLabel,
     required this.totalHarga,
     required this.fasilitas,
-   required this.alternatifJadwal,
+    required this.alternatifJadwal,
     required this.riwayat,
     this.tanggalKunjungan,
     this.catatan,
@@ -172,6 +174,8 @@ class Pemesanan {
   final int jumlahDewasa;
   final int jumlahPeserta;
   final int jumlahSnack;
+  final int hargaSnack;
+  final int subtotalSnack;
   final String? catatan;
   final String status;
   final String statusLabel;
@@ -210,30 +214,40 @@ class Pemesanan {
       jumlahDewasa: (json['jumlah_dewasa'] as num?)?.toInt() ?? 0,
       jumlahPeserta: (json['jumlah_peserta'] as num?)?.toInt() ?? 0,
       jumlahSnack: (json['jumlah_snack'] as num?)?.toInt() ?? 0,
+      hargaSnack: (json['harga_snack'] as num?)?.toInt() ?? 0,
+      subtotalSnack: (json['subtotal_snack'] as num?)?.toInt() ?? 0,
       catatan: json['catatan']?.toString(),
       status: json['status']?.toString() ?? '',
       statusLabel: json['status_label']?.toString() ?? '',
       statusPembayaran: json['status_pembayaran']?.toString() ?? '',
-      statusPembayaranLabel:
-          json['status_pembayaran_label']?.toString() ?? '',
+      statusPembayaranLabel: json['status_pembayaran_label']?.toString() ?? '',
       totalHarga: (json['total_harga'] as num?)?.toInt() ?? 0,
       fasilitas: rawFasilitas is List
           ? rawFasilitas
-              .whereType<Map>()
-              .map((item) => PemesananFasilitas.fromJson(item.cast<String, dynamic>()))
-              .toList()
+                .whereType<Map>()
+                .map(
+                  (item) =>
+                      PemesananFasilitas.fromJson(item.cast<String, dynamic>()),
+                )
+                .toList()
           : <PemesananFasilitas>[],
       alternatifJadwal: rawAlternatif is List
           ? rawAlternatif
-              .whereType<Map>()
-              .map((item) => AlternatifJadwal.fromJson(item.cast<String, dynamic>()))
-              .toList()
+                .whereType<Map>()
+                .map(
+                  (item) =>
+                      AlternatifJadwal.fromJson(item.cast<String, dynamic>()),
+                )
+                .toList()
           : <AlternatifJadwal>[],
       riwayat: rawRiwayat is List
           ? rawRiwayat
-              .whereType<Map>()
-              .map((item) => RiwayatPemesanan.fromJson(item.cast<String, dynamic>()))
-              .toList()
+                .whereType<Map>()
+                .map(
+                  (item) =>
+                      RiwayatPemesanan.fromJson(item.cast<String, dynamic>()),
+                )
+                .toList()
           : <RiwayatPemesanan>[],
       pembayaran: rawPembayaran is Map
           ? Pembayaran.fromJson(rawPembayaran.cast<String, dynamic>())

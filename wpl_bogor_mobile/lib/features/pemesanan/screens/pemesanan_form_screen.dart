@@ -67,8 +67,16 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
 
   int get _jumlahPeserta => _jumlahAnak + _jumlahDewasa;
 
+  int get _jumlahSnack => int.tryParse(_snackController.text) ?? _jumlahAnak;
+
+  int get _hargaSnack {
+    final harga = context.read<MasterDataProvider>().kontak?.hargaSnack ?? 0;
+
+    return harga > 0 ? harga : 5000;
+  }
+
   int get _estimasiTotal {
-    var total = 0;
+    var total = _jumlahSnack * _hargaSnack;
 
     for (final fasilitas in context.read<MasterDataProvider>().fasilitas) {
       if (!_dipilih.contains(fasilitas.id) || fasilitas.tarif.isEmpty) {
@@ -203,9 +211,7 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
   }
 
   void _tampilkanPesan(String pesan) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(pesan)),
-    );
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(pesan)));
   }
 
   @override
@@ -214,9 +220,7 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
     final pemesanan = context.watch<PemesananProvider>();
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Ajukan Kunjungan'),
-      ),
+      appBar: AppBar(title: const Text('Ajukan Kunjungan')),
       body: SafeArea(
         child: Form(
           key: _formKey,
@@ -320,9 +324,16 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
                   Text(
                     'Total peserta: $_jumlahPeserta orang',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: const Color(0xFF475569),
-                          fontWeight: FontWeight.w600,
-                        ),
+                      color: const Color(0xFF475569),
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  Text(
+                    'Biaya snack: ${formatRupiah(_jumlahSnack * _hargaSnack)} '
+                    '($_jumlahSnack porsi)',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: const Color(0xFF64748B),
+                    ),
                   ),
                   const SizedBox(height: 12),
                   TextFormField(
@@ -331,12 +342,16 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
                     inputFormatters: <TextInputFormatter>[
                       FilteringTextInputFormatter.digitsOnly,
                     ],
-                    decoration: const InputDecoration(
-                      labelText: 'Jumlah snack (gratis)',
-                      helperText: 'Otomatis mengikuti jumlah anak, bisa diubah.',
+                    decoration: InputDecoration(
+                      labelText:
+                          'Jumlah snack (${formatRupiah(_hargaSnack)}/porsi)',
+                      helperText:
+                          'Otomatis mengikuti jumlah anak, bisa diubah.',
                     ),
                     onChanged: (_) {
-                      _snackManual = true;
+                      setState(() {
+                        _snackManual = true;
+                      });
                     },
                   ),
                 ],
@@ -362,8 +377,7 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
                         ),
                         if (masterData.errorMessage != null)
                           TextButton(
-                            onPressed: () =>
-                                masterData.load(paksa: true),
+                            onPressed: () => masterData.load(paksa: true),
                             child: const Text('Coba Lagi'),
                           ),
                       ],
@@ -374,8 +388,8 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
                   Text(
                     'Fasilitas tanpa tarif aktif tidak dikenakan biaya.',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: const Color(0xFF64748B),
-                        ),
+                      color: const Color(0xFF64748B),
+                    ),
                   ),
                 ],
               ),
@@ -404,7 +418,10 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
                 ),
                 child: Row(
                   children: <Widget>[
-                    const Icon(Icons.receipt_long_rounded, color: Color(0xFF0F766E)),
+                    const Icon(
+                      Icons.receipt_long_rounded,
+                      color: Color(0xFF0F766E),
+                    ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
@@ -416,9 +433,8 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
                           ),
                           Text(
                             formatRupiah(_estimasiTotal),
-                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                ),
+                            style: Theme.of(context).textTheme.titleLarge
+                                ?.copyWith(fontWeight: FontWeight.w700),
                           ),
                         ],
                       ),
@@ -429,9 +445,9 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
               const SizedBox(height: 8),
               Text(
                 'Biaya final ditentukan admin setelah jadwal diperiksa.',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: const Color(0xFF64748B),
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: const Color(0xFF64748B)),
               ),
               const SizedBox(height: 20),
               FilledButton(
@@ -533,8 +549,8 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
                 Text(
                   judul,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ],
             ),

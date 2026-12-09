@@ -33,6 +33,10 @@ class PemesananService
 
             $fasilitasTerpilih = $this->validasiFasilitas($data['fasilitas']);
 
+            $hargaSnack = (int) config('pemesanan.harga_snack', 5000);
+            $jumlahSnack = (int) ($data['jumlah_snack'] ?? $data['jumlah_anak']);
+            $subtotalSnack = $jumlahSnack * $hargaSnack;
+
             $pemesanan = Pemesanan::create([
                 'pengguna_id' => $pengguna->id,
                 'nama_kelompok' => $data['nama_kelompok'],
@@ -41,14 +45,16 @@ class PemesananService
                 'jumlah_anak' => $data['jumlah_anak'],
                 'jumlah_dewasa' => $data['jumlah_dewasa'],
                 'jumlah_peserta' => $jumlahPeserta,
-                'jumlah_snack' => $data['jumlah_snack'] ?? $data['jumlah_anak'],
+                'jumlah_snack' => $jumlahSnack,
+                'harga_snack' => $hargaSnack,
+                'subtotal_snack' => $subtotalSnack,
                 'catatan' => $data['catatan'] ?? null,
                 'status' => StatusPemesanan::MenungguPersetujuan,
                 'status_pembayaran' => StatusPembayaran::BelumDibayar,
                 'total_harga' => 0,
             ]);
 
-            $totalHarga = 0;
+            $totalHarga = $subtotalSnack;
 
             foreach ($fasilitasTerpilih as $item) {
                 $subtotal = $item['tarif'] ? $item['tarif']->harga * $jumlahPeserta : 0;

@@ -59,9 +59,12 @@ class Fasilitas {
       deskripsi: json['deskripsi']?.toString(),
       tarif: rawTarif is List
           ? rawTarif
-              .whereType<Map>()
-              .map((item) => TarifFasilitas.fromJson(item.cast<String, dynamic>()))
-              .toList()
+                .whereType<Map>()
+                .map(
+                  (item) =>
+                      TarifFasilitas.fromJson(item.cast<String, dynamic>()),
+                )
+                .toList()
           : <TarifFasilitas>[],
       hargaMulai: (json['harga_mulai'] as num?)?.toInt() ?? 0,
     );
@@ -84,17 +87,20 @@ class Kontak {
     required this.whatsapp,
     required this.email,
     required this.instagram,
+    this.hargaSnack = 0,
   });
 
   final String whatsapp;
   final String email;
   final String instagram;
+  final int hargaSnack;
 
   factory Kontak.fromJson(Map<String, dynamic> json) {
     return Kontak(
       whatsapp: json['whatsapp']?.toString() ?? '',
       email: json['email']?.toString() ?? '',
       instagram: json['instagram']?.toString() ?? '',
+      hargaSnack: (json['harga_snack'] as num?)?.toInt() ?? 0,
     );
   }
 }

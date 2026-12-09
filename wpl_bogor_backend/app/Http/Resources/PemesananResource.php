@@ -26,6 +26,8 @@ class PemesananResource extends JsonResource
             'jumlah_dewasa' => $this->jumlah_dewasa,
             'jumlah_peserta' => $this->jumlah_peserta,
             'jumlah_snack' => $this->jumlah_snack,
+            'harga_snack' => (int) $this->harga_snack,
+            'subtotal_snack' => (int) $this->subtotal_snack,
             'catatan' => $this->catatan,
             'status' => $this->status?->value,
             'status_label' => $this->status?->label(),

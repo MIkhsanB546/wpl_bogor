@@ -138,6 +138,7 @@
                             <td class="whitespace-nowrap px-4 py-3 text-right text-slate-600">
                                 {{ $item->jumlah_peserta }}
                                 <span class="text-xs text-slate-400">({{ $item->jumlah_anak }}A/{{ $item->jumlah_dewasa }}D)</span>
+                                <span class="block text-xs text-slate-400">{{ $item->jumlah_snack }} snack</span>
                             </td>
                             <td class="whitespace-nowrap px-4 py-3 text-right text-slate-700">
                                 Rp {{ number_format($item->total_harga, 0, ',', '.') }}

@@ -56,15 +56,19 @@ class PemesananTest extends TestCase
             ->assertJsonPath('data.nama_kelompok', 'SD Negeri 1 Bogor')
             ->assertJsonPath('data.jumlah_peserta', 12)
             ->assertJsonPath('data.jumlah_snack', 10)
+            ->assertJsonPath('data.harga_snack', 5000)
+            ->assertJsonPath('data.subtotal_snack', 50000)
             ->assertJsonPath('data.status', StatusPemesanan::MenungguPersetujuan->value)
-            ->assertJsonPath('data.total_harga', 180000)
+            ->assertJsonPath('data.total_harga', 230000)
             ->assertJsonCount(2, 'data.fasilitas');
 
         $this->assertDatabaseHas('pemesanan', [
             'pengguna_id' => $user->id,
             'nama_kelompok' => 'SD Negeri 1 Bogor',
             'jumlah_peserta' => 12,
-            'total_harga' => 180000,
+            'harga_snack' => 5000,
+            'subtotal_snack' => 50000,
+            'total_harga' => 230000,
             'status' => StatusPemesanan::MenungguPersetujuan->value,
         ]);
 
@@ -100,7 +104,31 @@ class PemesananTest extends TestCase
             'fasilitas' => [
                 ['fasilitas_id' => $fasilitas->id, 'tarif_fasilitas_id' => $fasilitas->tarif()->first()->id],
             ],
-        ])->assertCreated()->assertJsonPath('data.jumlah_snack', 7);
+        ])->assertCreated()
+            ->assertJsonPath('data.jumlah_snack', 7)
+            ->assertJsonPath('data.harga_snack', 5000)
+            ->assertJsonPath('data.subtotal_snack', 35000);
+    }
+
+    public function test_snack_dapat_dikosongkan_tanpa_biaya(): void
+    {
+        Sanctum::actingAs(User::factory()->create());
+        ['fasilitas' => $fasilitas] = $this->fasilitasBerbayar(15000);
+
+        $this->postJson('/api/v1/pemesanan', [
+            'nama_kelompok' => 'Keluarga Tanpa Snack',
+            'jenis_kelompok' => 'Keluarga',
+            'tanggal_kunjungan' => now()->addDay()->toDateString(),
+            'jumlah_anak' => 2,
+            'jumlah_dewasa' => 2,
+            'jumlah_snack' => 0,
+            'fasilitas' => [
+                ['fasilitas_id' => $fasilitas->id, 'tarif_fasilitas_id' => $fasilitas->tarif()->first()->id],
+            ],
+        ])->assertCreated()
+            ->assertJsonPath('data.jumlah_snack', 0)
+            ->assertJsonPath('data.subtotal_snack', 0)
+            ->assertJsonPath('data.total_harga', 60000);
     }
 
     public function test_fasilitas_wajib_dipilih_minimal_satu(): void

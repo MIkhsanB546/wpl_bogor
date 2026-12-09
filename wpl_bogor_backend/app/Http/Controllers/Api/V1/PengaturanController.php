@@ -15,6 +15,7 @@ class PengaturanController extends Controller
             'whatsapp' => PengaturanSistem::ambil(PengaturanSistem::KONTAK_WHATSAPP, ''),
             'email' => PengaturanSistem::ambil(PengaturanSistem::KONTAK_EMAIL, ''),
             'instagram' => PengaturanSistem::ambil(PengaturanSistem::KONTAK_INSTAGRAM, ''),
+            'harga_snack' => (int) config('pemesanan.harga_snack', 5000),
         ]);
     }
 }

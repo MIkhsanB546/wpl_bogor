@@ -16,10 +16,7 @@ void main() {
     });
 
     test('memformat tanggal dalam bahasa Indonesia', () {
-      expect(
-        formatTanggal(DateTime(2026, 12, 4)),
-        '4 Desember 2026',
-      );
+      expect(formatTanggal(DateTime(2026, 12, 4)), '4 Desember 2026');
       expect(formatTanggal(null), '-');
     });
 
@@ -84,6 +81,20 @@ void main() {
     });
   });
 
+  group('Kontak', () {
+    test('mengurai harga snack dari pengaturan publik', () {
+      final kontak = Kontak.fromJson(<String, dynamic>{
+        'whatsapp': '628123',
+        'email': 'info@example.com',
+        'instagram': '@wplbogor',
+        'harga_snack': 5000,
+      });
+
+      expect(kontak.whatsapp, '628123');
+      expect(kontak.hargaSnack, 5000);
+    });
+  });
+
   group('Pemesanan', () {
     Map<String, dynamic> contohJson() {
       return <String, dynamic>{
@@ -96,6 +107,8 @@ void main() {
         'jumlah_dewasa': 4,
         'jumlah_peserta': 24,
         'jumlah_snack': 20,
+        'harga_snack': 5000,
+        'subtotal_snack': 100000,
         'catatan': 'Membawa rombongan besar.',
         'status': 'disetujui',
         'status_label': 'Disetujui',
@@ -154,6 +167,9 @@ void main() {
       expect(pemesanan.id, 7);
       expect(pemesanan.kodePemesanan, 'WPL-2026-0007');
       expect(pemesanan.jumlahPeserta, 24);
+      expect(pemesanan.jumlahSnack, 20);
+      expect(pemesanan.hargaSnack, 5000);
+      expect(pemesanan.subtotalSnack, 100000);
       expect(pemesanan.tanggalKunjungan, DateTime(2026, 12, 10));
       expect(pemesanan.fasilitas, hasLength(1));
       expect(pemesanan.fasilitas.first.namaTarif, 'Dengan Pemandu');

@@ -150,6 +150,7 @@
                 <th>Kelompok</th>
                 <th>Pemesan</th>
                 <th>Peserta</th>
+                <th>Snack</th>
                 <th>Total</th>
                 <th>Status</th>
                 <th>Pembayaran</th>
@@ -171,6 +172,10 @@
                     <td class="angka">
                         {{ $item->jumlah_peserta }} ({{ $item->jumlah_anak }}A/{{ $item->jumlah_dewasa }}D)
                     </td>
+                    <td class="angka">
+                        {{ $item->jumlah_snack }} porsi<br>
+                        Rp {{ number_format($item->subtotal_snack, 0, ',', '.') }}
+                    </td>
                     <td class="angka">Rp {{ number_format($item->total_harga, 0, ',', '.') }}</td>
                     <td>{{ $item->status?->label() }}</td>
                     <td>
@@ -182,7 +187,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="8" class="kosong">Tidak ada pemesanan pada periode dan filter ini.</td>
+                    <td colspan="9" class="kosong">Tidak ada pemesanan pada periode dan filter ini.</td>
                 </tr>
             @endforelse
         </tbody>

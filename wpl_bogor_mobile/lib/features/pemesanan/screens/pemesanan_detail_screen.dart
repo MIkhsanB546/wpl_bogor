@@ -60,7 +60,10 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
     );
   }
 
-  Future<void> _terimaAlternatif(Pemesanan pesanan, AlternatifJadwal alternatif) async {
+  Future<void> _terimaAlternatif(
+    Pemesanan pesanan,
+    AlternatifJadwal alternatif,
+  ) async {
     final setuju = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -88,10 +91,7 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
     }
 
     final provider = context.read<PemesananProvider>();
-    final berhasil = await provider.terimaAlternatif(
-      pesanan.id,
-      alternatif.id,
-    );
+    final berhasil = await provider.terimaAlternatif(pesanan.id, alternatif.id);
 
     if (!mounted) {
       return;
@@ -150,9 +150,7 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
   }
 
   void _tampilkanPesan(String pesan) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(pesan)),
-    );
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(pesan)));
   }
 
   @override
@@ -176,16 +174,9 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
     );
   }
 
-  Widget _isi(
-    PemesananProvider provider,
-    Pemesanan? pesanan,
-    bool sedangAksi,
-  ) {
+  Widget _isi(PemesananProvider provider, Pemesanan? pesanan, bool sedangAksi) {
     if (pesanan == null && provider.errorDetail != null) {
-      return ErrorView(
-        message: provider.errorDetail!,
-        onRetry: _muatUlang,
-      );
+      return ErrorView(message: provider.errorDetail!, onRetry: _muatUlang);
     }
 
     if (pesanan == null) {
@@ -224,16 +215,15 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
                 ),
               ),
             ),
-          if (!pesanan.bisaDibatalkan &&
-              pesanan.status == 'disetujui')
+          if (!pesanan.bisaDibatalkan && pesanan.status == 'disetujui')
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
                 'Perubahan atau pembatalan setelah disetujui harus melalui admin.',
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: const Color(0xFF64748B),
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: const Color(0xFF64748B)),
               ),
             ),
         ],
@@ -254,8 +244,8 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
                   child: Text(
                     pesanan.kodePemesanan ?? '-',
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: const Color(0xFF64748B),
-                        ),
+                      color: const Color(0xFF64748B),
+                    ),
                   ),
                 ),
                 StatusBadge(
@@ -267,16 +257,16 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
             const SizedBox(height: 10),
             Text(
               pesanan.namaKelompok,
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 4),
             Text(
               pesanan.jenisKelompok,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: const Color(0xFF64748B),
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: const Color(0xFF64748B)),
             ),
             const Divider(height: 28),
             _barisInfo(
@@ -293,7 +283,8 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
             _barisInfo(
               Icons.cake_rounded,
               'Snack',
-              '${pesanan.jumlahSnack} porsi (gratis)',
+              '${pesanan.jumlahSnack} porsi · '
+                  '${formatRupiah(pesanan.subtotalSnack)}',
             ),
             _barisInfo(
               Icons.payments_rounded,
@@ -331,9 +322,9 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
                   child: Text(
                     'Konfirmasi Jadwal Alternatif',
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: const Color(0xFF5B21B6),
-                        ),
+                      fontWeight: FontWeight.w700,
+                      color: const Color(0xFF5B21B6),
+                    ),
                   ),
                 ),
               ],
@@ -474,8 +465,8 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
                 Text(
                   formatRupiah(pesanan.totalHarga),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ],
             ),
@@ -497,8 +488,7 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
                   'Dicatat oleh',
                   pembayaran.dicatatOleh!,
                 ),
-              if (pembayaran.catatan != null &&
-                  pembayaran.catatan!.isNotEmpty)
+              if (pembayaran.catatan != null && pembayaran.catatan!.isNotEmpty)
                 _barisInfo(
                   Icons.sticky_note_2_outlined,
                   'Catatan',
@@ -507,9 +497,9 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
             ] else
               Text(
                 _pesanPembayaran(pesanan),
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: const Color(0xFF475569),
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: const Color(0xFF475569)),
               ),
           ],
         ),
@@ -542,7 +532,7 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            _judulKartu(Icons.apartment_rounded, 'Fasilitas'),
+            _judulKartu(Icons.receipt_long_rounded, 'Rincian Biaya'),
             const SizedBox(height: 10),
             ...pesanan.fasilitas.map((item) {
               return Padding(
@@ -574,13 +564,49 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
                     ),
                     const SizedBox(width: 12),
                     Text(
-                      item.subtotal > 0 ? formatRupiah(item.subtotal) : 'Gratis',
+                      item.subtotal > 0
+                          ? formatRupiah(item.subtotal)
+                          : 'Gratis',
                       style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
                   ],
                 ),
               );
             }),
+            if (pesanan.jumlahSnack > 0)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          const Text(
+                            'Snack',
+                            style: TextStyle(fontWeight: FontWeight.w500),
+                          ),
+                          Text(
+                            pesanan.hargaSnack > 0
+                                ? '${pesanan.jumlahSnack} porsi · '
+                                      '${formatRupiah(pesanan.hargaSnack)}/porsi'
+                                : '${pesanan.jumlahSnack} porsi · Gratis',
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Text(
+                      pesanan.subtotalSnack > 0
+                          ? formatRupiah(pesanan.subtotalSnack)
+                          : 'Gratis',
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                  ],
+                ),
+              ),
             const Divider(),
             Row(
               children: <Widget>[
@@ -592,8 +618,8 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
                 Text(
                   formatRupiah(pesanan.totalHarga),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ],
             ),
@@ -669,7 +695,8 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
                             status,
                             style: const TextStyle(fontWeight: FontWeight.w600),
                           ),
-                          if (item.tanggalLama != null || item.tanggalBaru != null)
+                          if (item.tanggalLama != null ||
+                              item.tanggalBaru != null)
                             Text(
                               _teksTanggalRiwayat(item),
                               style: Theme.of(context).textTheme.bodySmall,
@@ -689,9 +716,8 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
                               if (item.oleh != null) item.oleh!,
                               formatTanggalWaktu(item.dibuatPada),
                             ].join(' · '),
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                  color: const Color(0xFF94A3B8),
-                                ),
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(color: const Color(0xFF94A3B8)),
                           ),
                         ],
                       ),
@@ -727,9 +753,9 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
         const SizedBox(width: 8),
         Text(
           judul,
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
         ),
       ],
     );
@@ -745,10 +771,7 @@ class _PemesananDetailScreenState extends State<PemesananDetailScreen> {
           const SizedBox(width: 8),
           SizedBox(
             width: 118,
-            child: Text(
-              label,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+            child: Text(label, style: Theme.of(context).textTheme.bodySmall),
           ),
           Expanded(
             child: Text(
@@ -800,9 +823,7 @@ class _DialogAlasanState extends State<_DialogAlasan> {
             controller: _controller,
             maxLength: 500,
             maxLines: 2,
-            decoration: const InputDecoration(
-              labelText: 'Alasan (opsional)',
-            ),
+            decoration: const InputDecoration(labelText: 'Alasan (opsional)'),
           ),
         ],
       ),
