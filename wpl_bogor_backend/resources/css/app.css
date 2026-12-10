@@ -6,4 +6,54 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-serif: 'Lora', ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+
+    --color-lembaga-50: #f4f7fb;
+    --color-lembaga-100: #e8eef7;
+    --color-lembaga-200: #cbd9ea;
+    --color-lembaga-300: #a1b8d3;
+    --color-lembaga-400: #6f90b6;
+    --color-lembaga-500: #4d719b;
+    --color-lembaga-600: #3a5a80;
+    --color-lembaga-700: #304969;
+    --color-lembaga-800: #283d57;
+    --color-lembaga-900: #162f4b;
+    --color-lembaga-950: #0b1d31;
+
+    --color-emas-50: #fcf8ec;
+    --color-emas-100: #f8efcc;
+    --color-emas-200: #f0dd97;
+    --color-emas-300: #e6c45e;
+    --color-emas-400: #ddae37;
+    --color-emas-500: #cc9726;
+    --color-emas-600: #ad771e;
+    --color-emas-700: #8b591b;
+    --color-emas-800: #74481d;
+    --color-emas-900: #633d1e;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    text-rendering: optimizeLegibility;
+}
+
+.pola-arsip {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+}
+
+.pola-titik {
+    background-image: radial-gradient(rgba(11, 29, 49, 0.14) 1px, transparent 1px);
+    background-size: 18px 18px;
+}
+
+.bingkai-emas {
+    box-shadow:
+        0 0 0 1px rgba(204, 151, 38, 0.5),
+        0 0 0 8px #f7f2e6;
 }

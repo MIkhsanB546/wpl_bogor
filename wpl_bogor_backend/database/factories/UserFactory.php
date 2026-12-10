@@ -27,6 +27,13 @@ class UserFactory extends Factory
         ];
     }
 
+    public function configure(): static
+    {
+        return $this->afterMaking(function (User $user): void {
+            $user->role ??= Role::Pengunjung;
+        });
+    }
+
     public function admin(): static
     {
         return $this->afterMaking(fn (User $user) => $user->role = Role::Admin);

@@ -7,11 +7,42 @@ use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\PemesananController;
 use App\Http\Controllers\Admin\PengaturanController;
 use App\Http\Controllers\Admin\TarifFasilitasController;
+use App\Http\Controllers\Web\AuthController as AuthPengunjungController;
+use App\Http\Controllers\Web\BerandaController;
+use App\Http\Controllers\Web\PemesananSayaController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/', [BerandaController::class, 'index'])->name('beranda');
+
+Route::middleware('guest')->group(function () {
+    Route::get('masuk', [AuthPengunjungController::class, 'masuk'])->name('masuk');
+    Route::post('masuk', [AuthPengunjungController::class, 'simpanMasuk'])
+        ->middleware('throttle:5,1')
+        ->name('masuk.store');
+    Route::get('daftar', [AuthPengunjungController::class, 'daftar'])->name('daftar');
+    Route::post('daftar', [AuthPengunjungController::class, 'simpanDaftar'])
+        ->middleware('throttle:5,1')
+        ->name('daftar.store');
 });
+
+Route::post('keluar', [AuthPengunjungController::class, 'keluar'])
+    ->middleware('auth')
+    ->name('keluar');
+
+Route::middleware(['auth', 'role:pengunjung'])
+    ->prefix('pemesanan')
+    ->name('pemesanan-saya.')
+    ->group(function () {
+        Route::get('/', [PemesananSayaController::class, 'index'])->name('index');
+        Route::get('baru', [PemesananSayaController::class, 'create'])->name('create');
+        Route::post('/', [PemesananSayaController::class, 'store'])->name('store');
+        Route::get('{pemesanan}', [PemesananSayaController::class, 'show'])->name('show');
+        Route::post('{pemesanan}/batalkan', [PemesananSayaController::class, 'batalkan'])->name('batalkan');
+        Route::post('{pemesanan}/alternatif/{alternatif}/terima', [PemesananSayaController::class, 'terimaAlternatif'])
+            ->name('alternatif.terima');
+        Route::post('{pemesanan}/alternatif/tolak', [PemesananSayaController::class, 'tolakAlternatif'])
+            ->name('alternatif.tolak');
+    });
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('guest')->group(function () {

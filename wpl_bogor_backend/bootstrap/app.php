@@ -24,7 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         $middleware->redirectGuestsTo(
-            fn (Request $request) => $request->is('admin', 'admin/*') ? route('admin.login') : '/',
+            fn (Request $request) => $request->is('admin', 'admin/*') ? route('admin.login') : route('masuk'),
         );
 
         $middleware->redirectUsersTo(

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" role="img" aria-labelledby="judul">
+  <title id="judul">Ilustrasi budaya literasi dan ruang anak</title>
+  <defs>
+    <linearGradient id="latar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf8ef"/>
+      <stop offset="1" stop-color="#f3ecdd"/>
+    </linearGradient>
+    <linearGradient id="buku" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdfaf3"/>
+      <stop offset="1" stop-color="#f0e6d2"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="760" fill="url(#latar)"/>
+  <circle cx="500" cy="300" r="210" fill="#e6c45e" opacity=".14"/>
+  <circle cx="500" cy="300" r="150" fill="#e6c45e" opacity=".12"/>
+  <circle cx="820" cy="140" r="70" fill="#cbd9ea" opacity=".55"/>
+
+  <!-- Sinar -->
+  <g stroke="#ddae37" stroke-width="5" stroke-linecap="round" opacity=".65">
+    <path d="M500 56v54"/>
+    <path d="M352 110l38 38"/>
+    <path d="M648 110l-38 38"/>
+    <path d="M292 258h54"/>
+    <path d="M654 258h54"/>
+  </g>
+
+  <!-- Buku terbuka -->
+  <g>
+    <path d="M500 642c-88-52-172-66-252-52V266c80-14 164 0 252 52z" fill="url(#buku)" stroke="#162f4b" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M500 642c88-52 172-66 252-52V266c-80-14-164 0-252 52z" fill="url(#buku)" stroke="#162f4b" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M500 318v324" stroke="#162f4b" stroke-width="7"/>
+    <path d="M286 300c62-8 128 4 190 42M286 360c62-8 128 4 190 42M286 420c62-8 128 4 190 42M286 480c62-8 128 4 190 42" fill="none" stroke="#cbd9ea" stroke-width="5" stroke-linecap="round"/>
+    <path d="M714 300c-62-8-128 4-190 42M714 360c-62-8-128 4-190 42M714 420c-62-8-128 4-190 42M714 480c-62-8-128 4-190 42" fill="none" stroke="#cbd9ea" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Huruf mengambang -->
+  <g font-family="Georgia, serif" font-weight="700" fill="#162f4b" opacity=".75">
+    <text x="206" y="200" font-size="58">A</text>
+    <text x="736" y="168" font-size="46" fill="#cc9726">b</text>
+    <text x="806" y="360" font-size="52">c</text>
+    <text x="154" y="420" font-size="42" fill="#cc9726">d</text>
+    <text x="676" y="470" font-size="38">e</text>
+  </g>
+
+  <!-- Tanaman -->
+  <g>
+    <path d="M760 642h60l-10 70h-40z" fill="#a06c3c"/>
+    <path d="M790 642c-46-24-62-62-48-98 38 8 58 42 48 98zM790 642c42-22 62-54 52-88-36 6-58 36-52 88z" fill="#5f7f66"/>
+  </g>
+  <g>
+    <path d="M150 648h50l-8 56h-34z" fill="#a06c3c"/>
+    <path d="M175 648c-34-18-48-46-38-74 28 6 44 30 38 74zM175 648c32-18 46-42 40-68-26 4-44 26-40 68z" fill="#5f7f66"/>
+  </g>
+
+  <!-- Garis dekoratif -->
+  <path d="M96 700h120" stroke="#ddae37" stroke-width="4"/>
+  <path d="M784 700h120" stroke="#ddae37" stroke-width="4"/>
+</svg>
