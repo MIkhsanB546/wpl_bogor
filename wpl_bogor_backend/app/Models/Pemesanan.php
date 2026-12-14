@@ -68,7 +68,7 @@ class Pemesanan extends Model
 
     public function pengguna(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'pengguna_id');
+        return $this->belongsTo(User::class, 'pengguna_id')->withTrashed();
     }
 
     public function fasilitas(): HasMany
@@ -97,6 +97,6 @@ class Pemesanan extends Model
 
     public function dikonfirmasiOleh(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'dikonfirmasi_oleh');
+        return $this->belongsTo(User::class, 'dikonfirmasi_oleh')->withTrashed();
     }
 }

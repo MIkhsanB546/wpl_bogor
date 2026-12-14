@@ -22,12 +22,18 @@
                     </p>
                 </div>
 
-                <a href="{{ route('pemesanan-saya.create') }}" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-emas-400 px-5 py-3 text-sm font-semibold text-lembaga-950 shadow-lg shadow-emas-500/20 transition hover:bg-emas-300">
-                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
-                    </svg>
-                    Ajukan Kunjungan
-                </a>
+                <div class="flex shrink-0 flex-wrap items-center gap-3">
+                    <a href="{{ route('akun.edit') }}" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/15">
+                        <x-publik.ikon nama="pengguna" kelas="h-4 w-4" />
+                        Akun Saya
+                    </a>
+                    <a href="{{ route('pemesanan-saya.create') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-emas-400 px-5 py-3 text-sm font-semibold text-lembaga-950 shadow-lg shadow-emas-500/20 transition hover:bg-emas-300">
+                        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+                        </svg>
+                        Ajukan Kunjungan
+                    </a>
+                </div>
             </div>
         </div>
     </section>

@@ -21,6 +21,8 @@ Route::prefix('v1')->group(function () {
         Route::post('/auth/logout', [AuthController::class, 'logout']);
         Route::get('/profil', [ProfilController::class, 'show']);
         Route::put('/profil', [ProfilController::class, 'update']);
+        Route::put('/profil/kata-sandi', [ProfilController::class, 'updatePassword']);
+        Route::delete('/profil', [ProfilController::class, 'destroy']);
 
         Route::get('/pemesanan', [PemesananController::class, 'index']);
         Route::post('/pemesanan', [PemesananController::class, 'store']);

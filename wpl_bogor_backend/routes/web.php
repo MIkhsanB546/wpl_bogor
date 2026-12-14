@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\PemesananController;
 use App\Http\Controllers\Admin\PengaturanController;
 use App\Http\Controllers\Admin\PenggunaController;
 use App\Http\Controllers\Admin\TarifFasilitasController;
+use App\Http\Controllers\Web\AkunController;
 use App\Http\Controllers\Web\AuthController as AuthPengunjungController;
 use App\Http\Controllers\Web\BerandaController;
 use App\Http\Controllers\Web\PemesananSayaController;
@@ -29,6 +30,16 @@ Route::middleware('guest')->group(function () {
 Route::post('keluar', [AuthPengunjungController::class, 'keluar'])
     ->middleware('auth')
     ->name('keluar');
+
+Route::middleware(['auth', 'role:pengunjung'])
+    ->prefix('akun')
+    ->name('akun.')
+    ->group(function () {
+        Route::get('/', [AkunController::class, 'edit'])->name('edit');
+        Route::put('/', [AkunController::class, 'update'])->name('update');
+        Route::put('kata-sandi', [AkunController::class, 'updatePassword'])->name('password');
+        Route::delete('/', [AkunController::class, 'destroy'])->name('destroy');
+    });
 
 Route::middleware(['auth', 'role:pengunjung'])
     ->prefix('pemesanan')

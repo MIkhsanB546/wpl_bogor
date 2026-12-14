@@ -18,6 +18,13 @@ headers {
 body:json {
   {
   "nama": "Nama Pengunjung Contoh",
-  "nomor_telepon": "081200000000"
+  "email": "pengunjung-baru@example.test",
+  "nomor_telepon": "081200000000",
+  "current_password": "kata-sandi-contoh"
 }
+}
+
+docs {
+  `current_password` wajib diisi dengan kata sandi akun saat ini hanya jika
+  alamat email diubah. Bila email tetap, field tersebut boleh dihilangkan.
 }

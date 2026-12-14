@@ -52,6 +52,9 @@
                         <a href="{{ route('pemesanan-saya.index') }}" class="rounded-lg bg-lembaga-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-lembaga-800">
                             Pemesanan Saya
                         </a>
+                        <a href="{{ route('akun.edit') }}" class="text-sm font-medium text-slate-500 transition hover:text-lembaga-800">
+                            Akun
+                        </a>
                     @endif
                     <form method="POST" action="{{ route('keluar') }}">
                         @csrf
@@ -95,6 +98,9 @@
                             @else
                                 <a href="{{ route('pemesanan-saya.index') }}" class="block rounded-lg bg-lembaga-900 px-3 py-2 text-center text-sm font-semibold text-white">
                                     Pemesanan Saya
+                                </a>
+                                <a href="{{ route('akun.edit') }}" class="block rounded-lg border border-lembaga-200 px-3 py-2 text-center text-sm font-semibold text-lembaga-800 hover:bg-lembaga-50">
+                                    Akun Saya
                                 </a>
                             @endif
                             <form method="POST" action="{{ route('keluar') }}">

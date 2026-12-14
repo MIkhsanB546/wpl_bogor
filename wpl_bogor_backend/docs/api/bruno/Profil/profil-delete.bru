@@ -1,0 +1,28 @@
+meta {
+  name: Hapus akun pengunjung
+  type: http
+  seq: 4
+}
+
+
+delete {
+  url: {{baseUrl}}/profil
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+  "password": "kata-sandi-contoh"
+}
+}
+
+docs {
+  Akun dihapus lunak dan data pribadinya dianonimkan; riwayat pemesanan tetap
+  disimpan untuk admin. Penghapusan ditolak selama masih ada pemesanan
+  menunggu persetujuan, menunggu konfirmasi alternatif, atau disetujui.
+}

@@ -50,7 +50,9 @@ di dalam collection atau berkas yang di-commit.
 | GET | `/fasilitas` | Publik | Fasilitas aktif beserta tarif aktif. |
 | GET | `/pengaturan/kontak` | Publik | Kontak publik dan harga snack. |
 | GET | `/profil` | Bearer | Profil pengguna yang sedang login. |
-| PUT | `/profil` | Bearer | Ubah nama dan nomor telepon. |
+| PUT | `/profil` | Bearer | Ubah nama, email, dan nomor telepon; perubahan email wajib `current_password`. |
+| PUT | `/profil/kata-sandi` | Bearer | Ubah kata sandi dan cabut token lain. |
+| DELETE | `/profil` | Bearer | Hapus akun (soft delete + anonimisasi) dengan konfirmasi kata sandi. |
 | GET | `/pemesanan` | Bearer | Daftar pemesanan milik pengguna (paginasi 10). |
 | POST | `/pemesanan` | Bearer | Buat pemesanan baru. |
 | GET | `/pemesanan/{pemesanan}` | Bearer | Detail pemesanan beserta relasinya. |

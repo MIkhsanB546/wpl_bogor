@@ -50,6 +50,6 @@ class RiwayatPemesanan extends Model
 
     public function pengguna(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'pengguna_id');
+        return $this->belongsTo(User::class, 'pengguna_id')->withTrashed();
     }
 }

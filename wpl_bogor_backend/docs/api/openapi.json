@@ -914,7 +914,7 @@
             },
             "put": {
                 "operationId": "profil.update",
-                "description": "Hanya nama dan nomor telepon yang dapat diubah melalui API mobile.\nEmail dan kata sandi tidak diubah pada endpoint ini.",
+                "description": "Nama dan nomor telepon dapat diubah langsung. Perubahan email wajib\nmenyertakan kata sandi saat ini pada field `current_password`.\nKata sandi diubah melalui endpoint tersendiri.",
                 "summary": "Perbarui profil pengunjung",
                 "tags": [
                     "Profil"
@@ -945,6 +945,121 @@
                                         },
                                         "data": {
                                             "$ref": "#/components/schemas/UserResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/WplAuthenticationError"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/WplValidationError"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "profil.destroy",
+                "description": "Akun dihapus lunak dan data pribadinya dianonimkan. Riwayat pemesanan\ntetap disimpan untuk kebutuhan admin. Penghapusan ditolak selama masih\nada pemesanan berstatus menunggu persetujuan, menunggu konfirmasi\nalternatif, atau disetujui.",
+                "summary": "Hapus akun pengunjung",
+                "tags": [
+                    "Profil"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "password": {
+                                        "type": "string",
+                                        "description": "Kata sandi akun untuk konfirmasi penghapusan."
+                                    }
+                                },
+                                "required": [
+                                    "password"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "null"
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/WplAuthenticationError"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/WplValidationError"
+                    }
+                }
+            }
+        },
+        "/profil/kata-sandi": {
+            "put": {
+                "operationId": "profil.updatePassword",
+                "description": "Token lain milik pengguna dicabut setelah kata sandi berubah. Token yang\ndipakai untuk request ini tetap berlaku.",
+                "summary": "Ubah kata sandi pengunjung",
+                "tags": [
+                    "Profil"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdatePasswordRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "null"
                                         }
                                     },
                                     "required": [
@@ -1663,6 +1778,30 @@
                 },
                 "title": "TolakAlternatifRequest"
             },
+            "UpdatePasswordRequest": {
+                "type": "object",
+                "properties": {
+                    "current_password": {
+                        "type": "string",
+                        "description": "Kata sandi saat ini."
+                    },
+                    "password": {
+                        "type": "string",
+                        "description": "Kata sandi baru minimal 8 karakter.",
+                        "minLength": 8
+                    },
+                    "password_confirmation": {
+                        "type": "string",
+                        "minLength": 8
+                    }
+                },
+                "required": [
+                    "current_password",
+                    "password",
+                    "password_confirmation"
+                ],
+                "title": "UpdatePasswordRequest"
+            },
             "UpdateProfilRequest": {
                 "type": "object",
                 "properties": {
@@ -1671,6 +1810,12 @@
                         "description": "Nama lengkap pengunjung.",
                         "maxLength": 100
                     },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "description": "Alamat email unik pengunjung.",
+                        "maxLength": 150
+                    },
                     "nomor_telepon": {
                         "type": [
                             "string",
@@ -1678,6 +1823,13 @@
                         ],
                         "description": "Nomor telepon pengunjung (opsional).",
                         "maxLength": 20
+                    },
+                    "current_password": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Kata sandi saat ini; wajib bila mengubah email."
                     }
                 },
                 "required": [

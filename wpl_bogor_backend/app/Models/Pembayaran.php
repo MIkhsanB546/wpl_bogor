@@ -52,6 +52,6 @@ class Pembayaran extends Model
 
     public function dicatatOleh(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'dicatat_oleh');
+        return $this->belongsTo(User::class, 'dicatat_oleh')->withTrashed();
     }
 }
