@@ -13,12 +13,12 @@ class BrandMark extends StatelessWidget {
     return Container(
       width: size,
       height: size,
+      padding: EdgeInsets.all(size * 0.12),
       decoration: BoxDecoration(
-        gradient: onDark ? null : AppTheme.blueGradient,
-        color: onDark ? Colors.white.withValues(alpha: 0.16) : null,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(size * 0.3),
         border: onDark
-            ? Border.all(color: Colors.white.withValues(alpha: 0.24))
+            ? Border.all(color: Colors.white.withValues(alpha: 0.32))
             : null,
         boxShadow: onDark
             ? null
@@ -30,10 +30,10 @@ class BrandMark extends StatelessWidget {
                 ),
               ],
       ),
-      child: Icon(
-        Icons.auto_stories_rounded,
-        color: Colors.white,
-        size: size * 0.52,
+      child: Image.asset(
+        'assets/images/wplbogor-logo.png',
+        fit: BoxFit.contain,
+        semanticLabel: 'Logo WPL Bogor',
       ),
     );
   }

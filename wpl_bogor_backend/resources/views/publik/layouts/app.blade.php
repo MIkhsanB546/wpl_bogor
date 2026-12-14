@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b1d31">
+    <link rel="icon" type="image/x-icon" href="{{ asset('images/wplbogor-icon.ico') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/wplbogor-logo.png') }}">
     <title>@yield('judul', 'Perpustakaan dan Galeri Kota Bogor')</title>
     <meta name="description" content="@yield('deskripsi', 'Situs resmi Perpustakaan dan Galeri Kota Bogor. Informasi koleksi, layanan, keanggotaan, dan pengajuan kunjungan WPL.')">
 

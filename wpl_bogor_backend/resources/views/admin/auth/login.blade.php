@@ -3,6 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="{{ asset('images/wplbogor-icon.ico') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/wplbogor-logo.png') }}">
     <title>Masuk Admin — {{ config('app.name') }}</title>
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite('resources/css/app.css')
@@ -11,7 +13,14 @@
 <body class="flex min-h-screen items-center justify-center bg-slate-100 px-4 py-10 text-slate-800 antialiased">
     <div class="w-full max-w-md rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
         <div class="mb-6 text-center">
-            <p class="text-2xl font-bold text-slate-900">WPL Bogor</p>
+            <img
+                src="{{ asset('images/wplbogor-logo.svg') }}"
+                alt="Logo WPL Bogor"
+                width="80"
+                height="80"
+                class="mx-auto h-20 w-20 object-contain"
+            >
+            <p class="mt-3 text-2xl font-bold text-slate-900">WPL Bogor</p>
             <p class="mt-1 text-sm text-slate-500">Masuk ke dashboard admin</p>
         </div>
 

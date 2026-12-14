@@ -3,6 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="{{ asset('images/wplbogor-icon.ico') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/wplbogor-logo.png') }}">
     <title>@yield('title', 'Dashboard') — {{ config('app.name') }}</title>
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite('resources/css/app.css')
@@ -12,8 +14,21 @@
     <div class="flex min-h-screen">
         <aside class="hidden w-64 flex-col bg-slate-900 text-slate-100 md:flex">
             <div class="border-b border-slate-800 px-6 py-5">
-                <p class="text-lg font-semibold">WPL Bogor</p>
-                <p class="text-xs text-slate-400">Admin Dashboard</p>
+                <div class="flex items-center gap-3">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5">
+                        <img
+                            src="{{ asset('images/wplbogor-logo.svg') }}"
+                            alt="Logo WPL Bogor"
+                            width="40"
+                            height="40"
+                            class="h-full w-full object-contain"
+                        >
+                    </span>
+                    <div>
+                        <p class="text-lg font-semibold leading-tight">WPL Bogor</p>
+                        <p class="text-xs text-slate-400">Admin Dashboard</p>
+                    </div>
+                </div>
             </div>
 
             @php
