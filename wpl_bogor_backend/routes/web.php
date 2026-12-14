@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\FasilitasController;
 use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\PemesananController;
 use App\Http\Controllers\Admin\PengaturanController;
+use App\Http\Controllers\Admin\PenggunaController;
 use App\Http\Controllers\Admin\TarifFasilitasController;
 use App\Http\Controllers\Web\AuthController as AuthPengunjungController;
 use App\Http\Controllers\Web\BerandaController;
@@ -91,4 +92,16 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('laporan/pdf', [LaporanController::class, 'pdf'])->name('laporan.pdf');
         Route::get('laporan/excel', [LaporanController::class, 'excel'])->name('laporan.excel');
     });
+
+    Route::middleware(['auth', 'role:super_admin'])
+        ->prefix('pengguna')
+        ->name('pengguna.')
+        ->group(function () {
+            Route::get('/', [PenggunaController::class, 'index'])->name('index');
+            Route::get('baru', [PenggunaController::class, 'create'])->name('create');
+            Route::post('/', [PenggunaController::class, 'store'])->name('store');
+            Route::get('{pengguna}/edit', [PenggunaController::class, 'edit'])->name('edit');
+            Route::put('{pengguna}', [PenggunaController::class, 'update'])->name('update');
+            Route::post('{pengguna}/status', [PenggunaController::class, 'ubahStatus'])->name('status');
+        });
 });

@@ -21,4 +21,9 @@ enum Role: string
     {
         return in_array($this, [self::Admin, self::SuperAdmin], true);
     }
+
+    public function isSuperAdmin(): bool
+    {
+        return $this === self::SuperAdmin;
+    }
 }
