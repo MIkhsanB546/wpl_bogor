@@ -7,6 +7,8 @@
         $alternatifDitawarkan = $pemesanan->alternatifJadwal->where('status', \App\Enums\StatusAlternatif::Ditawarkan);
         $bisaDibatalkan = (bool) $pemesanan->status?->bisaDibatalkan();
         $total = (int) $pemesanan->total_harga;
+        $layananPerOrang = (int) $pemesanan->fasilitas->sum('harga_satuan');
+        $subtotalLayanan = (int) $pemesanan->fasilitas->sum('subtotal');
         $kelasBanner = match (true) {
             in_array($pemesanan->status, [\App\Enums\StatusPemesanan::Ditolak, \App\Enums\StatusPemesanan::Dibatalkan], true) => 'border-rose-200 bg-rose-50 text-rose-900',
             $pemesanan->status === \App\Enums\StatusPemesanan::Selesai => 'border-sky-200 bg-sky-50 text-sky-900',
@@ -205,9 +207,33 @@
                                     @endif
                                 </tbody>
                                 <tfoot>
+                                    <tr class="border-t border-lembaga-100">
+                                        <td colspan="2" class="pt-4 text-right text-sm text-slate-500">
+                                            Biaya layanan
+                                            <span class="block text-xs text-slate-400">
+                                                Rp {{ number_format($layananPerOrang, 0, ',', '.') }}/orang &times; {{ $pemesanan->jumlah_peserta }} orang
+                                            </span>
+                                        </td>
+                                        <td class="pt-4 text-right font-medium tabular-nums text-lembaga-950">
+                                            Rp {{ number_format($subtotalLayanan, 0, ',', '.') }}
+                                        </td>
+                                    </tr>
+                                    @if ((int) $pemesanan->jumlah_snack > 0)
+                                        <tr>
+                                            <td colspan="2" class="pt-2 text-right text-sm text-slate-500">
+                                                Biaya snack
+                                                <span class="block text-xs text-slate-400">
+                                                    Rp {{ number_format((int) $pemesanan->harga_snack, 0, ',', '.') }}/porsi &times; {{ $pemesanan->jumlah_snack }} porsi
+                                                </span>
+                                            </td>
+                                            <td class="pt-2 text-right font-medium tabular-nums text-lembaga-950">
+                                                Rp {{ number_format((int) $pemesanan->subtotal_snack, 0, ',', '.') }}
+                                            </td>
+                                        </tr>
+                                    @endif
                                     <tr class="border-t border-lembaga-200">
-                                        <td colspan="2" class="pt-4 text-right font-semibold text-lembaga-950">Total biaya</td>
-                                        <td class="pt-4 text-right font-serif text-xl font-semibold text-lembaga-950">
+                                        <td colspan="2" class="pt-3 text-right font-semibold text-lembaga-950">Total biaya</td>
+                                        <td class="pt-3 text-right font-serif text-xl font-semibold text-lembaga-950">
                                             Rp {{ number_format($total, 0, ',', '.') }}
                                         </td>
                                     </tr>

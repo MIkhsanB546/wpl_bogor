@@ -269,7 +269,7 @@
                     <div class="rounded-2xl border border-lembaga-100 bg-white p-5 shadow-sm sm:p-6">
                         <h2 class="font-serif text-lg font-semibold text-lembaga-950">Ringkasan Pengajuan</h2>
 
-                        <dl class="mt-4 space-y-3 border-b border-lembaga-100 pb-4 text-sm">
+                        <dl class="mt-4 space-y-3 text-sm">
                             <div class="flex items-center justify-between gap-3">
                                 <dt class="text-slate-500">Total peserta</dt>
                                 <dd class="font-semibold text-lembaga-950" id="ringkasan-peserta">{{ $anakAwal + $dewasaAwal }} orang</dd>
@@ -278,19 +278,35 @@
                                 <dt class="text-slate-500">Fasilitas dipilih</dt>
                                 <dd class="font-semibold text-lembaga-950" id="ringkasan-fasilitas">0 layanan</dd>
                             </div>
-                            <div class="flex items-center justify-between gap-3">
-                                <dt class="text-slate-500">Snack</dt>
-                                <dd class="font-semibold text-lembaga-950" id="ringkasan-snack">{{ $snackAwal }} porsi</dd>
+                        </dl>
+
+                        <dl class="mt-4 space-y-4 border-t border-lembaga-100 pt-4 text-sm">
+                            <div>
+                                <div class="flex items-center justify-between gap-3">
+                                    <dt class="text-slate-500">Biaya layanan</dt>
+                                    <dd class="font-semibold tabular-nums text-lembaga-950" id="ringkasan-biaya-layanan">Rp 0</dd>
+                                </div>
+                                <p class="mt-0.5 text-xs text-slate-400" id="ringkasan-layanan-per-orang">Rp 0/orang &times; 0 orang</p>
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between gap-3">
+                                    <dt class="text-slate-500">Biaya snack</dt>
+                                    <dd class="font-semibold tabular-nums text-lembaga-950" id="ringkasan-biaya-snack">Rp 0</dd>
+                                </div>
+                                <p class="mt-0.5 text-xs text-slate-400" id="ringkasan-snack-rincian">
+                                    Rp {{ number_format((int) $hargaSnack, 0, ',', '.') }}/porsi &times; {{ $snackAwal }} porsi
+                                </p>
                             </div>
                         </dl>
 
-                        <div class="mt-4 flex items-baseline justify-between gap-3">
-                            <span class="text-sm text-slate-500">Perkiraan total</span>
+                        <div class="mt-4 flex items-baseline justify-between gap-3 border-t border-lembaga-100 pt-4">
+                            <span class="text-sm font-medium text-slate-600">Total perkiraan</span>
                             <span class="font-serif text-2xl font-semibold text-lembaga-950" id="ringkasan-total">Rp 0</span>
                         </div>
                         <p class="mt-1 text-xs leading-relaxed text-slate-400">
-                            Perkiraan dapat berbeda bila admin menyesuaikan layanan. Total final tampil
-                            pada halaman detail setelah pengajuan.
+                            Total adalah biaya layanan per orang ditambah biaya snack. Perkiraan dapat
+                            berubah bila admin menyesuaikan layanan; total final tampil pada halaman
+                            detail setelah pengajuan.
                         </p>
 
                         <button type="submit" class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-lembaga-900 px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-lembaga-800">
@@ -332,7 +348,10 @@
             const totalEl = document.getElementById('ringkasan-total');
             const pesertaEl = document.getElementById('ringkasan-peserta');
             const fasilitasEl = document.getElementById('ringkasan-fasilitas');
-            const snackEl = document.getElementById('ringkasan-snack');
+            const biayaLayananEl = document.getElementById('ringkasan-biaya-layanan');
+            const layananPerOrangEl = document.getElementById('ringkasan-layanan-per-orang');
+            const biayaSnackEl = document.getElementById('ringkasan-biaya-snack');
+            const snackRincianEl = document.getElementById('ringkasan-snack-rincian');
             const hargaSnack = {{ (int) $hargaSnack }};
             let snackManual = {{ old('jumlah_snack') === null ? 'false' : 'true' }};
 
@@ -344,7 +363,7 @@
                 const jumlahPeserta = jumlahAnak + jumlahDewasa;
                 const jumlahSnack = Math.max(0, parseInt(snack.value || '0', 10) || 0);
 
-                let total = jumlahSnack * hargaSnack;
+                let hargaPerOrang = 0;
                 let dipilih = 0;
 
                 form.querySelectorAll('[data-fasilitas]:checked').forEach((checkbox) => {
@@ -354,14 +373,19 @@
                     if (!select) return;
 
                     const opsi = select.options[select.selectedIndex];
-                    const harga = Number(opsi?.dataset.harga || 0);
-                    total += harga * jumlahPeserta;
+                    hargaPerOrang += Number(opsi?.dataset.harga || 0);
                 });
+
+                const biayaLayanan = hargaPerOrang * jumlahPeserta;
+                const biayaSnack = jumlahSnack * hargaSnack;
 
                 pesertaEl.textContent = jumlahPeserta + ' orang';
                 fasilitasEl.textContent = dipilih + ' layanan';
-                snackEl.textContent = jumlahSnack + ' porsi';
-                totalEl.textContent = rupiah(total);
+                biayaLayananEl.textContent = rupiah(biayaLayanan);
+                layananPerOrangEl.textContent = rupiah(hargaPerOrang) + '/orang × ' + jumlahPeserta + ' orang';
+                biayaSnackEl.textContent = rupiah(biayaSnack);
+                snackRincianEl.textContent = rupiah(hargaSnack) + '/porsi × ' + jumlahSnack + ' porsi';
+                totalEl.textContent = rupiah(biayaLayanan + biayaSnack);
             };
 
             const sinkronSnack = () => {

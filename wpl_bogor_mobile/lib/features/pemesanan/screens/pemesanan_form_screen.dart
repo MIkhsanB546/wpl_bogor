@@ -76,8 +76,8 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
     return harga > 0 ? harga : 5000;
   }
 
-  int get _estimasiTotal {
-    var total = _jumlahSnack * _hargaSnack;
+  int get _hargaLayananPerOrang {
+    var harga = 0;
 
     for (final fasilitas in context.read<MasterDataProvider>().fasilitas) {
       if (!_dipilih.contains(fasilitas.id) || fasilitas.tarif.isEmpty) {
@@ -87,11 +87,53 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
       final tarif = _tarifUntuk(fasilitas);
 
       if (tarif != null) {
-        total += tarif.harga * _jumlahPeserta;
+        harga += tarif.harga;
       }
     }
 
-    return total;
+    return harga;
+  }
+
+  int get _biayaLayanan => _hargaLayananPerOrang * _jumlahPeserta;
+
+  int get _biayaSnack => _jumlahSnack * _hargaSnack;
+
+  int get _estimasiTotal => _biayaLayanan + _biayaSnack;
+
+  Widget _barisBiaya(String label, String rincian, int nilai) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                label,
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFF475569),
+                ),
+              ),
+              Text(
+                rincian,
+                style: const TextStyle(fontSize: 10, color: Color(0xFF94A3B8)),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 8),
+        Text(
+          formatRupiah(nilai),
+          style: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: Color(0xFF0F172A),
+          ),
+        ),
+      ],
+    );
   }
 
   TarifFasilitas? _tarifUntuk(Fasilitas fasilitas) {
@@ -375,13 +417,6 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  Text(
-                    'Biaya snack: ${formatRupiah(_jumlahSnack * _hargaSnack)} '
-                    '($_jumlahSnack porsi)',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: const Color(0xFF64748B),
-                    ),
-                  ),
                   const SizedBox(height: 12),
                   TextFormField(
                     controller: _snackController,
@@ -491,18 +526,41 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
                             style: Theme.of(context).textTheme.bodySmall
                                 ?.copyWith(color: AppTheme.muted),
                           ),
-                          Text(
-                            formatRupiah(_estimasiTotal),
-                            style: Theme.of(context).textTheme.titleLarge
-                                ?.copyWith(
-                                  fontWeight: FontWeight.w800,
-                                  color: AppTheme.primaryDark,
-                                ),
+                          const SizedBox(height: 6),
+                          _barisBiaya(
+                            'Biaya layanan',
+                            '${formatRupiah(_hargaLayananPerOrang)}/orang × '
+                            '$_jumlahPeserta orang',
+                            _biayaLayanan,
                           ),
-                          Text(
-                            '$_jumlahPeserta peserta · $_jumlahSnack snack',
-                            style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(color: AppTheme.muted, fontSize: 11),
+                          const SizedBox(height: 4),
+                          _barisBiaya(
+                            'Biaya snack',
+                            '${formatRupiah(_hargaSnack)}/porsi × '
+                            '$_jumlahSnack porsi',
+                            _biayaSnack,
+                          ),
+                          const Divider(height: 14),
+                          Row(
+                            children: <Widget>[
+                              Text(
+                                'Total',
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(
+                                      fontWeight: FontWeight.w700,
+                                      color: AppTheme.primaryDark,
+                                    ),
+                              ),
+                              const Spacer(),
+                              Text(
+                                formatRupiah(_estimasiTotal),
+                                style: Theme.of(context).textTheme.titleMedium
+                                    ?.copyWith(
+                                      fontWeight: FontWeight.w800,
+                                      color: AppTheme.primaryDark,
+                                    ),
+                              ),
+                            ],
                           ),
                         ],
                       ),

@@ -18,6 +18,9 @@
             ? 'Dibayar '.($pemesanan->pembayaran->dibayar_pada?->translatedFormat('d F Y H:i') ?? '—')
             : 'Belum ada pembayaran tercatat';
 
+        $layananPerOrang = (int) $pemesanan->fasilitas->sum('harga_satuan');
+        $subtotalLayanan = (int) $pemesanan->fasilitas->sum('subtotal');
+
         $telepon = preg_replace('/[^0-9]/', '', $pemesanan->pengguna?->nomor_telepon ?? '');
 
         if (str_starts_with($telepon, '0')) {
@@ -431,7 +434,31 @@
                             @endif
                         </tbody>
                         <tfoot>
-                            <tr>
+                            <tr class="border-t border-slate-200">
+                                <td colspan="3" class="pt-3 text-right text-sm text-slate-500">
+                                    Biaya layanan
+                                    <span class="block text-xs text-slate-400">
+                                        Rp {{ number_format($layananPerOrang, 0, ',', '.') }}/orang &times; {{ $pemesanan->jumlah_peserta }} peserta
+                                    </span>
+                                </td>
+                                <td class="pt-3 text-right font-medium tabular-nums text-slate-800">
+                                    Rp {{ number_format($subtotalLayanan, 0, ',', '.') }}
+                                </td>
+                            </tr>
+                            @if ($pemesanan->jumlah_snack > 0)
+                                <tr>
+                                    <td colspan="3" class="pt-2 text-right text-sm text-slate-500">
+                                        Biaya snack
+                                        <span class="block text-xs text-slate-400">
+                                            Rp {{ number_format($pemesanan->harga_snack, 0, ',', '.') }}/porsi &times; {{ $pemesanan->jumlah_snack }} porsi
+                                        </span>
+                                    </td>
+                                    <td class="pt-2 text-right font-medium tabular-nums text-slate-800">
+                                        Rp {{ number_format($pemesanan->subtotal_snack, 0, ',', '.') }}
+                                    </td>
+                                </tr>
+                            @endif
+                            <tr class="border-t border-slate-200">
                                 <td colspan="3" class="py-3 text-right text-sm font-medium text-slate-600">Total</td>
                                 <td class="py-3 text-right text-base font-semibold tabular-nums text-slate-900">
                                     Rp {{ number_format($pemesanan->total_harga, 0, ',', '.') }}
@@ -442,10 +469,9 @@
                 </div>
 
                 <p class="mt-3 text-xs leading-5 text-slate-500">
-                    Dihitung untuk {{ $pemesanan->jumlah_peserta }} peserta.
-                    Snack {{ $pemesanan->jumlah_snack }} porsi &times;
-                    Rp {{ number_format($pemesanan->harga_snack, 0, ',', '.') }} =
-                    Rp {{ number_format($pemesanan->subtotal_snack, 0, ',', '.') }}.
+                    Biaya layanan dihitung per orang untuk {{ $pemesanan->jumlah_peserta }} peserta,
+                    ditambah biaya snack {{ $pemesanan->jumlah_snack }} porsi. Total dijumlahkan dari
+                    keduanya.
                 </p>
             </x-admin.card>
 
