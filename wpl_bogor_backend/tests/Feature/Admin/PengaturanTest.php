@@ -4,6 +4,7 @@ namespace Tests\Feature\Admin;
 
 use App\Models\PengaturanSistem;
 use App\Models\User;
+use App\Services\PemesananService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -16,13 +17,15 @@ class PengaturanTest extends TestCase
         PengaturanSistem::simpan(PengaturanSistem::KONTAK_WHATSAPP, '628111');
         PengaturanSistem::simpan(PengaturanSistem::KONTAK_EMAIL, 'halo@example.com');
         PengaturanSistem::simpan(PengaturanSistem::KONTAK_INSTAGRAM, '@halo');
+        PengaturanSistem::simpan(PengaturanSistem::HARGA_SNACK, '7500');
 
         $this->actingAs(User::factory()->admin()->create())
             ->get(route('admin.pengaturan.edit'))
             ->assertOk()
             ->assertSee('628111')
             ->assertSee('halo@example.com')
-            ->assertSee('@halo');
+            ->assertSee('@halo')
+            ->assertSee('7500');
     }
 
     public function test_admin_dapat_menyimpan_pengaturan_kontak(): void
@@ -32,6 +35,7 @@ class PengaturanTest extends TestCase
                 'kontak_whatsapp' => '628222',
                 'kontak_email' => 'kontak@example.com',
                 'kontak_instagram' => '@kontak',
+                'harga_snack' => 5000,
             ])
             ->assertRedirect(route('admin.pengaturan.edit'));
 
@@ -56,8 +60,45 @@ class PengaturanTest extends TestCase
                 'kontak_whatsapp' => '628222',
                 'kontak_email' => 'bukan-email',
                 'kontak_instagram' => '@kontak',
+                'harga_snack' => 5000,
             ])
             ->assertSessionHasErrors('kontak_email');
+    }
+
+    public function test_admin_dapat_mengubah_harga_snack(): void
+    {
+        $this->actingAs(User::factory()->admin()->create())
+            ->put(route('admin.pengaturan.update'), [
+                'kontak_whatsapp' => '628222',
+                'kontak_email' => 'kontak@example.com',
+                'kontak_instagram' => '@kontak',
+                'harga_snack' => 7500,
+            ])
+            ->assertRedirect(route('admin.pengaturan.edit'));
+
+        $this->assertDatabaseHas('pengaturan_sistem', [
+            'kunci' => PengaturanSistem::HARGA_SNACK,
+            'nilai' => '7500',
+        ]);
+    }
+
+    public function test_harga_snack_baru_dipakai_untuk_pemesanan_berikutnya(): void
+    {
+        PengaturanSistem::simpan(PengaturanSistem::HARGA_SNACK, '7500');
+
+        $pemesanan = app(PemesananService::class)->buat(User::factory()->create(), [
+            'nama_kelompok' => 'Kelompok Uji',
+            'jenis_kelompok' => 'Sekolah',
+            'tanggal_kunjungan' => now()->addDay()->toDateString(),
+            'jumlah_anak' => 3,
+            'jumlah_dewasa' => 1,
+            'jumlah_snack' => 3,
+            'fasilitas' => [],
+        ]);
+
+        $this->assertSame(7500, $pemesanan->harga_snack);
+        $this->assertSame(22500, $pemesanan->subtotal_snack);
+        $this->assertSame(22500, $pemesanan->total_harga);
     }
 
     public function test_pengunjung_tidak_dapat_mengakses_pengaturan(): void

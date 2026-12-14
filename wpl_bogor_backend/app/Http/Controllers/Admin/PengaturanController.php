@@ -18,6 +18,7 @@ class PengaturanController extends Controller
                 'email' => PengaturanSistem::ambil(PengaturanSistem::KONTAK_EMAIL, ''),
                 'instagram' => PengaturanSistem::ambil(PengaturanSistem::KONTAK_INSTAGRAM, ''),
             ],
+            'hargaSnack' => PengaturanSistem::hargaSnack(),
         ]);
     }
 
@@ -28,9 +29,14 @@ class PengaturanController extends Controller
         PengaturanSistem::simpan(PengaturanSistem::KONTAK_WHATSAPP, $data['kontak_whatsapp'] ?? null);
         PengaturanSistem::simpan(PengaturanSistem::KONTAK_EMAIL, $data['kontak_email'] ?? null);
         PengaturanSistem::simpan(PengaturanSistem::KONTAK_INSTAGRAM, $data['kontak_instagram'] ?? null);
+        PengaturanSistem::simpan(
+            PengaturanSistem::HARGA_SNACK,
+            (string) (int) $data['harga_snack'],
+            'Harga snack per porsi.',
+        );
 
         return redirect()
             ->route('admin.pengaturan.edit')
-            ->with('status', 'Pengaturan kontak berhasil disimpan.');
+            ->with('status', 'Pengaturan berhasil disimpan.');
     }
 }

@@ -8,6 +8,7 @@ use App\Http\Requests\Api\BuatPemesananRequest;
 use App\Models\AlternatifJadwal;
 use App\Models\Fasilitas;
 use App\Models\Pemesanan;
+use App\Models\PengaturanSistem;
 use App\Services\PemesananService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -53,7 +54,7 @@ class PemesananSayaController extends Controller
 
         return view('publik.pemesanan.create', [
             'fasilitas' => $fasilitas,
-            'hargaSnack' => (int) config('pemesanan.harga_snack', 5000),
+            'hargaSnack' => PengaturanSistem::hargaSnack(),
         ]);
     }
 

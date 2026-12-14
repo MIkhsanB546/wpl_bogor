@@ -1,13 +1,14 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Pengaturan')
-@section('subtitle', 'Kontak yang tampil di aplikasi pengunjung')
+@section('subtitle', 'Kontak dan harga snack')
 
 @section('content')
     <div class="max-w-2xl rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
         <p class="mb-4 text-sm leading-6 text-slate-600">
-            Informasi ini akan ditampilkan pada aplikasi mobile pengunjung melalui endpoint
+            Informasi kontak akan ditampilkan pada aplikasi mobile pengunjung melalui endpoint
             <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs">/api/v1/pengaturan/kontak</code>.
+            Harga snack dipakai untuk menghitung perkiraan total pengajuan baru.
         </p>
 
         <form method="POST" action="{{ route('admin.pengaturan.update') }}">
@@ -57,6 +58,35 @@
                         class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none"
                     >
                     @error('kontak_instagram')
+                        <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+
+            <div class="mt-6 border-t border-slate-200 pt-6">
+                <h2 class="text-sm font-semibold text-slate-900">Harga Snack</h2>
+                <p class="mt-1 text-xs leading-5 text-slate-500">
+                    Harga per porsi untuk pengajuan baru. Pemesanan yang sudah ada tetap memakai
+                    harga saat pemesanan dibuat.
+                </p>
+
+                <div class="mt-3">
+                    <label for="harga_snack" class="mb-1 block text-sm font-medium text-slate-700">Harga per porsi</label>
+                    <div class="flex items-center gap-2">
+                        <span class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-500">Rp</span>
+                        <input
+                            id="harga_snack"
+                            name="harga_snack"
+                            type="number"
+                            min="0"
+                            max="1000000"
+                            step="500"
+                            value="{{ old('harga_snack', $hargaSnack) }}"
+                            inputmode="numeric"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none"
+                        >
+                    </div>
+                    @error('harga_snack')
                         <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
                     @enderror
                 </div>

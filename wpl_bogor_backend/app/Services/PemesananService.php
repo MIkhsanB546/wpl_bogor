@@ -8,6 +8,7 @@ use App\Enums\StatusPemesanan;
 use App\Models\AlternatifJadwal;
 use App\Models\Fasilitas;
 use App\Models\Pemesanan;
+use App\Models\PengaturanSistem;
 use App\Models\RiwayatPemesanan;
 use App\Models\TarifFasilitas;
 use App\Models\User;
@@ -33,7 +34,7 @@ class PemesananService
 
             $fasilitasTerpilih = $this->validasiFasilitas($data['fasilitas']);
 
-            $hargaSnack = (int) config('pemesanan.harga_snack', 5000);
+            $hargaSnack = PengaturanSistem::hargaSnack();
             $jumlahSnack = (int) ($data['jumlah_snack'] ?? $data['jumlah_anak']);
             $subtotalSnack = $jumlahSnack * $hargaSnack;
 

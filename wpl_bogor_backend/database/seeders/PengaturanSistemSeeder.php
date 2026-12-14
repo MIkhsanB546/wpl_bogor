@@ -28,6 +28,11 @@ class PengaturanSistemSeeder extends Seeder
                 'nilai' => '@perpusbogor',
                 'keterangan' => 'Akun Instagram resmi WPL Bogor.',
             ],
+            [
+                'kunci' => PengaturanSistem::HARGA_SNACK,
+                'nilai' => (string) (int) config('pemesanan.harga_snack', 5000),
+                'keterangan' => 'Harga snack per porsi untuk pengajuan baru.',
+            ],
         ];
 
         foreach ($daftar as $data) {

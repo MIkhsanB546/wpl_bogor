@@ -7,8 +7,9 @@ return [
     | Harga Snack per Porsi
     |--------------------------------------------------------------------------
     |
-    | Harga snack dihitung per porsi dan disimpan sebagai snapshot pada saat
-    | pemesanan dibuat. Ubah nilai ini jika harga snack berubah.
+    | Nilai bawaan bila harga snack belum diatur admin melalui halaman
+    | pengaturan. Harga berlaku disimpan sebagai snapshot saat pemesanan
+    | dibuat sehingga perubahan tidak memengaruhi pemesanan lama.
     |
     */
 
