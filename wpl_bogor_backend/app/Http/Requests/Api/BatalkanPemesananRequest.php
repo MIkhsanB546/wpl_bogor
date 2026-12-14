@@ -17,6 +17,7 @@ class BatalkanPemesananRequest extends FormRequest
     public function rules(): array
     {
         return [
+            /** Alasan pembatalan (opsional, maksimal 500 karakter). */
             'alasan' => ['nullable', 'string', 'max:500'],
         ];
     }

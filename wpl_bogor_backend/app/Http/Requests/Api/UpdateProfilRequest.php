@@ -17,7 +17,9 @@ class UpdateProfilRequest extends FormRequest
     public function rules(): array
     {
         return [
+            /** Nama lengkap pengunjung. */
             'nama' => ['required', 'string', 'max:100'],
+            /** Nomor telepon pengunjung (opsional). */
             'nomor_telepon' => ['nullable', 'string', 'max:20'],
         ];
     }

@@ -17,6 +17,7 @@ class TolakAlternatifRequest extends FormRequest
     public function rules(): array
     {
         return [
+            /** Alasan menolak semua alternatif (opsional, maksimal 500 karakter). */
             'alasan' => ['nullable', 'string', 'max:500'],
         ];
     }

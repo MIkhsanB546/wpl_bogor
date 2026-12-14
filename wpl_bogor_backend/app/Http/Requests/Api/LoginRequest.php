@@ -17,7 +17,9 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
+            /** Alamat email akun pengunjung. */
             'email' => ['required', 'string', 'email'],
+            /** Kata sandi akun pengunjung. */
             'password' => ['required', 'string'],
         ];
     }

@@ -1,0 +1,22 @@
+meta {
+  name: Tolak semua alternatif jadwal
+  type: http
+  seq: 6
+}
+
+
+post {
+  url: {{baseUrl}}/pemesanan/{{pemesanan}}/alternatif/tolak
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+  "alasan": "Contoh alasan penolakan."
+}
+}

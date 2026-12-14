@@ -17,6 +17,7 @@
         "maatwebsite/excel": "^4.0"
     },
     "require-dev": {
+        "dedoc/scramble": "^0.13.55",
         "fakerphp/faker": "^1.23",
         "laravel/boost": "^2.11",
         "laravel/pail": "^1.2.5",

@@ -10,6 +10,14 @@ use Illuminate\Http\JsonResponse;
 
 class FasilitasController extends Controller
 {
+    /**
+     * Daftar fasilitas aktif.
+     *
+     * Mengembalikan seluruh fasilitas yang aktif beserta tarif aktifnya,
+     * diurutkan berdasarkan urutan lalu nama.
+     *
+     * @response array{success: true, message: string, data: array<int, FasilitasResource>}
+     */
     public function index(): JsonResponse
     {
         $fasilitas = Fasilitas::query()

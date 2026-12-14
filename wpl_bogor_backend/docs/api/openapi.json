@@ -1,0 +1,1859 @@
+{
+    "openapi": "3.1.2",
+    "info": {
+        "title": "API WPL Bogor",
+        "version": "1.0.0",
+        "description": "API publik aplikasi mobile WPL Bogor untuk pengunjung.\n\nAutentikasi memakai Laravel Sanctum bearer token. Kirim header `Authorization: Bearer <token>`; token didapat dari endpoint register atau login.\n\nRespons sukses memakai envelope `{ success, message, data, meta? }`. Respons error memakai `{ success, message, errors? }`.\n\nAlur status pemesanan: `menunggu_persetujuan` \u2192 (opsional `menunggu_konfirmasi_alternatif`) \u2192 `disetujui`/`ditolak`/`dibatalkan` \u2192 `selesai`."
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8000/api/v1",
+            "description": "Local"
+        }
+    ],
+    "tags": [
+        {
+            "name": "Auth",
+            "description": "Registrasi, login, dan logout pengunjung aplikasi mobile."
+        },
+        {
+            "name": "Profil",
+            "description": "Profil pengunjung yang sedang login."
+        },
+        {
+            "name": "Fasilitas",
+            "description": "Master fasilitas aktif beserta tarifnya."
+        },
+        {
+            "name": "Pengaturan",
+            "description": "Pengaturan publik seperti kontak dan harga snack."
+        },
+        {
+            "name": "Pemesanan",
+            "description": "Pemesanan kunjungan, alternatif jadwal, dan pembatalan."
+        }
+    ],
+    "security": [
+        {
+            "sanctum": []
+        }
+    ],
+    "paths": {
+        "/auth/register": {
+            "post": {
+                "operationId": "auth.register",
+                "description": "Membuat akun pengunjung baru dan langsung menerbitkan token Sanctum\nuntuk dipakai aplikasi mobile. Endpoint dibatasi 5 permintaan per menit.",
+                "summary": "Registrasi pengunjung",
+                "tags": [
+                    "Auth"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RegisterRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Registrasi berhasil.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "user": {
+                                                    "$ref": "#/components/schemas/UserResource"
+                                                },
+                                                "token": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "user",
+                                                "token"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/WplValidationError"
+                    }
+                },
+                "security": []
+            }
+        },
+        "/auth/login": {
+            "post": {
+                "operationId": "auth.login",
+                "description": "Memvalidasi email dan kata sandi, lalu menerbitkan token Sanctum baru.\nHanya akun dengan role pengunjung yang dapat login melalui API mobile;\nakun admin harus memakai dashboard web. Endpoint dibatasi 5 permintaan\nper menit.",
+                "summary": "Login pengunjung",
+                "tags": [
+                    "Auth"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login berhasil.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "user": {
+                                                    "$ref": "#/components/schemas/UserResource"
+                                                },
+                                                "token": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "user",
+                                                "token"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Akun admin harus login melalui dashboard web.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Email atau kata sandi salah, atau akun tidak aktif.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/WplValidationError"
+                    }
+                },
+                "security": []
+            }
+        },
+        "/auth/logout": {
+            "post": {
+                "operationId": "auth.logout",
+                "description": "Menghapus token Sanctum yang sedang dipakai untuk request ini.",
+                "summary": "Logout pengunjung",
+                "tags": [
+                    "Auth"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "null"
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/WplAuthenticationError"
+                    }
+                }
+            }
+        },
+        "/fasilitas": {
+            "get": {
+                "operationId": "fasilitas.index",
+                "description": "Mengembalikan seluruh fasilitas yang aktif beserta tarif aktifnya,\ndiurutkan berdasarkan urutan lalu nama.",
+                "summary": "Daftar fasilitas aktif",
+                "tags": [
+                    "Fasilitas"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/FasilitasResource"
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": []
+            }
+        },
+        "/pemesanan": {
+            "get": {
+                "operationId": "pemesanan.index",
+                "description": "Menampilkan pemesanan milik pengguna yang sedang login, terbaru lebih\ndulu, dengan paginasi 10 item per halaman. Parameter `status` dapat\ndipakai untuk memfilter. Pemesanan yang sudah disetujui, lunas, dan\ntanggal kunjungannya telah lewat otomatis ditandai selesai saat dibaca.",
+                "summary": "Daftar pemesanan pengunjung",
+                "tags": [
+                    "Pemesanan"
+                ],
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "description": "Filter status pemesanan.",
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/components/schemas/StatusPemesanan"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "example": "menunggu_persetujuan"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "allOf": [
+                                                    {
+                                                        "$ref": "#/components/schemas/PemesananResource"
+                                                    },
+                                                    {
+                                                        "type": "object",
+                                                        "required": [
+                                                            "fasilitas"
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "current_page": {
+                                                    "type": "integer"
+                                                },
+                                                "last_page": {
+                                                    "type": "integer"
+                                                },
+                                                "per_page": {
+                                                    "type": "integer"
+                                                },
+                                                "total": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "required": [
+                                                "current_page",
+                                                "last_page",
+                                                "per_page",
+                                                "total"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/WplValidationError"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/WplAuthenticationError"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "pemesanan.store",
+                "description": "Membuat pemesanan baru dengan status menunggu persetujuan. Biaya\nfasilitas dihitung per peserta dan harga tarif disalin (snapshot) saat\npemesanan dibuat. Jika `jumlah_snack` tidak diisi, nilainya mengikuti\n`jumlah_anak`. Total harga = biaya fasilitas + subtotal snack.",
+                "summary": "Buat pemesanan kunjungan",
+                "tags": [
+                    "Pemesanan"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BuatPemesananRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Pemesanan berhasil dibuat.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/PemesananResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "fasilitas",
+                                                        "riwayat",
+                                                        "pembayaran"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/WplAuthenticationError"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/WplValidationError"
+                    }
+                }
+            }
+        },
+        "/pemesanan/{pemesanan}": {
+            "get": {
+                "operationId": "pemesanan.show",
+                "description": "Mengembalikan detail pemesanan beserta fasilitas, riwayat status,\nalternatif jadwal, dan pembayaran. Pengunjung hanya dapat melihat\npemesanan miliknya; selain itu dikembalikan 403.",
+                "summary": "Detail pemesanan",
+                "tags": [
+                    "Pemesanan"
+                ],
+                "parameters": [
+                    {
+                        "name": "pemesanan",
+                        "in": "path",
+                        "required": true,
+                        "description": "The pemesanan ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/PemesananResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "dikonfirmasi_oleh",
+                                                        "fasilitas",
+                                                        "riwayat",
+                                                        "alternatif_jadwal",
+                                                        "pembayaran"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/WplAuthorizationError"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/WplNotFoundError"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/WplAuthenticationError"
+                    }
+                }
+            }
+        },
+        "/pemesanan/{pemesanan}/batalkan": {
+            "post": {
+                "operationId": "pemesanan.batalkan",
+                "description": "Hanya dapat dilakukan selama status masih menunggu persetujuan atau\nmenunggu konfirmasi alternatif. Alternatif yang masih ditawarkan ikut\nditandai ditolak dan status berubah menjadi dibatalkan.",
+                "summary": "Batalkan pemesanan",
+                "tags": [
+                    "Pemesanan"
+                ],
+                "parameters": [
+                    {
+                        "name": "pemesanan",
+                        "in": "path",
+                        "required": true,
+                        "description": "The pemesanan ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BatalkanPemesananRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/PemesananResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "fasilitas",
+                                                        "riwayat",
+                                                        "alternatif_jadwal",
+                                                        "pembayaran"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/WplAuthorizationError"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/WplNotFoundError"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/WplAuthenticationError"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/WplValidationError"
+                    }
+                }
+            }
+        },
+        "/pemesanan/{pemesanan}/alternatif/{alternatif}/terima": {
+            "post": {
+                "operationId": "pemesanan.terimaAlternatif",
+                "description": "Hanya dapat dilakukan saat status pemesanan menunggu konfirmasi\nalternatif. Tanggal kunjungan diubah ke tanggal yang dipilih, alternatif\nlain ditolak, dan status kembali menjadi menunggu persetujuan admin.",
+                "summary": "Terima salah satu alternatif jadwal",
+                "tags": [
+                    "Pemesanan"
+                ],
+                "parameters": [
+                    {
+                        "name": "pemesanan",
+                        "in": "path",
+                        "required": true,
+                        "description": "The pemesanan ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "alternatif",
+                        "in": "path",
+                        "required": true,
+                        "description": "ID alternatif jadwal yang ditawarkan untuk pemesanan ini.",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/PemesananResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "fasilitas",
+                                                        "riwayat",
+                                                        "alternatif_jadwal",
+                                                        "pembayaran"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/WplAuthorizationError"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/WplNotFoundError"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/WplAuthenticationError"
+                    }
+                }
+            }
+        },
+        "/pemesanan/{pemesanan}/alternatif/tolak": {
+            "post": {
+                "operationId": "pemesanan.tolakAlternatif",
+                "description": "Menolak seluruh alternatif yang masih ditawarkan dan mengembalikan status\npemesanan menjadi menunggu persetujuan admin. Alasan opsional maksimal\n500 karakter disimpan pada riwayat.",
+                "summary": "Tolak semua alternatif jadwal",
+                "tags": [
+                    "Pemesanan"
+                ],
+                "parameters": [
+                    {
+                        "name": "pemesanan",
+                        "in": "path",
+                        "required": true,
+                        "description": "The pemesanan ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TolakAlternatifRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/PemesananResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "fasilitas",
+                                                        "riwayat",
+                                                        "alternatif_jadwal",
+                                                        "pembayaran"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/WplAuthorizationError"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/WplNotFoundError"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/WplAuthenticationError"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/WplValidationError"
+                    }
+                }
+            }
+        },
+        "/pengaturan/kontak": {
+            "get": {
+                "operationId": "pengaturan.kontak",
+                "description": "Mengembalikan pengaturan kontak yang tampil di aplikasi mobile.\nNilai yang belum diatur dikembalikan sebagai string kosong.\n`harga_snack` adalah harga per porsi yang berlaku saat ini.",
+                "summary": "Kontak publik dan harga snack",
+                "tags": [
+                    "Pengaturan"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "whatsapp": {
+                                                    "type": "string"
+                                                },
+                                                "email": {
+                                                    "type": "string"
+                                                },
+                                                "instagram": {
+                                                    "type": "string"
+                                                },
+                                                "harga_snack": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "required": [
+                                                "whatsapp",
+                                                "email",
+                                                "instagram",
+                                                "harga_snack"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": []
+            }
+        },
+        "/profil": {
+            "get": {
+                "operationId": "profil.show",
+                "description": "Mengembalikan data profil pengguna yang sedang login.",
+                "summary": "Detail profil pengunjung",
+                "tags": [
+                    "Profil"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/UserResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/WplAuthenticationError"
+                    }
+                }
+            },
+            "put": {
+                "operationId": "profil.update",
+                "description": "Hanya nama dan nomor telepon yang dapat diubah melalui API mobile.\nEmail dan kata sandi tidak diubah pada endpoint ini.",
+                "summary": "Perbarui profil pengunjung",
+                "tags": [
+                    "Profil"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateProfilRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/UserResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/WplAuthenticationError"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/WplValidationError"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "sanctum": {
+                "type": "http",
+                "description": "Masukkan token Sanctum yang didapat dari endpoint login/register.",
+                "scheme": "bearer"
+            }
+        },
+        "schemas": {
+            "AlternatifJadwalResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "tanggal": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "ditawarkan",
+                            "diterima",
+                            "ditolak"
+                        ]
+                    },
+                    "status_label": {
+                        "type": "string",
+                        "enum": [
+                            "Ditawarkan",
+                            "Diterima",
+                            "Ditolak"
+                        ]
+                    },
+                    "catatan": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "dijawab_pada": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "tanggal",
+                    "status",
+                    "status_label",
+                    "catatan",
+                    "dijawab_pada"
+                ],
+                "title": "AlternatifJadwalResource"
+            },
+            "BatalkanPemesananRequest": {
+                "type": "object",
+                "properties": {
+                    "alasan": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Alasan pembatalan (opsional, maksimal 500 karakter).",
+                        "maxLength": 500
+                    }
+                },
+                "title": "BatalkanPemesananRequest"
+            },
+            "BuatPemesananRequest": {
+                "type": "object",
+                "properties": {
+                    "nama_kelompok": {
+                        "type": "string",
+                        "description": "Nama kelompok, sekolah, instansi, atau komunitas pengunjung.",
+                        "maxLength": 150
+                    },
+                    "jenis_kelompok": {
+                        "type": "string",
+                        "description": "Jenis kelompok, misalnya Sekolah, Keluarga, atau Komunitas.",
+                        "maxLength": 100
+                    },
+                    "tanggal_kunjungan": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Tanggal kunjungan (YYYY-MM-DD), tidak boleh sebelum hari ini."
+                    },
+                    "jumlah_anak": {
+                        "type": "integer",
+                        "description": "Jumlah peserta anak-anak.",
+                        "minimum": 0,
+                        "maximum": 1000
+                    },
+                    "jumlah_dewasa": {
+                        "type": "integer",
+                        "description": "Jumlah peserta dewasa.",
+                        "minimum": 0,
+                        "maximum": 1000
+                    },
+                    "jumlah_snack": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "Jumlah porsi snack; jika kosong mengikuti jumlah anak.",
+                        "minimum": 0,
+                        "maximum": 1000
+                    },
+                    "catatan": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Catatan tambahan untuk admin (opsional).",
+                        "maxLength": 2000
+                    },
+                    "fasilitas": {
+                        "type": "array",
+                        "description": "Fasilitas yang dipilih; minimal satu dan tidak boleh duplikat.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "fasilitas_id": {
+                                    "type": "integer",
+                                    "description": "ID fasilitas aktif yang dipilih."
+                                },
+                                "tarif_fasilitas_id": {
+                                    "type": [
+                                        "integer",
+                                        "null"
+                                    ],
+                                    "description": "ID tarif fasilitas; wajib untuk fasilitas berbayar."
+                                }
+                            },
+                            "required": [
+                                "fasilitas_id"
+                            ]
+                        },
+                        "minItems": 1,
+                        "uniqueItems": true
+                    }
+                },
+                "required": [
+                    "nama_kelompok",
+                    "jenis_kelompok",
+                    "tanggal_kunjungan",
+                    "jumlah_anak",
+                    "jumlah_dewasa",
+                    "fasilitas"
+                ],
+                "title": "BuatPemesananRequest"
+            },
+            "FasilitasResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "kode_fasilitas": {
+                        "type": "string"
+                    },
+                    "nama": {
+                        "type": "string"
+                    },
+                    "slug": {
+                        "type": "string"
+                    },
+                    "deskripsi": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "tarif": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TarifFasilitasResource"
+                        }
+                    },
+                    "harga_mulai": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "id",
+                    "kode_fasilitas",
+                    "nama",
+                    "slug",
+                    "deskripsi",
+                    "tarif",
+                    "harga_mulai"
+                ],
+                "title": "FasilitasResource"
+            },
+            "LoginRequest": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "description": "Alamat email akun pengunjung."
+                    },
+                    "password": {
+                        "type": "string",
+                        "description": "Kata sandi akun pengunjung."
+                    }
+                },
+                "required": [
+                    "email",
+                    "password"
+                ],
+                "title": "LoginRequest"
+            },
+            "PembayaranResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "kode_pembayaran": {
+                        "type": "string"
+                    },
+                    "jumlah": {
+                        "type": "integer"
+                    },
+                    "metode": {
+                        "type": "string"
+                    },
+                    "metode_label": {
+                        "type": "string",
+                        "const": "Tunai"
+                    },
+                    "dibayar_pada": {
+                        "type": "string"
+                    },
+                    "catatan": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "dicatat_oleh": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "kode_pembayaran",
+                    "jumlah",
+                    "metode",
+                    "metode_label",
+                    "dibayar_pada",
+                    "catatan"
+                ],
+                "title": "PembayaranResource"
+            },
+            "PemesananFasilitasResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "fasilitas_id": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "nama_fasilitas": {
+                        "type": "string"
+                    },
+                    "tarif_fasilitas_id": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "nama_tarif": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "harga_satuan": {
+                        "type": "integer"
+                    },
+                    "subtotal": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "id",
+                    "fasilitas_id",
+                    "nama_fasilitas",
+                    "tarif_fasilitas_id",
+                    "nama_tarif",
+                    "harga_satuan",
+                    "subtotal"
+                ],
+                "title": "PemesananFasilitasResource"
+            },
+            "PemesananResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "kode_pemesanan": {
+                        "type": "string"
+                    },
+                    "nama_kelompok": {
+                        "type": "string"
+                    },
+                    "jenis_kelompok": {
+                        "type": "string"
+                    },
+                    "tanggal_kunjungan": {
+                        "type": "string"
+                    },
+                    "jumlah_anak": {
+                        "type": "integer"
+                    },
+                    "jumlah_dewasa": {
+                        "type": "integer"
+                    },
+                    "jumlah_peserta": {
+                        "type": "integer"
+                    },
+                    "jumlah_snack": {
+                        "type": "integer"
+                    },
+                    "harga_snack": {
+                        "type": "integer"
+                    },
+                    "subtotal_snack": {
+                        "type": "integer"
+                    },
+                    "catatan": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "menunggu_persetujuan",
+                            "menunggu_konfirmasi_alternatif",
+                            "disetujui",
+                            "ditolak",
+                            "dibatalkan",
+                            "selesai"
+                        ]
+                    },
+                    "status_label": {
+                        "type": "string",
+                        "enum": [
+                            "Menunggu Persetujuan",
+                            "Menunggu Konfirmasi Alternatif",
+                            "Disetujui",
+                            "Ditolak",
+                            "Dibatalkan",
+                            "Selesai"
+                        ]
+                    },
+                    "status_pembayaran": {
+                        "type": "string",
+                        "enum": [
+                            "belum_dibayar",
+                            "lunas"
+                        ]
+                    },
+                    "status_pembayaran_label": {
+                        "type": "string",
+                        "enum": [
+                            "Belum Dibayar",
+                            "Lunas"
+                        ]
+                    },
+                    "dikonfirmasi_oleh": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "total_harga": {
+                        "type": "integer"
+                    },
+                    "fasilitas": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/PemesananFasilitasResource"
+                        }
+                    },
+                    "riwayat": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/RiwayatPemesananResource"
+                        }
+                    },
+                    "alternatif_jadwal": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AlternatifJadwalResource"
+                        }
+                    },
+                    "pembayaran": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/PembayaranResource"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "dibuat_pada": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "diperbarui_pada": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "kode_pemesanan",
+                    "nama_kelompok",
+                    "jenis_kelompok",
+                    "tanggal_kunjungan",
+                    "jumlah_anak",
+                    "jumlah_dewasa",
+                    "jumlah_peserta",
+                    "jumlah_snack",
+                    "harga_snack",
+                    "subtotal_snack",
+                    "catatan",
+                    "status",
+                    "status_label",
+                    "status_pembayaran",
+                    "status_pembayaran_label",
+                    "total_harga",
+                    "dibuat_pada",
+                    "diperbarui_pada"
+                ],
+                "title": "PemesananResource"
+            },
+            "RegisterRequest": {
+                "type": "object",
+                "properties": {
+                    "nama": {
+                        "type": "string",
+                        "description": "Nama lengkap pengunjung.",
+                        "maxLength": 100
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "description": "Alamat email unik yang dipakai untuk login.",
+                        "maxLength": 150
+                    },
+                    "password": {
+                        "type": "string",
+                        "description": "Kata sandi minimal 8 karakter; harus sama dengan `password_confirmation`.",
+                        "minLength": 8
+                    },
+                    "nomor_telepon": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Nomor telepon pengunjung (opsional).",
+                        "maxLength": 20
+                    },
+                    "password_confirmation": {
+                        "type": "string",
+                        "minLength": 8
+                    }
+                },
+                "required": [
+                    "nama",
+                    "email",
+                    "password",
+                    "password_confirmation"
+                ],
+                "title": "RegisterRequest"
+            },
+            "RiwayatPemesananResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "status_lama": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "menunggu_persetujuan",
+                            "menunggu_konfirmasi_alternatif",
+                            "disetujui",
+                            "ditolak",
+                            "dibatalkan",
+                            "selesai",
+                            null
+                        ]
+                    },
+                    "status_lama_label": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "Menunggu Persetujuan",
+                            "Menunggu Konfirmasi Alternatif",
+                            "Disetujui",
+                            "Ditolak",
+                            "Dibatalkan",
+                            "Selesai",
+                            null
+                        ]
+                    },
+                    "status_baru": {
+                        "type": "string",
+                        "enum": [
+                            "menunggu_persetujuan",
+                            "menunggu_konfirmasi_alternatif",
+                            "disetujui",
+                            "ditolak",
+                            "dibatalkan",
+                            "selesai"
+                        ]
+                    },
+                    "status_baru_label": {
+                        "type": "string",
+                        "enum": [
+                            "Menunggu Persetujuan",
+                            "Menunggu Konfirmasi Alternatif",
+                            "Disetujui",
+                            "Ditolak",
+                            "Dibatalkan",
+                            "Selesai"
+                        ]
+                    },
+                    "status_pembayaran_lama": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "belum_dibayar",
+                            "lunas",
+                            null
+                        ]
+                    },
+                    "status_pembayaran_lama_label": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "Belum Dibayar",
+                            "Lunas",
+                            null
+                        ]
+                    },
+                    "status_pembayaran_baru": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "belum_dibayar",
+                            "lunas",
+                            null
+                        ]
+                    },
+                    "status_pembayaran_baru_label": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "Belum Dibayar",
+                            "Lunas",
+                            null
+                        ]
+                    },
+                    "tanggal_lama": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "tanggal_baru": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "catatan": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "oleh": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "dibuat_pada": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "status_lama",
+                    "status_lama_label",
+                    "status_baru",
+                    "status_baru_label",
+                    "status_pembayaran_lama",
+                    "status_pembayaran_lama_label",
+                    "status_pembayaran_baru",
+                    "status_pembayaran_baru_label",
+                    "tanggal_lama",
+                    "tanggal_baru",
+                    "catatan",
+                    "dibuat_pada"
+                ],
+                "title": "RiwayatPemesananResource"
+            },
+            "StatusPemesanan": {
+                "type": "string",
+                "enum": [
+                    "menunggu_persetujuan",
+                    "menunggu_konfirmasi_alternatif",
+                    "disetujui",
+                    "ditolak",
+                    "dibatalkan",
+                    "selesai"
+                ],
+                "title": "StatusPemesanan"
+            },
+            "TarifFasilitasResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "nama": {
+                        "type": "string"
+                    },
+                    "harga": {
+                        "type": "integer"
+                    },
+                    "satuan": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "nama",
+                    "harga",
+                    "satuan"
+                ],
+                "title": "TarifFasilitasResource"
+            },
+            "TolakAlternatifRequest": {
+                "type": "object",
+                "properties": {
+                    "alasan": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Alasan menolak semua alternatif (opsional, maksimal 500 karakter).",
+                        "maxLength": 500
+                    }
+                },
+                "title": "TolakAlternatifRequest"
+            },
+            "UpdateProfilRequest": {
+                "type": "object",
+                "properties": {
+                    "nama": {
+                        "type": "string",
+                        "description": "Nama lengkap pengunjung.",
+                        "maxLength": 100
+                    },
+                    "nomor_telepon": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Nomor telepon pengunjung (opsional).",
+                        "maxLength": 20
+                    }
+                },
+                "required": [
+                    "nama"
+                ],
+                "title": "UpdateProfilRequest"
+            },
+            "UserResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "kode_pengguna": {
+                        "type": "string"
+                    },
+                    "nama": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "role": {
+                        "type": "string",
+                        "enum": [
+                            "pengunjung",
+                            "admin",
+                            "super_admin"
+                        ]
+                    },
+                    "role_label": {
+                        "type": "string",
+                        "enum": [
+                            "Pengunjung",
+                            "Admin",
+                            "Super Admin"
+                        ]
+                    },
+                    "nomor_telepon": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "aktif": {
+                        "type": "boolean"
+                    },
+                    "dibuat_pada": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "kode_pengguna",
+                    "nama",
+                    "email",
+                    "role",
+                    "role_label",
+                    "nomor_telepon",
+                    "aktif",
+                    "dibuat_pada"
+                ],
+                "title": "UserResource"
+            }
+        },
+        "responses": {
+            "WplValidationError": {
+                "description": "Data yang dikirim tidak valid.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "success": {
+                                    "type": "boolean",
+                                    "const": false
+                                },
+                                "message": {
+                                    "type": "string",
+                                    "const": "Data yang dikirim tidak valid."
+                                },
+                                "errors": {
+                                    "type": "object",
+                                    "description": "Daftar pesan kesalahan per field.",
+                                    "additionalProperties": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            },
+                            "required": [
+                                "success",
+                                "message",
+                                "errors"
+                            ]
+                        }
+                    }
+                }
+            },
+            "WplAuthenticationError": {
+                "description": "Tidak terautentikasi. Silakan login kembali.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "success": {
+                                    "type": "boolean",
+                                    "const": false
+                                },
+                                "message": {
+                                    "type": "string",
+                                    "const": "Tidak terautentikasi. Silakan login kembali."
+                                }
+                            },
+                            "required": [
+                                "success",
+                                "message"
+                            ]
+                        }
+                    }
+                }
+            },
+            "WplAuthorizationError": {
+                "description": "Anda tidak memiliki akses ke resource ini.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "success": {
+                                    "type": "boolean",
+                                    "const": false
+                                },
+                                "message": {
+                                    "type": "string",
+                                    "const": "Anda tidak memiliki akses ke resource ini."
+                                }
+                            },
+                            "required": [
+                                "success",
+                                "message"
+                            ]
+                        }
+                    }
+                }
+            },
+            "WplNotFoundError": {
+                "description": "Resource tidak ditemukan.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "success": {
+                                    "type": "boolean",
+                                    "const": false
+                                },
+                                "message": {
+                                    "type": "string",
+                                    "const": "Resource tidak ditemukan."
+                                }
+                            },
+                            "required": [
+                                "success",
+                                "message"
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

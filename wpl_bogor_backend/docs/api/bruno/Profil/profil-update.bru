@@ -1,0 +1,23 @@
+meta {
+  name: Perbarui profil pengunjung
+  type: http
+  seq: 2
+}
+
+
+put {
+  url: {{baseUrl}}/profil
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+  "nama": "Nama Pengunjung Contoh",
+  "nomor_telepon": "081200000000"
+}
+}

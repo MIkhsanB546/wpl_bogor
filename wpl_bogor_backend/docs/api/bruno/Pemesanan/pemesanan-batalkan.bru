@@ -1,0 +1,22 @@
+meta {
+  name: Batalkan pemesanan
+  type: http
+  seq: 4
+}
+
+
+post {
+  url: {{baseUrl}}/pemesanan/{{pemesanan}}/batalkan
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+  "alasan": "Contoh alasan pembatalan."
+}
+}

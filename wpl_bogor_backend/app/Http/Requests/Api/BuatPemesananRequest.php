@@ -18,15 +18,25 @@ class BuatPemesananRequest extends FormRequest
     public function rules(): array
     {
         return [
+            /** Nama kelompok, sekolah, instansi, atau komunitas pengunjung. */
             'nama_kelompok' => ['required', 'string', 'max:150'],
+            /** Jenis kelompok, misalnya Sekolah, Keluarga, atau Komunitas. */
             'jenis_kelompok' => ['required', 'string', 'max:100'],
+            /** Tanggal kunjungan (YYYY-MM-DD), tidak boleh sebelum hari ini. */
             'tanggal_kunjungan' => ['required', 'date', 'after_or_equal:today'],
+            /** Jumlah peserta anak-anak. */
             'jumlah_anak' => ['required', 'integer', 'min:0', 'max:1000'],
+            /** Jumlah peserta dewasa. */
             'jumlah_dewasa' => ['required', 'integer', 'min:0', 'max:1000'],
+            /** Jumlah porsi snack; jika kosong mengikuti jumlah anak. */
             'jumlah_snack' => ['nullable', 'integer', 'min:0', 'max:1000'],
+            /** Catatan tambahan untuk admin (opsional). */
             'catatan' => ['nullable', 'string', 'max:2000'],
+            /** Fasilitas yang dipilih; minimal satu dan tidak boleh duplikat. */
             'fasilitas' => ['required', 'array', 'min:1'],
+            /** ID fasilitas aktif yang dipilih. */
             'fasilitas.*.fasilitas_id' => ['required', 'integer', 'distinct', 'exists:fasilitas,id'],
+            /** ID tarif fasilitas; wajib untuk fasilitas berbayar. */
             'fasilitas.*.tarif_fasilitas_id' => ['nullable', 'integer', 'exists:tarif_fasilitas,id'],
         ];
     }

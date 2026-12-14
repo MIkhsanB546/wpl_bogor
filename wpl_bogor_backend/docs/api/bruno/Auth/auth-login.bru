@@ -1,0 +1,23 @@
+meta {
+  name: Login pengunjung
+  type: http
+  seq: 2
+}
+
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+  "email": "pengunjung@example.test",
+  "password": "kata-sandi-contoh"
+}
+}

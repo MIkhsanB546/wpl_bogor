@@ -17,9 +17,13 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
+            /** Nama lengkap pengunjung. */
             'nama' => ['required', 'string', 'max:100'],
+            /** Alamat email unik yang dipakai untuk login. */
             'email' => ['required', 'string', 'email', 'max:150', 'unique:users,email'],
+            /** Kata sandi minimal 8 karakter; harus sama dengan `password_confirmation`. */
             'password' => ['required', 'string', 'min:8', 'confirmed'],
+            /** Nomor telepon pengunjung (opsional). */
             'nomor_telepon' => ['nullable', 'string', 'max:20'],
         ];
     }
