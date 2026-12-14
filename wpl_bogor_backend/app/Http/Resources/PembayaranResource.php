@@ -18,6 +18,7 @@ class PembayaranResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'kode_pembayaran' => $this->kode_pembayaran,
             'jumlah' => (int) $this->jumlah,
             'metode' => $this->metode,
             'metode_label' => 'Tunai',

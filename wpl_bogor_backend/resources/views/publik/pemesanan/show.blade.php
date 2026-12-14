@@ -272,6 +272,10 @@
                         @if ($pemesanan->pembayaran)
                             <dl class="mt-4 space-y-2 rounded-xl bg-emerald-50 p-4 text-sm">
                                 <div class="flex items-center justify-between gap-3">
+                                    <dt class="text-emerald-800">Kode pembayaran</dt>
+                                    <dd class="font-mono font-medium text-emerald-900">{{ $pemesanan->pembayaran->kode_pembayaran }}</dd>
+                                </div>
+                                <div class="flex items-center justify-between gap-3">
                                     <dt class="text-emerald-800">Metode</dt>
                                     <dd class="font-medium text-emerald-900">{{ ucfirst($pemesanan->pembayaran->metode) }}</dd>
                                 </div>

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\Role;
+use App\Models\Concerns\MemilikiKode;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -16,7 +17,7 @@ use Laravel\Sanctum\HasApiTokens;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, MemilikiKode, Notifiable;
 
     protected $table = 'users';
 
@@ -35,5 +36,20 @@ class User extends Authenticatable
     public function getRememberTokenName(): string
     {
         return 'token_ingat';
+    }
+
+    protected function kolomKode(): string
+    {
+        return 'kode_pengguna';
+    }
+
+    protected function prefixKode(): string
+    {
+        return 'USR';
+    }
+
+    protected function digitKode(): int
+    {
+        return 3;
     }
 }

@@ -18,6 +18,7 @@ class UserResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'kode_pengguna' => $this->kode_pengguna,
             'nama' => $this->nama,
             'email' => $this->email,
             'role' => $this->role?->value,

@@ -316,6 +316,10 @@
                     </x-admin.detail-item>
 
                     @if ($pemesanan->pembayaran)
+                        <x-admin.detail-item label="Kode pembayaran" value-class="font-mono text-slate-800">
+                            {{ $pemesanan->pembayaran->kode_pembayaran }}
+                        </x-admin.detail-item>
+
                         <x-admin.detail-item label="Jumlah dibayar" value-class="tabular-nums text-slate-800">
                             Rp {{ number_format($pemesanan->pembayaran->jumlah, 0, ',', '.') }}
                         </x-admin.detail-item>

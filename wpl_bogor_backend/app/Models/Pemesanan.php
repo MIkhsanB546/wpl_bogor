@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\StatusPembayaran;
 use App\Enums\StatusPemesanan;
+use App\Models\Concerns\MemilikiKode;
 use Database\Factories\PemesananFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -32,7 +33,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class Pemesanan extends Model
 {
     /** @use HasFactory<PemesananFactory> */
-    use HasFactory;
+    use HasFactory, MemilikiKode;
 
     protected $table = 'pemesanan';
 
@@ -55,17 +56,14 @@ class Pemesanan extends Model
         ];
     }
 
-    protected static function booted(): void
+    protected function kolomKode(): string
     {
-        static::created(function (Pemesanan $pemesanan): void {
-            $pemesanan->forceFill([
-                'kode_pemesanan' => sprintf(
-                    'WPL-%s-%04d',
-                    $pemesanan->created_at->format('Ymd'),
-                    $pemesanan->id,
-                ),
-            ])->saveQuietly();
-        });
+        return 'kode_pemesanan';
+    }
+
+    protected function prefixKode(): string
+    {
+        return 'WPL';
     }
 
     public function pengguna(): BelongsTo

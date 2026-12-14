@@ -20,6 +20,7 @@ class FasilitasResource extends JsonResource
 
         return [
             'id' => $this->id,
+            'kode_fasilitas' => $this->kode_fasilitas,
             'nama' => $this->nama,
             'slug' => $this->slug,
             'deskripsi' => $this->deskripsi,

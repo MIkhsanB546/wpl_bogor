@@ -19,6 +19,7 @@
                 <thead class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                     <tr>
                         <th class="px-4 py-3 font-medium">Nama</th>
+                        <th class="px-4 py-3 font-medium">Kode</th>
                         <th class="px-4 py-3 font-medium">Tarif</th>
                         <th class="px-4 py-3 font-medium">Status</th>
                         <th class="px-4 py-3 text-right font-medium">Aksi</th>
@@ -32,6 +33,7 @@
                                 <p class="mt-0.5 max-w-md truncate text-xs text-slate-500">{{ $item->deskripsi ?: 'Tanpa deskripsi' }}</p>
                                 <p class="mt-0.5 text-xs text-slate-400">/{{ $item->slug }}</p>
                             </td>
+                            <td class="px-4 py-3 font-mono text-xs text-slate-500">{{ $item->kode_fasilitas }}</td>
                             <td class="px-4 py-3 text-slate-600">{{ $item->tarif_count }} tarif</td>
                             <td class="px-4 py-3">
                                 @if ($item->aktif)
@@ -57,7 +59,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="px-4 py-10 text-center text-sm text-slate-500">
+                            <td colspan="5" class="px-4 py-10 text-center text-sm text-slate-500">
                                 Belum ada fasilitas. Tambahkan fasilitas pertama Anda.
                             </td>
                         </tr>

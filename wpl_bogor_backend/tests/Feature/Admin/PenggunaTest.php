@@ -79,6 +79,15 @@ class PenggunaTest extends TestCase
             ->assertOk()
             ->assertSee('Budi Pengunjung')
             ->assertDontSee('Sari Admin');
+
+        $budi = User::query()->where('nama', 'Budi Pengunjung')->firstOrFail();
+
+        $this->actingAs($superAdmin)
+            ->get(route('admin.pengguna.index', ['q' => $budi->kode_pengguna]))
+            ->assertOk()
+            ->assertSee($budi->kode_pengguna)
+            ->assertSee('Budi Pengunjung')
+            ->assertDontSee('Sari Admin');
     }
 
     public function test_super_admin_dapat_menambahkan_admin_baru(): void

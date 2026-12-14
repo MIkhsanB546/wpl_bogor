@@ -99,7 +99,7 @@ void main() {
     Map<String, dynamic> contohJson() {
       return <String, dynamic>{
         'id': 7,
-        'kode_pemesanan': 'WPL-2026-0007',
+        'kode_pemesanan': 'WPL26120801',
         'nama_kelompok': 'SD Negeri 1 Bogor',
         'jenis_kelompok': 'Sekolah',
         'tanggal_kunjungan': '2026-12-10',
@@ -165,7 +165,7 @@ void main() {
       final pemesanan = Pemesanan.fromJson(contohJson());
 
       expect(pemesanan.id, 7);
-      expect(pemesanan.kodePemesanan, 'WPL-2026-0007');
+      expect(pemesanan.kodePemesanan, 'WPL26120801');
       expect(pemesanan.jumlahPeserta, 24);
       expect(pemesanan.jumlahSnack, 20);
       expect(pemesanan.hargaSnack, 5000);

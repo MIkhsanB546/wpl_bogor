@@ -28,7 +28,8 @@ class PenggunaController extends Controller
                 $pola = '%'.$kataKunci.'%';
 
                 $query->where(function ($sub) use ($pola): void {
-                    $sub->where('nama', 'like', $pola)
+                    $sub->where('kode_pengguna', 'like', $pola)
+                        ->orWhere('nama', 'like', $pola)
                         ->orWhere('email', 'like', $pola)
                         ->orWhere('nomor_telepon', 'like', $pola);
                 });

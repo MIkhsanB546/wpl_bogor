@@ -75,7 +75,7 @@ class PemesananTest extends TestCase
 
         $pemesanan = Pemesanan::firstOrFail();
         $this->assertNotNull($pemesanan->kode_pemesanan);
-        $this->assertStringStartsWith('WPL-', $pemesanan->kode_pemesanan);
+        $this->assertMatchesRegularExpression('/^WPL\d{8}$/', $pemesanan->kode_pemesanan);
 
         // Snapshot tersimpan walau tarif berubah.
         $tarif->update(['harga' => 99999]);

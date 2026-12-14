@@ -35,7 +35,7 @@
                     name="q"
                     type="text"
                     value="{{ $kataKunci }}"
-                    placeholder="Nama, email, atau nomor telepon"
+                    placeholder="Nama, email, kode, atau nomor telepon"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none"
                 >
             </div>
@@ -98,6 +98,7 @@
                                     @endif
                                 </p>
                                 <p class="mt-0.5 text-xs text-slate-500">{{ $item->email }}</p>
+                                <p class="mt-0.5 font-mono text-xs text-slate-400">{{ $item->kode_pengguna }}</p>
                                 <p class="mt-0.5 text-xs text-slate-400">{{ $item->nomor_telepon ?: 'Nomor telepon belum diisi' }}</p>
                             </td>
                             <td class="px-4 py-3">

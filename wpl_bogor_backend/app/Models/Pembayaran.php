@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\MemilikiKode;
 use Database\Factories\PembayaranFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -19,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Pembayaran extends Model
 {
     /** @use HasFactory<PembayaranFactory> */
-    use HasFactory;
+    use HasFactory, MemilikiKode;
 
     protected $table = 'pembayaran';
 
@@ -37,6 +38,16 @@ class Pembayaran extends Model
     public function pemesanan(): BelongsTo
     {
         return $this->belongsTo(Pemesanan::class);
+    }
+
+    protected function kolomKode(): string
+    {
+        return 'kode_pembayaran';
+    }
+
+    protected function prefixKode(): string
+    {
+        return 'BYR';
     }
 
     public function dicatatOleh(): BelongsTo

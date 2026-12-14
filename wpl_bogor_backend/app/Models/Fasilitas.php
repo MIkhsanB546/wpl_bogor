@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\MemilikiKode;
 use Database\Factories\FasilitasFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,7 +14,7 @@ use Illuminate\Support\Str;
 class Fasilitas extends Model
 {
     /** @use HasFactory<FasilitasFactory> */
-    use HasFactory;
+    use HasFactory, MemilikiKode;
 
     protected $table = 'fasilitas';
 
@@ -49,6 +50,21 @@ class Fasilitas extends Model
     public function tarif(): HasMany
     {
         return $this->hasMany(TarifFasilitas::class);
+    }
+
+    protected function kolomKode(): string
+    {
+        return 'kode_fasilitas';
+    }
+
+    protected function prefixKode(): string
+    {
+        return 'FAS';
+    }
+
+    protected function kodeHarian(): bool
+    {
+        return false;
     }
 
     public function tarifAktif(): HasMany
