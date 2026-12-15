@@ -1,0 +1,53 @@
+@startuml
+!include _style.iuml
+autonumber
+title Sequence — Konfirmasi Alternatif Jadwal
+
+actor "Pengunjung" as P
+participant "Halaman Detail Pemesanan" as UI <<boundary>>
+participant "PemesananSayaController" as C <<control>>
+participant "PemesananService" as S <<control>>
+participant "Pemesanan" as PM <<entity>>
+participant "AlternatifJadwal" as A <<entity>>
+participant "RiwayatPemesanan" as R <<entity>>
+
+P -> UI : pilih terima atau tolak alternatif
+activate UI
+
+alt Menerima satu tanggal
+  UI -> C : POST /pemesanan/{id}/alternatif/{alternatif}/terima
+  activate C
+  C -> C : otorisasi konfirmasiAlternatif
+  C -> S : terimaAlternatif(pemesanan, alternatif, user)
+  activate S
+  S -> PM : kunci baris pemesanan
+  S -> A : pastikan alternatif masih ditawarkan
+  S -> A : tandai alternatif terpilih diterima
+  S -> A : tandai alternatif lain ditolak
+  S -> PM : ubah tanggal kunjungan
+  S -> PM : ubah status ke menunggu persetujuan
+  S -> R : catat riwayat tanggal lama dan baru
+  S --> C : pemesanan
+  deactivate S
+  C --> UI : redirect dengan pesan berhasil
+  deactivate C
+else Menolak semua alternatif
+  UI -> C : POST /pemesanan/{id}/alternatif/tolak
+  activate C
+  C -> C : otorisasi konfirmasiAlternatif
+  C -> S : tolakSemuaAlternatif(pemesanan, user, alasan)
+  activate S
+  S -> PM : kunci baris pemesanan
+  S -> A : tandai semua alternatif ditolak
+  S -> PM : ubah status ke menunggu persetujuan
+  S -> R : catat riwayat beserta alasan
+  S --> C : pemesanan
+  deactivate S
+  C --> UI : redirect dengan pesan berhasil
+  deactivate C
+end
+
+UI --> P : tampilkan status terbaru
+deactivate UI
+
+@enduml

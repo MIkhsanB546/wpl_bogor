@@ -1,0 +1,54 @@
+@startuml
+!include _style.iuml
+left to right direction
+title Use Case — Gambaran Umum Sistem Informasi WPL Bogor
+
+actor "Pengunjung" as P
+actor "Admin" as A
+actor "Super Admin" as SA
+actor "Sistem" as S
+
+A <|-- SA
+
+rectangle "Sistem Informasi WPL Bogor" {
+  usecase "Mengajukan pemesanan\nkunjungan" as UC_AJUKAN
+  usecase "Memantau dan membatalkan\npemesanan" as UC_PANTAU
+  usecase "Mengonfirmasi\nalternatif jadwal" as UC_ALT
+  usecase "Mengelola akun pengunjung" as UC_AKUN
+  usecase "Masuk dan keluar" as UC_LOGIN
+  usecase "Memproses pemesanan" as UC_PROSES
+  usecase "Mengelola fasilitas\ndan tarif" as UC_FASILITAS
+  usecase "Mencatat pembayaran" as UC_BAYAR
+  usecase "Menyelesaikan pemesanan" as UC_SELESAI
+  usecase "Mengelola pengaturan\nsistem" as UC_PENGATURAN
+  usecase "Melihat dan mengekspor\nlaporan" as UC_LAPORAN
+  usecase "Mengelola pengguna" as UC_PENGGUNA
+  usecase "Menyelesaikan pemesanan\notomatis" as UC_OTOMATIS
+}
+
+P --> UC_AJUKAN
+P --> UC_PANTAU
+P --> UC_ALT
+P --> UC_AKUN
+P --> UC_LOGIN
+
+A --> UC_LOGIN
+A --> UC_PROSES
+A --> UC_FASILITAS
+A --> UC_BAYAR
+A --> UC_SELESAI
+A --> UC_PENGATURAN
+A --> UC_LAPORAN
+
+SA --> UC_PENGGUNA
+S --> UC_OTOMATIS
+
+legend bottom
+  **Catatan**
+  * Super Admin adalah spesialisasi Admin dengan akses penuh.
+  * Mengelola pengguna hanya untuk Super Admin (middleware role:super_admin).
+  * Penyelesaian otomatis dijalankan scheduler pemesanan:selesaikan-otomatis
+    dan juga saat daftar, detail, serta laporan pemesanan dibuka.
+endlegend
+
+@enduml

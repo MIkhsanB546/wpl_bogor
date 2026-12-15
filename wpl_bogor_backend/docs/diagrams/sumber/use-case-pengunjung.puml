@@ -1,0 +1,52 @@
+@startuml
+!include _style.iuml
+left to right direction
+title Use Case — Area Pengunjung
+
+actor "Pengunjung" as P
+
+rectangle "Sistem Informasi WPL Bogor — Area Pengunjung" {
+  usecase "Melihat beranda\ndan informasi" as UC01
+  usecase "Registrasi akun" as UC02
+  usecase "Masuk (login)" as UC03
+  usecase "Keluar (logout)" as UC04
+  usecase "Melihat fasilitas\ndan tarif" as UC05
+  usecase "Mengajukan pemesanan\nkunjungan" as UC06
+  usecase "Memilih fasilitas\ndan tarif" as UC06A
+  usecase "Melihat daftar dan\ndetail pemesanan" as UC07
+  usecase "Membatalkan pemesanan" as UC08
+  usecase "Mengonfirmasi\nalternatif jadwal" as UC09
+  usecase "Menolak semua\nalternatif jadwal" as UC09A
+  usecase "Mengubah profil" as UC10
+  usecase "Mengganti kata sandi" as UC11
+  usecase "Menghapus akun" as UC12
+}
+
+P --> UC01
+P --> UC02
+P --> UC03
+P --> UC04
+P --> UC05
+P --> UC06
+P --> UC07
+P --> UC08
+P --> UC09
+P --> UC10
+P --> UC11
+P --> UC12
+
+UC06 ..> UC06A : <<include>>
+UC09 <.. UC09A : <<extend>>
+
+legend bottom
+  **Catatan**
+  * Registrasi berhasil langsung masuk (Auth::login) dan diarahkan ke form pemesanan.
+  * Pembatalan hanya untuk status menunggu persetujuan atau
+    menunggu konfirmasi alternatif.
+  * Menerima satu tanggal mengubah tanggal kunjungan dan mengembalikan
+    status ke menunggu persetujuan.
+  * Hapus akun ditolak bila masih ada pemesanan berstatus menunggu persetujuan,
+    menunggu konfirmasi alternatif, atau disetujui.
+endlegend
+
+@enduml

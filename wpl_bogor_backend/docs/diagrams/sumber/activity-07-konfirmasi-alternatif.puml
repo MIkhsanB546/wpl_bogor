@@ -1,0 +1,41 @@
+@startuml
+!include _style.iuml
+title Aktivitas — Konfirmasi Alternatif Jadwal
+
+|Pengunjung|
+start
+:Buka detail pemesanan;
+:Lihat daftar alternatif jadwal;
+:Pilih satu tanggal alternatif\natau tolak semua;
+:Kirim keputusan;
+
+|Sistem|
+if (Pilihan pengunjung?) then (terima satu tanggal)
+  :Validasi status, kepemilikan,\ndan alternatif terpilih;
+  if (Alternatif masih ditawarkan?) then (ya)
+    :Tandai alternatif terpilih diterima;
+    :Tandai alternatif lain ditolak;
+    :Ubah tanggal kunjungan;
+    :Ubah status ke menunggu persetujuan;
+    :Catat riwayat (tanggal lama dan baru);
+    :Siapkan pesan berhasil;
+  else (tidak)
+    :Siapkan pesan alternatif tidak valid;
+  endif
+else (tolak semua)
+  :Validasi status pemesanan;
+  if (Status menunggu konfirmasi alternatif?) then (ya)
+    :Tandai semua alternatif ditolak;
+    :Ubah status ke menunggu persetujuan;
+    :Catat riwayat beserta alasan;
+    :Siapkan pesan berhasil;
+  else (tidak)
+    :Siapkan pesan status tidak valid;
+  endif
+endif
+
+|Pengunjung|
+:Melihat pesan hasil;
+stop
+
+@enduml

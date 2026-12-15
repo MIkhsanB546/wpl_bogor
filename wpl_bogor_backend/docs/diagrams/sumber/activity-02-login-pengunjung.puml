@@ -1,0 +1,34 @@
+@startuml
+!include _style.iuml
+title Aktivitas — Login Pengunjung
+
+|Pengunjung|
+start
+:Buka halaman masuk;
+:Isi email dan kata sandi\n(centang "ingat saya" bila perlu);
+:Kirim formulir masuk;
+
+|Sistem|
+:Validasi input;
+:Periksa kredensial dan status aktif;
+note right
+  Endpoint dibatasi throttle 5 permintaan
+  per menit.
+end note
+if (Kredensial valid\ndan akun aktif?) then (ya)
+  if (Role pengunjung?) then (ya)
+    :Regenerasi sesi;
+    :Alihkan ke daftar pemesanan;
+  else (tidak)
+    :Batalkan login dan hapus sesi;
+    :Siapkan pesan\n"akun admin harus masuk melalui dashboard";
+  endif
+else (tidak)
+  :Siapkan pesan\n"email atau kata sandi salah";
+endif
+
+|Pengunjung|
+:Melihat halaman hasil;
+stop
+
+@enduml

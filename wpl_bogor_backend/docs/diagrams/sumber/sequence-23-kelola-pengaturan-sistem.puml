@@ -1,0 +1,36 @@
+@startuml
+!include _style.iuml
+autonumber
+title Sequence — Kelola Pengaturan Sistem
+
+actor "Admin" as A
+participant "Halaman Pengaturan" as UI <<boundary>>
+participant "PengaturanController" as C <<control>>
+participant "PengaturanSistem" as PS <<entity>>
+
+A -> UI : buka halaman pengaturan
+UI -> C : GET /admin/pengaturan
+activate C
+C -> PS : ambil kontak dan harga snack
+activate PS
+PS --> C : nilai pengaturan
+deactivate PS
+C --> UI : tampilkan form pengaturan
+deactivate C
+UI --> A : form kontak dan harga snack
+
+A -> UI : ubah nilai dan simpan
+UI -> C : PUT /admin/pengaturan
+activate C
+C -> C : validasi input
+loop Setiap kunci pengaturan
+  C -> PS : simpan(kunci, nilai)
+  activate PS
+  PS --> C : pengaturan
+  deactivate PS
+end
+C --> UI : redirect dengan pesan berhasil
+deactivate C
+UI --> A : tampilkan pengaturan terbaru
+
+@enduml

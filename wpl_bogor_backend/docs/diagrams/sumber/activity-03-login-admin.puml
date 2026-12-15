@@ -1,0 +1,34 @@
+@startuml
+!include _style.iuml
+title Aktivitas — Login Admin
+
+|Admin|
+start
+:Buka halaman login admin;
+:Isi email dan kata sandi;
+:Kirim formulir masuk;
+
+|Sistem|
+:Validasi input;
+:Periksa kredensial;
+note right
+  Endpoint dibatasi throttle 5 permintaan
+  per menit.
+end note
+if (Kredensial valid?) then (ya)
+  if (Akun aktif dan role admin/super admin?) then (ya)
+    :Regenerasi sesi;
+    :Alihkan ke dashboard admin;
+  else (tidak)
+    :Batalkan login dan hapus sesi;
+    :Siapkan pesan\n"akun tidak memiliki akses dashboard";
+  endif
+else (tidak)
+  :Siapkan pesan\n"email atau kata sandi salah";
+endif
+
+|Admin|
+:Melihat halaman hasil;
+stop
+
+@enduml

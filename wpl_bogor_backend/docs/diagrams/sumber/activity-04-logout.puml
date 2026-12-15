@@ -1,0 +1,26 @@
+@startuml
+!include _style.iuml
+title Aktivitas — Logout
+
+|Pengguna|
+start
+:Kirim permintaan logout;
+
+|Sistem|
+if (Klien API?) then (ya)
+  :Hapus token akses saat ini;
+else (tidak)
+  :Hapus autentikasi sesi;
+  :Hapus sesi dan regenerasi token CSRF;
+  if (Area admin?) then (ya)
+    :Alihkan ke halaman login admin;
+  else (tidak)
+    :Alihkan ke beranda;
+  endif
+endif
+
+|Pengguna|
+:Melihat halaman tujuan;
+stop
+
+@enduml

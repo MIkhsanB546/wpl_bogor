@@ -1,0 +1,39 @@
+@startuml
+!include _style.iuml
+title Aktivitas — Laporan Pemesanan
+
+|Admin|
+start
+:Buka halaman laporan;
+
+|Sistem|
+:Jalankan penyelesaian pemesanan otomatis;
+:Terapkan filter tanggal, status,\nstatus pembayaran, dan urutan;
+note right
+  Filter tanggal bawaan adalah awal sampai
+  akhir bulan berjalan.
+end note
+:Hitung ringkasan laporan;
+:Siapkan tabel dan ringkasan;
+
+|Admin|
+:Melihat tabel dan ringkasan;
+:Pilih ekspor PDF, ekspor Excel,\natau tetap di halaman;
+
+|Sistem|
+switch (Aksi?)
+case (ekspor PDF)
+  :Render laporan ke PDF (A4 landscape);
+  :Siapkan berkas PDF untuk diunduh;
+case (ekspor Excel)
+  :Susun berkas Excel;
+  :Siapkan berkas Excel untuk diunduh;
+case (selesai)
+  :Tidak melakukan ekspor;
+endswitch
+
+|Admin|
+:Melihat halaman atau unduhan;
+stop
+
+@enduml

@@ -1,0 +1,45 @@
+@startuml
+!include _style.iuml
+title Aktivitas — Pengajuan Pemesanan Kunjungan
+
+|Pengunjung|
+start
+:Buka form pemesanan;
+
+|Sistem|
+:Muat fasilitas aktif, tarif aktif,\ndan harga snack;
+
+|Pengunjung|
+:Pilih fasilitas dan tarif;
+:Isi data kelompok, tanggal kunjungan,\njumlah anak/dewasa, jumlah snack,\ndan catatan;
+:Kirim pemesanan;
+
+|Sistem|
+:Validasi input dan tanggal kunjungan;
+if (Input valid?) then (ya)
+  :Hitung jumlah peserta\n(anak + dewasa);
+  if (Jumlah peserta minimal 1?) then (ya)
+    :Validasi fasilitas aktif, tidak duplikat,\ndan tarif sesuai aturan;
+    if (Fasilitas dan tarif valid?) then (ya)
+      :Hitung subtotal snack\ndan total harga;
+      :Simpan pemesanan\n(status menunggu persetujuan);
+      :Buat kode pemesanan otomatis;
+      :Simpan rincian fasilitas\n(snapshot nama dan harga);
+      :Perbarui total harga;
+      :Catat riwayat pemesanan;
+      :Siapkan halaman detail pemesanan;
+    else (tidak)
+      :Siapkan pesan kesalahan fasilitas;
+    endif
+  else (tidak)
+    :Siapkan pesan\n"jumlah peserta minimal 1 orang";
+  endif
+else (tidak)
+  :Siapkan pesan kesalahan validasi;
+endif
+
+|Pengunjung|
+:Melihat detail pemesanan atau pesan hasil;
+stop
+
+@enduml

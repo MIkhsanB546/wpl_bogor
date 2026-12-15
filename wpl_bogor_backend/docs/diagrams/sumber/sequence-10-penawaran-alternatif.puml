@@ -1,0 +1,40 @@
+@startuml
+!include _style.iuml
+autonumber
+title Sequence — Penawaran Alternatif Jadwal
+
+actor "Admin" as A
+participant "Halaman Detail Pemesanan Admin" as UI <<boundary>>
+participant "PemesananController" as C <<control>>
+participant "PemesananService" as S <<control>>
+participant "Pemesanan" as PM <<entity>>
+participant "AlternatifJadwal" as AJ <<entity>>
+participant "RiwayatPemesanan" as R <<entity>>
+
+A -> UI : isi satu atau lebih tanggal alternatif
+UI -> C : POST /admin/pemesanan/{id}/alternatif
+activate C
+C -> C : otorisasi policy tawarkanAlternatif
+C -> S : tawarkanAlternatif(pemesanan, admin, tanggal, catatan)
+activate S
+S -> PM : kunci baris pemesanan
+S -> S : normalisasi dan hilangkan tanggal duplikat
+
+loop Setiap tanggal alternatif
+  S -> AJ : cari alternatif pada tanggal tersebut
+  alt Alternatif sudah ada
+    S -> AJ : perbarui status menjadi ditawarkan
+  else Belum ada
+    S -> AJ : buat alternatif jadwal baru
+  end
+end
+
+S -> PM : ubah status ke menunggu konfirmasi alternatif
+S -> R : catat riwayat beserta daftar tanggal
+S --> C : pemesanan
+deactivate S
+C --> UI : redirect dengan pesan berhasil
+deactivate C
+UI --> A : tampilkan daftar alternatif
+
+@enduml

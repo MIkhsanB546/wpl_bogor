@@ -1,0 +1,41 @@
+@startuml
+!include _style.iuml
+autonumber
+title Sequence — Pencatatan Pembayaran
+
+actor "Admin" as A
+participant "Halaman Detail Pemesanan Admin" as UI <<boundary>>
+participant "PemesananController" as C <<control>>
+participant "PemesananService" as S <<control>>
+participant "Pemesanan" as PM <<entity>>
+participant "Pembayaran" as PB <<entity>>
+participant "RiwayatPemesanan" as R <<entity>>
+
+A -> UI : klik catat pembayaran dan isi catatan
+UI -> C : POST /admin/pemesanan/{id}/pembayaran
+activate C
+C -> C : otorisasi policy catatPembayaran
+C -> S : catatPembayaran(pemesanan, admin, catatan)
+activate S
+S -> PM : kunci baris pemesanan
+
+alt Syarat pembayaran tidak terpenuhi
+  S --> C : error validasi
+  C --> UI : tampilkan pesan kesalahan
+else Syarat terpenuhi
+  S -> PB : create(jumlah, tunai, dicatat_oleh, waktu)
+  activate PB
+  PB -> PB : buat kode pembayaran otomatis
+  PB --> S : pembayaran
+  deactivate PB
+  S -> PM : ubah status pembayaran menjadi lunas
+  S -> R : catat riwayat pembayaran
+  S --> C : pemesanan
+  C --> UI : redirect dengan pesan lunas
+  UI --> A : tampilkan status lunas
+end
+
+deactivate S
+deactivate C
+
+@enduml

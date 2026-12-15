@@ -1,0 +1,33 @@
+@startuml
+!include _style.iuml
+title Aktivitas — Hapus Akun Pengunjung
+
+|Pengunjung|
+start
+:Buka halaman akun;
+:Centang persetujuan penghapusan;
+:Isi kata sandi;
+:Kirim permintaan hapus akun;
+
+|Sistem|
+:Validasi kata sandi dan persetujuan;
+if (Valid?) then (ya)
+  :Periksa pemesanan aktif\n(menunggu persetujuan, menunggu konfirmasi\nalternatif, atau disetujui);
+  if (Tidak ada pemesanan aktif?) then (ya)
+    :Hapus token akses;
+    :Hapus sesi basis data (bila dipakai);
+    :Anonimkan nama, email, telepon, dan kata sandi;
+    :Nonaktifkan dan hapus akun secara lunak;
+    :Akhiri sesi dan alihkan ke beranda;
+  else (tidak)
+    :Siapkan pesan pemesanan masih aktif;
+  endif
+else (tidak)
+  :Siapkan pesan kesalahan;
+endif
+
+|Pengunjung|
+:Melihat halaman hasil;
+stop
+
+@enduml

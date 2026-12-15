@@ -1,0 +1,53 @@
+@startuml
+!include _style.iuml
+autonumber
+title Sequence — Pengajuan Pemesanan Kunjungan
+
+actor "Pengunjung" as P
+participant "Halaman Pemesanan" as UI <<boundary>>
+participant "PemesananSayaController" as C <<control>>
+participant "PemesananService" as S <<control>>
+participant "Pemesanan" as PM <<entity>>
+participant "PemesananFasilitas" as PF <<entity>>
+participant "Fasilitas" as F <<entity>>
+participant "TarifFasilitas" as T <<entity>>
+participant "PengaturanSistem" as PS <<entity>>
+participant "RiwayatPemesanan" as R <<entity>>
+
+P -> UI : pilih fasilitas dan isi data kunjungan
+UI -> C : POST /pemesanan
+activate C
+C -> C : validasi request
+C -> S : buat(user, data)
+activate S
+S -> S : hitung jumlah peserta (anak + dewasa)
+
+alt Jumlah peserta kurang dari 1
+  S --> C : error validasi
+  C --> UI : tampilkan pesan kesalahan
+else Peserta valid
+  loop Setiap fasilitas terpilih
+    S -> F : cari fasilitas aktif
+    S -> T : cari tarif aktif
+  end
+  S -> PS : ambil harga snack
+  PS --> S : harga snack
+  S -> PM : create(status menunggu persetujuan)
+  activate PM
+  PM -> PM : buat kode pemesanan otomatis
+  PM --> S : pemesanan
+  deactivate PM
+  loop Setiap fasilitas terpilih
+    S -> PF : create(snapshot nama dan harga)
+  end
+  S -> PM : update total harga
+  S -> R : catat riwayat pemesanan
+  S --> C : pemesanan
+  C --> UI : redirect ke detail pemesanan
+  UI --> P : tampilkan detail pemesanan
+end
+
+deactivate S
+deactivate C
+
+@enduml

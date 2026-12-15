@@ -1,0 +1,28 @@
+@startuml
+!include _style.iuml
+autonumber
+title Sequence — Logout Pengunjung (Web)
+
+actor "Pengunjung" as P
+participant "Halaman Publik" as UI <<boundary>>
+participant "AuthController" as C <<control>>
+participant "User" as U <<entity>>
+
+P -> UI : klik keluar
+UI -> C : POST /keluar
+activate C
+C -> C : Auth::logout()
+C -> U : putuskan token ingat pengguna
+C -> C : hapus sesi dan regenerasi token CSRF
+C --> UI : redirect ke beranda
+deactivate C
+UI --> P : tampilkan beranda dengan pesan keluar
+
+note right of C
+  Logout admin memakai POST /admin/logout dan
+  diarahkan ke halaman login admin.
+  Logout API mobile (POST /api/v1/auth/logout)
+  hanya menghapus token akses yang sedang dipakai.
+end note
+
+@enduml

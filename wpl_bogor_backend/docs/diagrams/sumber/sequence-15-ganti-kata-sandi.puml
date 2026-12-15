@@ -1,0 +1,36 @@
+@startuml
+!include _style.iuml
+autonumber
+title Sequence — Ganti Kata Sandi
+
+actor "Pengunjung" as P
+participant "Halaman Akun" as UI <<boundary>>
+participant "AkunController" as C <<control>>
+participant "AkunService" as S <<control>>
+participant "User" as U <<entity>>
+
+P -> UI : isi kata sandi saat ini, baru, dan konfirmasi
+UI -> C : PUT /akun/kata-sandi
+activate C
+C -> C : validasi kata sandi saat ini dan konfirmasi
+
+alt Valid
+  C -> U : simpan kata sandi baru (hash)
+  activate U
+  U --> C : user
+  deactivate U
+  C -> S : cabutTokenLain(user)
+  activate S
+  S -> U : hapus seluruh token akses lain
+  S --> C : selesai
+  deactivate S
+  C --> UI : redirect dengan pesan berhasil
+  UI --> P : tampilkan pesan berhasil
+else Tidak valid
+  C --> UI : error validasi
+  UI --> P : tampilkan pesan kesalahan
+end
+
+deactivate C
+
+@enduml

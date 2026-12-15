@@ -1,0 +1,33 @@
+@startuml
+!include _style.iuml
+autonumber
+title Sequence — Ekspor Laporan Excel
+
+actor "Admin" as A
+participant "Halaman Laporan" as UI <<boundary>>
+participant "LaporanController" as C <<control>>
+participant "PemesananService" as S <<control>>
+participant "LaporanPemesananExport" as E <<control>>
+participant "Pemesanan" as PM <<entity>>
+
+A -> UI : klik ekspor Excel
+UI -> C : GET /admin/laporan/excel
+activate C
+C -> S : selesaikanOtomatis()
+activate S
+S --> C : jumlah pemesanan diselesaikan
+deactivate S
+C -> C : terapkan filter laporan
+C -> PM : ambil pemesanan sesuai filter
+activate PM
+PM --> C : daftar pemesanan
+deactivate PM
+C -> E : buat ekspor dari daftar pemesanan
+activate E
+E --> C : berkas Excel
+deactivate E
+C --> UI : unduh berkas Excel
+deactivate C
+UI --> A : berkas laporan-pemesanan-*.xlsx
+
+@enduml

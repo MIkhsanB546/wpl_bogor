@@ -1,0 +1,42 @@
+@startuml
+!include _style.iuml
+autonumber
+title Sequence — Login Admin
+
+actor "Admin" as A
+participant "Halaman Login Admin" as UI <<boundary>>
+participant "AuthController" as C <<control>>
+participant "User" as U <<entity>>
+
+A -> UI : isi email dan kata sandi
+UI -> C : POST /admin/login
+activate C
+C -> C : validasi input
+C -> U : periksa kredensial
+activate U
+U --> C : user atau null
+deactivate U
+
+alt Kredensial valid
+  C -> C : periksa status aktif dan role admin
+  alt Akun aktif dan role admin/super admin
+    C -> C : regenerasi sesi
+    C --> UI : redirect ke dashboard admin
+    UI --> A : tampilkan dashboard
+  else Akun nonaktif atau bukan admin
+    C -> C : logout dan hapus sesi
+    C --> UI : error "akun tidak memiliki akses dashboard"
+    UI --> A : tampilkan pesan kesalahan
+  end
+else Kredensial salah
+  C --> UI : error "email atau kata sandi salah"
+  UI --> A : tampilkan pesan kesalahan
+end
+
+deactivate C
+
+note right of C
+  Endpoint dibatasi throttle 5 permintaan per menit.
+end note
+
+@enduml

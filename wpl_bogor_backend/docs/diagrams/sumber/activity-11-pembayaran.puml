@@ -1,0 +1,33 @@
+@startuml
+!include _style.iuml
+title Aktivitas — Pencatatan Pembayaran
+
+|Admin|
+start
+:Buka detail pemesanan yang disetujui;
+:Pilih "Catat pembayaran";
+:Isi catatan (opsional);
+:Kirim pembayaran;
+
+|Sistem|
+:Periksa izin pencatatan pembayaran;
+if (Disetujui, belum lunas, total > 0,\ndan belum lewat tanggal kunjungan?) then (ya)
+  :Kunci baris pemesanan;
+  if (Syarat masih terpenuhi?) then (ya)
+    :Buat data pembayaran\n(jumlah = total, metode tunai,\ndicatat oleh admin, waktu sekarang);
+    :Buat kode pembayaran otomatis;
+    :Ubah status pembayaran menjadi lunas;
+    :Catat riwayat pembayaran;
+    :Siapkan pesan lunas;
+  else (tidak)
+    :Siapkan pesan syarat tidak terpenuhi;
+  endif
+else (tidak)
+  :Siapkan pesan akses ditolak;
+endif
+
+|Admin|
+:Melihat pesan hasil;
+stop
+
+@enduml

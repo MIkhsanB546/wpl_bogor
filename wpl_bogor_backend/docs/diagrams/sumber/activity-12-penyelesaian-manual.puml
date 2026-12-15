@@ -1,0 +1,31 @@
+@startuml
+!include _style.iuml
+title Aktivitas — Penyelesaian Pemesanan Manual
+
+|Admin|
+start
+:Buka detail pemesanan disetujui;
+:Pilih "Selesaikan";
+:Isi catatan (opsional);
+:Kirim penyelesaian;
+
+|Sistem|
+:Periksa izin penyelesaian;
+if (Admin aktif, disetujui,\ndan tanggal kunjungan telah tiba?) then (ya)
+  :Kunci baris pemesanan;
+  if (Status masih disetujui?) then (ya)
+    :Ubah status menjadi selesai;
+    :Catat riwayat penyelesaian;
+    :Siapkan pesan berhasil;
+  else (tidak)
+    :Siapkan pesan status tidak valid;
+  endif
+else (tidak)
+  :Siapkan pesan belum dapat diselesaikan;
+endif
+
+|Admin|
+:Melihat pesan hasil;
+stop
+
+@enduml

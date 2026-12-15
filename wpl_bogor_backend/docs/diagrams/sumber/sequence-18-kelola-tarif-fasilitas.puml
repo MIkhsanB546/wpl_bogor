@@ -1,0 +1,51 @@
+@startuml
+!include _style.iuml
+autonumber
+title Sequence — Kelola Tarif Fasilitas
+
+actor "Admin" as A
+participant "Halaman Fasilitas" as UI <<boundary>>
+participant "TarifFasilitasController" as C <<control>>
+participant "Fasilitas" as F <<entity>>
+participant "TarifFasilitas" as T <<entity>>
+
+A -> UI : pilih aksi tarif pada fasilitas
+activate UI
+
+alt Tambah tarif
+  UI -> C : POST /admin/fasilitas/{fasilitas}/tarif
+  activate C
+  C -> C : validasi input
+  C -> F : tarif()->create(data)
+  activate F
+  F --> C : tarif
+  deactivate F
+  C --> UI : redirect dengan pesan berhasil
+  deactivate C
+else Ubah tarif
+  UI -> C : PUT /admin/fasilitas/{fasilitas}/tarif/{tarif}
+  activate C
+  C -> C : pastikan tarif milik fasilitas
+  C -> C : validasi input
+  C -> T : update(data)
+  activate T
+  T --> C : tarif
+  deactivate T
+  C --> UI : redirect dengan pesan berhasil
+  deactivate C
+else Hapus tarif
+  UI -> C : DELETE /admin/fasilitas/{fasilitas}/tarif/{tarif}
+  activate C
+  C -> C : pastikan tarif milik fasilitas
+  C -> T : delete()
+  activate T
+  T --> C : selesai
+  deactivate T
+  C --> UI : redirect dengan pesan berhasil
+  deactivate C
+end
+
+UI --> A : tampilkan daftar tarif terbaru
+deactivate UI
+
+@enduml

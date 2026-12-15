@@ -1,0 +1,52 @@
+@startuml
+!include _style.iuml
+autonumber
+title Sequence — Kelola Pengguna (Super Admin)
+
+actor "Super Admin" as A
+participant "Halaman Pengguna" as UI <<boundary>>
+participant "PenggunaController" as C <<control>>
+participant "User" as U <<entity>>
+
+A -> UI : pilih aksi pengelolaan
+activate UI
+
+alt Tambah pengguna
+  UI -> C : POST /admin/pengguna
+  activate C
+  C -> C : validasi input
+  C -> U : create(nama, email, role, password, aktif)
+  activate U
+  U -> U : buat kode pengguna otomatis
+  U --> C : pengguna
+  deactivate U
+  C --> UI : redirect dengan pesan berhasil
+  deactivate C
+else Ubah pengguna
+  UI -> C : PUT /admin/pengguna/{id}
+  activate C
+  C -> C : validasi input
+  C -> C : periksa perubahan aman
+  C -> U : update(data)
+  activate U
+  U --> C : pengguna
+  deactivate U
+  C --> UI : redirect dengan pesan berhasil
+  deactivate C
+else Ubah status aktif
+  UI -> C : POST /admin/pengguna/{id}/status
+  activate C
+  C -> C : tolak bila akun sendiri
+  C -> C : pastikan minimal satu super admin aktif
+  C -> U : ubah status aktif
+  activate U
+  U --> C : pengguna
+  deactivate U
+  C --> UI : redirect dengan pesan berhasil
+  deactivate C
+end
+
+UI --> A : tampilkan daftar pengguna terbaru
+deactivate UI
+
+@enduml

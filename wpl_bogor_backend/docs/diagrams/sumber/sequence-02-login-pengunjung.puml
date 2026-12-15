@@ -1,0 +1,41 @@
+@startuml
+!include _style.iuml
+autonumber
+title Sequence — Login Pengunjung
+
+actor "Pengunjung" as P
+participant "Halaman Masuk" as UI <<boundary>>
+participant "AuthController" as C <<control>>
+participant "User" as U <<entity>>
+
+P -> UI : isi email dan kata sandi
+UI -> C : POST /masuk
+activate C
+C -> C : validasi input
+C -> U : periksa kredensial dan status aktif
+activate U
+U --> C : hasil pemeriksaan
+deactivate U
+
+alt Kredensial valid dan akun aktif
+  alt Role pengunjung
+    C -> C : regenerasi sesi
+    C --> UI : redirect ke daftar pemesanan
+    UI --> P : halaman daftar pemesanan
+  else Role bukan pengunjung
+    C -> C : logout dan hapus sesi
+    C --> UI : error "akun admin harus masuk melalui dashboard"
+    UI --> P : tampilkan pesan kesalahan
+  end
+else Kredensial salah atau akun nonaktif
+  C --> UI : error "email atau kata sandi salah"
+  UI --> P : tampilkan pesan kesalahan
+end
+
+deactivate C
+
+note right of C
+  Endpoint dibatasi throttle 5 permintaan per menit.
+end note
+
+@enduml

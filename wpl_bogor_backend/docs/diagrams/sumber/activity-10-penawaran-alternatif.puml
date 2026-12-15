@@ -1,0 +1,37 @@
+@startuml
+!include _style.iuml
+title Aktivitas — Penawaran Alternatif Jadwal
+
+|Admin|
+start
+:Buka detail pemesanan\n(status menunggu persetujuan);
+:Pilih "Tawarkan alternatif";
+:Isi satu atau lebih tanggal\n(tidak boleh sebelum hari ini);
+:Isi catatan (opsional);
+:Kirim penawaran;
+
+|Sistem|
+:Periksa izin dan status pemesanan;
+if (Admin aktif dan status dapat ditawari?) then (ya)
+  :Kunci baris pemesanan;
+  :Normalisasi tanggal dan hilangkan duplikat;
+  repeat
+    :Ambil tanggal berikutnya;
+    if (Alternatif sudah ada?) then (ya)
+      :Perbarui status menjadi ditawarkan;
+    else (tidak)
+      :Buat alternatif jadwal baru;
+    endif
+  repeat while (Masih ada tanggal?) is (ya)
+  :Ubah status ke menunggu konfirmasi alternatif;
+  :Catat riwayat beserta daftar tanggal;
+  :Siapkan pesan berhasil;
+else (tidak)
+  :Siapkan pesan akses ditolak;
+endif
+
+|Admin|
+:Melihat pesan hasil;
+stop
+
+@enduml

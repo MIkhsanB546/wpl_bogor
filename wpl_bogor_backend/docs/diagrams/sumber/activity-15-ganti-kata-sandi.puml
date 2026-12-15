@@ -1,0 +1,29 @@
+@startuml
+!include _style.iuml
+title Aktivitas — Ganti Kata Sandi
+
+|Pengunjung|
+start
+:Buka halaman akun;
+:Isi kata sandi saat ini,\nkata sandi baru, dan konfirmasi;
+:Kirim perubahan kata sandi;
+
+|Sistem|
+:Validasi kata sandi saat ini\ndan konfirmasi kata sandi baru;
+if (Valid?) then (ya)
+  :Simpan kata sandi baru (hash);
+  :Cabut seluruh token API lain;
+  note right
+    Sesi web yang sedang aktif tetap berlaku;
+    token API lain dicabut agar perangkat lain keluar.
+  end note
+  :Siapkan pesan berhasil;
+else (tidak)
+  :Siapkan pesan kesalahan;
+endif
+
+|Pengunjung|
+:Melihat pesan hasil;
+stop
+
+@enduml

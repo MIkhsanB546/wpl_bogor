@@ -1,0 +1,35 @@
+@startuml
+!include _style.iuml
+autonumber
+title Sequence — Penyelesaian Pemesanan Manual
+
+actor "Admin" as A
+participant "Halaman Detail Pemesanan Admin" as UI <<boundary>>
+participant "PemesananController" as C <<control>>
+participant "PemesananService" as S <<control>>
+participant "Pemesanan" as PM <<entity>>
+participant "RiwayatPemesanan" as R <<entity>>
+
+A -> UI : klik selesaikan dan isi catatan
+UI -> C : POST /admin/pemesanan/{id}/selesai
+activate C
+C -> C : otorisasi policy selesaikan
+C -> S : selesaikan(pemesanan, admin, catatan)
+activate S
+S -> PM : kunci baris pemesanan
+
+alt Tanggal kunjungan belum tiba atau status bukan disetujui
+  S --> C : error validasi
+  C --> UI : tampilkan pesan kesalahan
+else Dapat diselesaikan
+  S -> PM : ubah status menjadi selesai
+  S -> R : catat riwayat penyelesaian
+  S --> C : pemesanan
+  C --> UI : redirect dengan pesan berhasil
+  UI --> A : tampilkan status selesai
+end
+
+deactivate S
+deactivate C
+
+@enduml

@@ -1,0 +1,40 @@
+' Gaya global diagram UML: hitam putih, tanpa bayangan, garis tegas.
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 11
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 45
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+
+skinparam arrowColor black
+skinparam arrowFontColor black
+skinparam actorBorderColor black
+skinparam actorBackgroundColor white
+skinparam actorFontColor black
+skinparam usecaseBorderColor black
+skinparam usecaseBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam noteBorderColor black
+skinparam legendBackgroundColor white
+skinparam legendBorderColor black
+skinparam legendFontColor black
+skinparam activityBackgroundColor white
+skinparam activityBorderColor black
+skinparam activityDiamondBackgroundColor white
+skinparam activityDiamondBorderColor black
+skinparam activityBarColor black
+skinparam sequenceLifeLineBorderColor black
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceParticipantBorderColor black
+skinparam sequenceArrowColor black
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBorderColor black
+skinparam swimlaneBorderColor black
+skinparam swimlaneTitleBackgroundColor white
+skinparam swimlaneTitleFontColor black
+
+hide empty members
+hide circle

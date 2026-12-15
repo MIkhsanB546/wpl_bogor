@@ -1,0 +1,28 @@
+@startuml
+!include _style.iuml
+title Aktivitas — Penyelesaian Pemesanan Otomatis
+
+|Penjadwal|
+start
+:Jalankan command pemesanan:selesaikan-otomatis;
+
+|Sistem|
+:Ambil pemesanan disetujui dan lunas\ndengan tanggal kunjungan sebelum hari ini;
+note right
+  Proses yang sama juga dipanggil saat daftar
+  pemesanan, detail pemesanan, dan laporan dibuka.
+end note
+while (Masih ada pemesanan?) is (ya)
+  :Kunci baris pemesanan;
+  if (Status, pembayaran, dan tanggal masih memenuhi?) then (ya)
+    :Ubah status menjadi selesai;
+    :Catat riwayat tanpa pengguna;
+    :Tambahkan jumlah pemesanan berubah;
+  else (tidak)
+    :Lewati pemesanan;
+  endif
+endwhile
+:Tampilkan jumlah pemesanan yang diselesaikan;
+stop
+
+@enduml

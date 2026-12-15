@@ -1,0 +1,57 @@
+@startuml
+!include _style.iuml
+left to right direction
+title Use Case — Area Admin
+
+actor "Admin" as A
+actor "Super Admin" as SA
+actor "Sistem" as S
+
+A <|-- SA
+
+rectangle "Sistem Informasi WPL Bogor — Area Admin" {
+  usecase "Masuk dashboard admin" as UC01
+  usecase "Keluar (logout)" as UC02
+  usecase "Melihat dashboard" as UC03
+  usecase "Mengelola fasilitas" as UC04
+  usecase "Mengelola tarif fasilitas" as UC05
+  usecase "Menyetujui pemesanan" as UC06
+  usecase "Menolak pemesanan" as UC07
+  usecase "Menawarkan alternatif jadwal" as UC08
+  usecase "Mencatat pembayaran" as UC09
+  usecase "Menyelesaikan pemesanan" as UC10
+  usecase "Mengelola pengaturan sistem" as UC11
+  usecase "Melihat laporan" as UC12
+  usecase "Mengekspor laporan PDF" as UC13
+  usecase "Mengekspor laporan Excel" as UC14
+  usecase "Mengelola pengguna" as UC15
+  usecase "Menyelesaikan pemesanan otomatis" as UC16
+}
+
+A --> UC01
+A --> UC02
+A --> UC03
+A --> UC04
+A --> UC05
+A --> UC06
+A --> UC07
+A --> UC08
+A --> UC09
+A --> UC10
+A --> UC11
+A --> UC12
+A --> UC13
+A --> UC14
+SA --> UC15
+S --> UC16
+
+legend bottom
+  **Catatan**
+  * Tarif selalu terikat pada satu fasilitas
+    (route admin/fasilitas/{fasilitas}/tarif).
+  * Mengelola pengguna hanya untuk Super Admin (middleware role:super_admin).
+  * Command pemesanan:selesaikan-otomatis juga dipanggil saat daftar,
+    detail, dan laporan pemesanan dibuka.
+endlegend
+
+@enduml

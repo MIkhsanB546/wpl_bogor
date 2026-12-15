@@ -1,0 +1,42 @@
+@startuml
+!include _style.iuml
+title Aktivitas — Kelola Pengguna
+
+|Super Admin|
+start
+:Buka daftar pengguna;
+:Filter berdasarkan kata kunci, role, dan status;
+switch (Aksi?)
+case (tambah)
+  :Buka form tambah pengguna;
+  :Isi nama, email, telepon, role,\nkata sandi, dan status aktif;
+case (ubah)
+  :Buka form ubah pengguna;
+  :Ubah data pengguna;
+case (ubah status)
+  :Pilih aktif atau nonaktif untuk pengguna;
+endswitch
+:Kirim permintaan;
+
+|Sistem|
+:Validasi input dan periksa keamanan perubahan\n(tidak menurunkan role sendiri,\nminimal satu super admin aktif);
+if (Valid dan aman?) then (ya)
+  switch (Aksi?)
+  case (tambah)
+    :Simpan pengguna;
+    :Buat kode pengguna otomatis;
+  case (ubah)
+    :Perbarui data pengguna;
+  case (ubah status)
+    :Ubah status aktif pengguna;
+  endswitch
+  :Siapkan pesan berhasil;
+else (tidak)
+  :Siapkan pesan kesalahan;
+endif
+
+|Super Admin|
+:Melihat pesan hasil;
+stop
+
+@enduml

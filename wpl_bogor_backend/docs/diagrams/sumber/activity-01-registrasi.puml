@@ -1,0 +1,27 @@
+@startuml
+!include _style.iuml
+title Aktivitas — Registrasi Akun Pengunjung
+
+|Pengunjung|
+start
+:Buka halaman daftar;
+:Isi nama, email, nomor telepon,\ndan kata sandi;
+:Kirim formulir pendaftaran;
+
+|Sistem|
+:Validasi input\n(email unik, kata sandi minimal 8 karakter,\ndan konfirmasi cocok);
+if (Input valid?) then (ya)
+  :Buat pengguna baru\n(role pengunjung, aktif);
+  :Buat kode pengguna otomatis;
+  :Login otomatis;
+  :Regenerasi sesi;
+  :Alihkan ke form pemesanan;
+else (tidak)
+  :Siapkan pesan kesalahan validasi;
+endif
+
+|Pengunjung|
+:Melihat halaman hasil;
+stop
+
+@enduml

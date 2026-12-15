@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1560" viewBox="0 0 1800 1560">
+<rect x="0" y="0" width="1800" height="1560" fill="white"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="black"/></marker><marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"><circle cx="5" cy="5" r="4" fill="white" stroke="black" stroke-width="1.5"/></marker></defs>
+<text x="900.0" y="34.0" font-family="Liberation Sans" font-size="15" font-weight="bold" text-anchor="middle" fill="black">LRS (Logical Record Structure) Basis Data WPL Bogor</text>
+<rect x="40.0" y="70.0" width="330.0" height="216.0" fill="white" stroke="black" stroke-width="1.3"/>
+<path d="M 40.0 97.0 L 370.0 97.0" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text x="205.0" y="87.5" font-family="Liberation Sans" font-size="11" font-weight="bold" text-anchor="middle" fill="black">fasilitas</text>
+<text x="49.0" y="111.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">id : bigint (PK)</text>
+<path d="M 49.0 114.0 L 108.7 114.0" stroke="black" stroke-width="1"/>
+<text x="49.0" y="132.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">kode_fasilitas : char(5) (unique)</text>
+<text x="49.0" y="153.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">nama : varchar(100)</text>
+<text x="49.0" y="174.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">slug : varchar(120) (unique)</text>
+<text x="49.0" y="195.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">deskripsi : text (nullable)</text>
+<text x="49.0" y="216.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">aktif : boolean</text>
+<text x="49.0" y="237.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">urutan : smallint</text>
+<text x="49.0" y="258.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">created_at : timestamp (nullable)</text>
+<text x="49.0" y="279.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">updated_at : timestamp (nullable)</text>
+<rect x="470.0" y="70.0" width="330.0" height="216.0" fill="white" stroke="black" stroke-width="1.3"/>
+<path d="M 470.0 97.0 L 800.0 97.0" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text x="635.0" y="87.5" font-family="Liberation Sans" font-size="11" font-weight="bold" text-anchor="middle" fill="black">tarif_fasilitas</text>
+<text x="479.0" y="111.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">id : bigint (PK)</text>
+<path d="M 479.0 114.0 L 538.7 114.0" stroke="black" stroke-width="1"/>
+<text x="479.0" y="132.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">fasilitas_id : bigint (FK)</text>
+<text x="479.0" y="153.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">nama : varchar(100)</text>
+<text x="479.0" y="174.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">harga : integer</text>
+<text x="479.0" y="195.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">satuan : varchar(20)</text>
+<text x="479.0" y="216.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">aktif : boolean</text>
+<text x="479.0" y="237.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">urutan : smallint</text>
+<text x="479.0" y="258.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">created_at : timestamp (nullable)</text>
+<text x="479.0" y="279.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">updated_at : timestamp (nullable)</text>
+<rect x="930.0" y="70.0" width="330.0" height="237.0" fill="white" stroke="black" stroke-width="1.3"/>
+<path d="M 930.0 97.0 L 1260.0 97.0" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text x="1095.0" y="87.5" font-family="Liberation Sans" font-size="11" font-weight="bold" text-anchor="middle" fill="black">pemesanan_fasilitas</text>
+<text x="939.0" y="111.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">id : bigint (PK)</text>
+<path d="M 939.0 114.0 L 998.7 114.0" stroke="black" stroke-width="1"/>
+<text x="939.0" y="132.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">pemesanan_id : bigint (FK)</text>
+<text x="939.0" y="153.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">fasilitas_id : bigint (FK, nullable)</text>
+<text x="939.0" y="174.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">nama_fasilitas : varchar(100)</text>
+<text x="939.0" y="195.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">tarif_fasilitas_id : bigint (FK, nullable)</text>
+<text x="939.0" y="216.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">nama_tarif : varchar(100) (nullable)</text>
+<text x="939.0" y="237.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">harga_satuan : integer</text>
+<text x="939.0" y="258.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">subtotal : integer</text>
+<text x="939.0" y="279.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">created_at : timestamp (nullable)</text>
+<text x="939.0" y="300.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">updated_at : timestamp (nullable)</text>
+<rect x="1400.0" y="70.0" width="330.0" height="153.0" fill="white" stroke="black" stroke-width="1.3"/>
+<path d="M 1400.0 97.0 L 1730.0 97.0" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text x="1565.0" y="87.5" font-family="Liberation Sans" font-size="11" font-weight="bold" text-anchor="middle" fill="black">pengaturan_sistem</text>
+<text x="1409.0" y="111.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">id : bigint (PK)</text>
+<path d="M 1409.0 114.0 L 1468.7 114.0" stroke="black" stroke-width="1"/>
+<text x="1409.0" y="132.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">kunci : varchar(100) (unique)</text>
+<text x="1409.0" y="153.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">nilai : text (nullable)</text>
+<text x="1409.0" y="174.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">keterangan : varchar(150) (nullable)</text>
+<text x="1409.0" y="195.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">created_at : timestamp (nullable)</text>
+<text x="1409.0" y="216.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">updated_at : timestamp (nullable)</text>
+<rect x="1400.0" y="300.0" width="330.0" height="111.0" fill="white" stroke="black" stroke-width="1.3"/>
+<path d="M 1400.0 327.0 L 1730.0 327.0" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text x="1565.0" y="317.5" font-family="Liberation Sans" font-size="11" font-weight="bold" text-anchor="middle" fill="black">kode_sequence</text>
+<text x="1409.0" y="341.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">prefix : varchar(20) (PK)</text>
+<path d="M 1409.0 344.0 L 1510.3 344.0" stroke="black" stroke-width="1"/>
+<text x="1409.0" y="362.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">urutan : integer</text>
+<text x="1409.0" y="383.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">created_at : timestamp (nullable)</text>
+<text x="1409.0" y="404.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">updated_at : timestamp (nullable)</text>
+<rect x="40.0" y="390.0" width="330.0" height="279.0" fill="white" stroke="black" stroke-width="1.3"/>
+<path d="M 40.0 417.0 L 370.0 417.0" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text x="205.0" y="407.5" font-family="Liberation Sans" font-size="11" font-weight="bold" text-anchor="middle" fill="black">users</text>
+<text x="49.0" y="431.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">id : bigint (PK)</text>
+<path d="M 49.0 434.0 L 108.7 434.0" stroke="black" stroke-width="1"/>
+<text x="49.0" y="452.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">kode_pengguna : char(12) (unique)</text>
+<text x="49.0" y="473.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">nama : varchar(100)</text>
+<text x="49.0" y="494.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">email : varchar(150) (unique)</text>
+<text x="49.0" y="515.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">password : varchar(255)</text>
+<text x="49.0" y="536.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">role : enum</text>
+<text x="49.0" y="557.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">nomor_telepon : varchar(20) (nullable)</text>
+<text x="49.0" y="578.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">aktif : boolean</text>
+<text x="49.0" y="599.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">token_ingat : varchar(100) (nullable)</text>
+<text x="49.0" y="620.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">created_at : timestamp (nullable)</text>
+<text x="49.0" y="641.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">updated_at : timestamp (nullable)</text>
+<text x="49.0" y="662.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">deleted_at : timestamp (nullable)</text>
+<rect x="470.0" y="390.0" width="330.0" height="426.0" fill="white" stroke="black" stroke-width="1.3"/>
+<path d="M 470.0 417.0 L 800.0 417.0" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text x="635.0" y="407.5" font-family="Liberation Sans" font-size="11" font-weight="bold" text-anchor="middle" fill="black">pemesanan</text>
+<text x="479.0" y="431.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">id : bigint (PK)</text>
+<path d="M 479.0 434.0 L 538.7 434.0" stroke="black" stroke-width="1"/>
+<text x="479.0" y="452.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">kode_pemesanan : char(11) (unique)</text>
+<text x="479.0" y="473.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">pengguna_id : bigint (FK)</text>
+<text x="479.0" y="494.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">nama_kelompok : varchar(150)</text>
+<text x="479.0" y="515.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">jenis_kelompok : varchar(100)</text>
+<text x="479.0" y="536.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">tanggal_kunjungan : date</text>
+<text x="479.0" y="557.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">jumlah_anak : smallint</text>
+<text x="479.0" y="578.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">jumlah_dewasa : smallint</text>
+<text x="479.0" y="599.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">jumlah_peserta : smallint</text>
+<text x="479.0" y="620.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">jumlah_snack : smallint</text>
+<text x="479.0" y="641.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">harga_snack : integer</text>
+<text x="479.0" y="662.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">subtotal_snack : integer</text>
+<text x="479.0" y="683.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">catatan : text (nullable)</text>
+<text x="479.0" y="704.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">status : varchar(40)</text>
+<text x="479.0" y="725.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">status_pembayaran : varchar(20)</text>
+<text x="479.0" y="746.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">dikonfirmasi_oleh : bigint (FK, nullable)</text>
+<text x="479.0" y="767.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">total_harga : integer</text>
+<text x="479.0" y="788.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">created_at : timestamp (nullable)</text>
+<text x="479.0" y="809.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">updated_at : timestamp (nullable)</text>
+<rect x="930.0" y="390.0" width="330.0" height="279.0" fill="white" stroke="black" stroke-width="1.3"/>
+<path d="M 930.0 417.0 L 1260.0 417.0" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text x="1095.0" y="407.5" font-family="Liberation Sans" font-size="11" font-weight="bold" text-anchor="middle" fill="black">riwayat_pemesanan</text>
+<text x="939.0" y="431.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">id : bigint (PK)</text>
+<path d="M 939.0 434.0 L 998.7 434.0" stroke="black" stroke-width="1"/>
+<text x="939.0" y="452.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">pemesanan_id : bigint (FK)</text>
+<text x="939.0" y="473.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">pengguna_id : bigint (FK, nullable)</text>
+<text x="939.0" y="494.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">status_lama : varchar(40) (nullable)</text>
+<text x="939.0" y="515.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">status_baru : varchar(40)</text>
+<text x="939.0" y="536.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">status_pembayaran_lama : varchar(20) (nullable)</text>
+<text x="939.0" y="557.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">status_pembayaran_baru : varchar(20) (nullable)</text>
+<text x="939.0" y="578.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">tanggal_lama : date (nullable)</text>
+<text x="939.0" y="599.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">tanggal_baru : date (nullable)</text>
+<text x="939.0" y="620.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">catatan : text (nullable)</text>
+<text x="939.0" y="641.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">created_at : timestamp (nullable)</text>
+<text x="939.0" y="662.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">updated_at : timestamp (nullable)</text>
+<rect x="470.0" y="1010.0" width="330.0" height="195.0" fill="white" stroke="black" stroke-width="1.3"/>
+<path d="M 470.0 1037.0 L 800.0 1037.0" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text x="635.0" y="1027.5" font-family="Liberation Sans" font-size="11" font-weight="bold" text-anchor="middle" fill="black">alternatif_jadwal</text>
+<text x="479.0" y="1051.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">id : bigint (PK)</text>
+<path d="M 479.0 1054.0 L 538.7 1054.0" stroke="black" stroke-width="1"/>
+<text x="479.0" y="1072.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">pemesanan_id : bigint (FK)</text>
+<text x="479.0" y="1093.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">tanggal : date</text>
+<text x="479.0" y="1114.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">status : varchar(20)</text>
+<text x="479.0" y="1135.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">catatan : text (nullable)</text>
+<text x="479.0" y="1156.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">dijawab_pada : timestamp (nullable)</text>
+<text x="479.0" y="1177.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">created_at : timestamp (nullable)</text>
+<text x="479.0" y="1198.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">updated_at : timestamp (nullable)</text>
+<rect x="40.0" y="1230.0" width="330.0" height="237.0" fill="white" stroke="black" stroke-width="1.3"/>
+<path d="M 40.0 1257.0 L 370.0 1257.0" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text x="205.0" y="1247.5" font-family="Liberation Sans" font-size="11" font-weight="bold" text-anchor="middle" fill="black">pembayaran</text>
+<text x="49.0" y="1271.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">id : bigint (PK)</text>
+<path d="M 49.0 1274.0 L 108.7 1274.0" stroke="black" stroke-width="1"/>
+<text x="49.0" y="1292.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">kode_pembayaran : char(11) (unique)</text>
+<text x="49.0" y="1313.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">pemesanan_id : bigint (FK, unique)</text>
+<text x="49.0" y="1334.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">jumlah : integer</text>
+<text x="49.0" y="1355.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">metode : varchar(30)</text>
+<text x="49.0" y="1376.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">dicatat_oleh : bigint (FK, nullable)</text>
+<text x="49.0" y="1397.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">dibayar_pada : timestamp</text>
+<text x="49.0" y="1418.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">catatan : text (nullable)</text>
+<text x="49.0" y="1439.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">created_at : timestamp (nullable)</text>
+<text x="49.0" y="1460.0" font-family="Liberation Sans" font-size="9.5" font-weight="normal" text-anchor="start" fill="black">updated_at : timestamp (nullable)</text>
+<path d="M 370.0 104.0 L 380.0 104.0 L 380.0 128.5 L 470.0 128.5" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt" marker-end="url(#arrow)"/>
+<rect x="374.0" y="112.0" width="11.0" height="14.0" fill="white" stroke="none"/>
+<text x="377.0" y="120.0" font-family="Liberation Sans" font-size="9" font-weight="normal" text-anchor="start" fill="black">1</text>
+<rect x="452.5" y="114.0" width="12.5" height="14.0" fill="white" stroke="none"/>
+<text x="462.0" y="122.0" font-family="Liberation Sans" font-size="9" font-weight="normal" text-anchor="end" fill="black">N</text>
+<path d="M 370.0 111.0 L 386.0 111.0 L 386.0 320.0 L 850.0 320.0 L 850.0 149.5 L 930.0 149.5" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt" marker-end="url(#arrow)"/>
+<rect x="387.0" y="137.0" width="11.0" height="14.0" fill="white" stroke="none"/>
+<text x="390.0" y="145.0" font-family="Liberation Sans" font-size="9" font-weight="normal" text-anchor="start" fill="black">1</text>
+<rect x="904.5" y="135.0" width="12.5" height="14.0" fill="white" stroke="none"/>
+<text x="914.0" y="143.0" font-family="Liberation Sans" font-size="9" font-weight="normal" text-anchor="end" fill="black">N</text>
+<path d="M 800.0 107.5 L 812.0 107.5 L 812.0 191.5 L 930.0 191.5" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt" marker-end="url(#arrow)"/>
+<rect x="803.0" y="113.0" width="11.0" height="14.0" fill="white" stroke="none"/>
+<text x="806.0" y="121.0" font-family="Liberation Sans" font-size="9" font-weight="normal" text-anchor="start" fill="black">1</text>
+<rect x="904.5" y="177.0" width="12.5" height="14.0" fill="white" stroke="none"/>
+<text x="914.0" y="185.0" font-family="Liberation Sans" font-size="9" font-weight="normal" text-anchor="end" fill="black">N</text>
+<path d="M 370.0 427.5 L 414.0 427.5 L 414.0 469.5 L 470.0 469.5" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt" marker-end="url(#arrow)"/>
+<rect x="415.0" y="447.0" width="11.0" height="14.0" fill="white" stroke="none"/>
+<text x="418.0" y="455.0" font-family="Liberation Sans" font-size="9" font-weight="normal" text-anchor="start" fill="black">1</text>
+<rect x="452.5" y="454.0" width="12.5" height="14.0" fill="white" stroke="none"/>
+<text x="462.0" y="462.0" font-family="Liberation Sans" font-size="9" font-weight="normal" text-anchor="end" fill="black">N</text>
+<path d="M 370.0 427.5 L 392.0 427.5 L 392.0 742.5 L 470.0 742.5" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt" marker-end="url(#arrow)"/>
+<rect x="393.0" y="592.0" width="21.0" height="14.0" fill="white" stroke="none"/>
+<text x="396.0" y="600.0" font-family="Liberation Sans" font-size="9" font-weight="normal" text-anchor="start" fill="black">0..1</text>
+<rect x="452.5" y="727.0" width="12.5" height="14.0" fill="white" stroke="none"/>
+<text x="462.0" y="735.0" font-family="Liberation Sans" font-size="9" font-weight="normal" text-anchor="end" fill="black">N</text>
+<path d="M 370.0 427.5 L 440.0 427.5 L 440.0 355.0 L 844.0 355.0 L 844.0 469.5 L 930.0 469.5" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt" marker-end="url(#arrow)"/>
+<rect x="441.0" y="360.0" width="21.0" height="14.0" fill="white" stroke="none"/>
+<text x="444.0" y="368.0" font-family="Liberation Sans" font-size="9" font-weight="normal" text-anchor="start" fill="black">0..1</text>
+<rect x="912.5" y="475.0" width="12.5" height="14.0" fill="white" stroke="none"/>
+<text x="922.0" y="483.0" font-family="Liberation Sans" font-size="9" font-weight="normal" text-anchor="end" fill="black">N</text>
+<path d="M 40.0 427.5 L 12.0 427.5 L 12.0 1372.5 L 40.0 1372.5" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt" marker-end="url(#arrow)"/>
+<rect x="33.0" y="592.0" width="21.0" height="14.0" fill="white" stroke="none"/>
+<text x="36.0" y="600.0" font-family="Liberation Sans" font-size="9" font-weight="normal" text-anchor="start" fill="black">0..1</text>
+<rect x="24.5" y="1357.0" width="12.5" height="14.0" fill="white" stroke="none"/>
+<text x="34.0" y="1365.0" font-family="Liberation Sans" font-size="9" font-weight="normal" text-anchor="end" fill="black">N</text>
+<path d="M 800.0 427.5 L 870.0 427.5 L 870.0 128.5 L 930.0 128.5" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt" marker-end="url(#arrow)"/>
+<rect x="912.5" y="113.0" width="12.5" height="14.0" fill="white" stroke="none"/>
+<text x="922.0" y="121.0" font-family="Liberation Sans" font-size="9" font-weight="normal" text-anchor="end" fill="black">N</text>
+<path d="M 800.0 427.5 L 886.0 427.5 L 886.0 448.5 L 930.0 448.5" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt" marker-end="url(#arrow)"/>
+<rect x="912.5" y="433.0" width="12.5" height="14.0" fill="white" stroke="none"/>
+<text x="922.0" y="441.0" font-family="Liberation Sans" font-size="9" font-weight="normal" text-anchor="end" fill="black">N</text>
+<path d="M 800.0 427.5 L 812.0 427.5 L 812.0 1068.5 L 800.0 1068.5" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt" marker-end="url(#arrow)"/>
+<rect x="798.5" y="1053.0" width="12.5" height="14.0" fill="white" stroke="none"/>
+<text x="808.0" y="1061.0" font-family="Liberation Sans" font-size="9" font-weight="normal" text-anchor="end" fill="black">N</text>
+<path d="M 800.0 427.5 L 828.0 427.5 L 828.0 1309.5 L 370.0 1309.5" fill="none" stroke="black" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="butt" marker-end="url(#arrow)"/>
+<rect x="803.0" y="407.0" width="11.0" height="14.0" fill="white" stroke="none"/>
+<text x="806.0" y="415.0" font-family="Liberation Sans" font-size="9" font-weight="normal" text-anchor="start" fill="black">1</text>
+<rect x="360.0" y="1294.0" width="21.0" height="14.0" fill="white" stroke="none"/>
+<text x="378.0" y="1302.0" font-family="Liberation Sans" font-size="9" font-weight="normal" text-anchor="end" fill="black">0..1</text>
+<text x="40.0" y="1502.0" font-family="Liberation Sans" font-size="10" font-weight="bold" text-anchor="start" fill="black">Keterangan:</text>
+<text x="40.0" y="1522.0" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="start" fill="black">PK = primary key, FK = foreign key, unique = nilai unik, nullable = boleh kosong. Angka 1/N adalah kardinalitas relasi; arah panah menuju atribut foreign key.</text>
+<text x="40.0" y="1542.0" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="start" fill="black">Tabel kode_sequence dan pengaturan_sistem tidak memiliki foreign key (berdiri sendiri).</text>
+</svg>

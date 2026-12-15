@@ -1,0 +1,34 @@
+@startuml
+!include _style.iuml
+autonumber
+title Sequence — Ubah Profil Pengunjung
+
+actor "Pengunjung" as P
+participant "Halaman Akun" as UI <<boundary>>
+participant "AkunController" as C <<control>>
+participant "User" as U <<entity>>
+
+P -> UI : ubah nama, email, dan nomor telepon
+UI -> C : PUT /akun
+activate C
+C -> C : validasi data profil
+
+opt Email berubah
+  C -> C : validasi kata sandi saat ini
+end
+
+alt Valid
+  C -> U : perbarui nama, email, dan telepon
+  activate U
+  U --> C : user
+  deactivate U
+  C --> UI : redirect dengan pesan berhasil
+  UI --> P : tampilkan profil terbaru
+else Tidak valid
+  C --> UI : error validasi
+  UI --> P : tampilkan pesan kesalahan
+end
+
+deactivate C
+
+@enduml

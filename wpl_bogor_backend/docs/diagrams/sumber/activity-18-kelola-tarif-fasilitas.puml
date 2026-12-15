@@ -1,0 +1,41 @@
+@startuml
+!include _style.iuml
+title Aktivitas — Kelola Tarif Fasilitas
+
+|Admin|
+start
+:Buka halaman ubah fasilitas;
+:Lihat daftar tarif fasilitas;
+switch (Aksi?)
+case (tambah)
+  :Buka form tarif baru;
+  :Isi nama, harga, satuan, urutan,\ndan status aktif;
+case (ubah)
+  :Buka form ubah tarif;
+  :Ubah data tarif;
+case (hapus)
+  :Pilih hapus tarif;
+endswitch
+:Kirim permintaan;
+
+|Sistem|
+:Validasi input dan kepemilikan tarif;
+if (Valid?) then (ya)
+  switch (Aksi?)
+  case (tambah)
+    :Simpan tarif pada fasilitas;
+  case (ubah)
+    :Perbarui tarif;
+  case (hapus)
+    :Hapus tarif;
+  endswitch
+  :Siapkan pesan berhasil;
+else (tidak)
+  :Siapkan pesan kesalahan;
+endif
+
+|Admin|
+:Melihat pesan hasil;
+stop
+
+@enduml

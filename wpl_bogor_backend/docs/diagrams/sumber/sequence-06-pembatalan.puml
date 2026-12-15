@@ -1,0 +1,37 @@
+@startuml
+!include _style.iuml
+autonumber
+title Sequence — Pembatalan Pemesanan
+
+actor "Pengunjung" as P
+participant "Halaman Detail Pemesanan" as UI <<boundary>>
+participant "PemesananSayaController" as C <<control>>
+participant "PemesananService" as S <<control>>
+participant "Pemesanan" as PM <<entity>>
+participant "AlternatifJadwal" as A <<entity>>
+participant "RiwayatPemesanan" as R <<entity>>
+
+P -> UI : klik batalkan dan isi alasan
+UI -> C : POST /pemesanan/{id}/batalkan
+activate C
+C -> C : otorisasi policy batalkan
+
+alt Tidak berhak atau status tidak dapat dibatalkan
+  C --> UI : 403 atau pesan kesalahan
+  UI --> P : tampilkan pesan kesalahan
+else Berhak membatalkan
+  C -> S : batalkan(pemesanan, user, alasan)
+  activate S
+  S -> PM : kunci baris pemesanan
+  S -> PM : ubah status menjadi dibatalkan
+  S -> A : tolak alternatif yang masih ditawarkan
+  S -> R : catat riwayat pembatalan
+  S --> C : pemesanan
+  deactivate S
+  C --> UI : redirect dengan pesan berhasil
+  UI --> P : tampilkan status dibatalkan
+end
+
+deactivate C
+
+@enduml

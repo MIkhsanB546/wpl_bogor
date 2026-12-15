@@ -1,0 +1,41 @@
+@startuml
+!include _style.iuml
+autonumber
+title Sequence — Hapus Akun Pengunjung
+
+actor "Pengunjung" as P
+participant "Halaman Akun" as UI <<boundary>>
+participant "AkunController" as C <<control>>
+participant "AkunService" as S <<control>>
+participant "Pemesanan" as PM <<entity>>
+participant "User" as U <<entity>>
+
+P -> UI : centang persetujuan dan isi kata sandi
+UI -> C : DELETE /akun
+activate C
+C -> C : validasi kata sandi dan persetujuan
+C -> S : hapus(user)
+activate S
+S -> PM : periksa pemesanan aktif
+activate PM
+PM --> S : ada atau tidak
+deactivate PM
+
+alt Masih ada pemesanan aktif
+  S --> C : error validasi
+  C --> UI : tampilkan pesan pemesanan aktif
+  UI --> P : tampilkan pesan kesalahan
+else Tidak ada pemesanan aktif
+  S -> U : hapus token akses dan sesi basis data
+  S -> U : anonimkan nama, email, telepon, dan kata sandi
+  S -> U : nonaktifkan dan soft delete akun
+  S --> C : selesai
+  C -> C : logout dan hapus sesi
+  C --> UI : redirect ke beranda
+  UI --> P : tampilkan beranda dengan pesan
+end
+
+deactivate S
+deactivate C
+
+@enduml

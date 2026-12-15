@@ -1,0 +1,31 @@
+@startuml
+!include _style.iuml
+title Aktivitas — Penolakan Pemesanan
+
+|Admin|
+start
+:Buka detail pemesanan\n(status menunggu persetujuan);
+:Pilih "Tolak";
+:Isi alasan penolakan (wajib);
+:Kirim penolakan;
+
+|Sistem|
+:Periksa izin dan status pemesanan;
+if (Admin aktif dan status dapat ditolak?) then (ya)
+  :Kunci baris pemesanan;
+  if (Status masih menunggu persetujuan?) then (ya)
+    :Ubah status menjadi ditolak;
+    :Catat riwayat beserta alasan;
+    :Siapkan pesan berhasil;
+  else (tidak)
+    :Siapkan pesan status tidak valid;
+  endif
+else (tidak)
+  :Siapkan pesan akses ditolak;
+endif
+
+|Admin|
+:Melihat pesan hasil;
+stop
+
+@enduml

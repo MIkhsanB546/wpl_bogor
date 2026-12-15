@@ -1,0 +1,39 @@
+@startuml
+!include _style.iuml
+autonumber
+title Sequence — Registrasi Akun Pengunjung (Web)
+
+actor "Pengunjung" as P
+participant "Halaman Daftar" as UI <<boundary>>
+participant "AuthController" as C <<control>>
+participant "User" as U <<entity>>
+
+P -> UI : isi nama, email, telepon, dan kata sandi
+UI -> C : POST /daftar
+activate C
+C -> C : validasi input
+
+alt Input valid
+  C -> U : create(nama, email, telepon, password)
+  activate U
+  U -> U : buat kode pengguna otomatis
+  U --> C : user
+  deactivate U
+  C -> C : Auth::login(user)
+  C -> C : regenerasi sesi
+  C --> UI : redirect ke form pemesanan
+  UI --> P : tampilkan form pemesanan
+else Input tidak valid
+  C --> UI : error validasi
+  UI --> P : tampilkan pesan kesalahan
+end
+
+deactivate C
+
+note right of C
+  API mobile memakai POST /api/v1/auth/register
+  dengan alur yang sama. Perbedaannya, respons
+  mengembalikan token Sanctum, bukan sesi web.
+end note
+
+@enduml

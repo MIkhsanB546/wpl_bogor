@@ -1,0 +1,34 @@
+@startuml
+!include _style.iuml
+title Aktivitas — Ubah Profil Pengunjung
+
+|Pengunjung|
+start
+:Buka halaman akun;
+:Ubah nama, email, dan nomor telepon;
+if (Email berubah?) then (ya)
+  :Isi kata sandi saat ini;
+else (tidak)
+  :Lanjutkan tanpa kata sandi;
+endif
+:Kirim perubahan;
+
+|Sistem|
+:Validasi data profil\n(email unik selain akun sendiri);
+if (Email berubah?) then (ya)
+  if (Kata sandi saat ini cocok?) then (ya)
+    :Perbarui profil;
+    :Siapkan pesan berhasil;
+  else (tidak)
+    :Siapkan pesan kata sandi tidak cocok;
+  endif
+else (tidak)
+  :Perbarui profil;
+  :Siapkan pesan berhasil;
+endif
+
+|Pengunjung|
+:Melihat pesan hasil;
+stop
+
+@enduml

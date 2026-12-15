@@ -1,0 +1,35 @@
+@startuml
+!include _style.iuml
+autonumber
+title Sequence — Penolakan Pemesanan
+
+actor "Admin" as A
+participant "Halaman Detail Pemesanan Admin" as UI <<boundary>>
+participant "PemesananController" as C <<control>>
+participant "PemesananService" as S <<control>>
+participant "Pemesanan" as PM <<entity>>
+participant "RiwayatPemesanan" as R <<entity>>
+
+A -> UI : klik tolak dan isi alasan
+UI -> C : POST /admin/pemesanan/{id}/tolak
+activate C
+C -> C : otorisasi policy tolak
+
+alt Tidak berhak
+  C --> UI : 403
+  UI --> A : tampilkan pesan akses ditolak
+else Berhak
+  C -> S : tolak(pemesanan, admin, alasan)
+  activate S
+  S -> PM : kunci baris pemesanan
+  S -> PM : ubah status menjadi ditolak
+  S -> R : catat riwayat beserta alasan
+  S --> C : pemesanan
+  deactivate S
+  C --> UI : redirect dengan pesan berhasil
+  UI --> A : tampilkan status ditolak
+end
+
+deactivate C
+
+@enduml

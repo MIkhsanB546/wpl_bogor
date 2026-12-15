@@ -1,0 +1,33 @@
+@startuml
+!include _style.iuml
+title Aktivitas — Kelola Pengaturan Sistem
+
+|Admin|
+start
+:Buka halaman pengaturan;
+
+|Sistem|
+:Muat kontak WhatsApp, email, Instagram,\ndan harga snack;
+note right
+  Harga snack dipakai saat menghitung
+  subtotal snack pada pengajuan pemesanan.
+end note
+
+|Admin|
+:Ubah data kontak dan/atau harga snack;
+:Simpan pengaturan;
+
+|Sistem|
+:Validasi input;
+if (Valid?) then (ya)
+  :Simpan setiap pengaturan\n(perbarui atau buat baru);
+  :Siapkan pesan berhasil;
+else (tidak)
+  :Siapkan pesan kesalahan;
+endif
+
+|Admin|
+:Melihat pesan hasil;
+stop
+
+@enduml

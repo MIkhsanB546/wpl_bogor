@@ -1,0 +1,141 @@
+@startuml
+!include _style.iuml
+left to right direction
+title Diagram Kelas — Lapisan Web Pengunjung
+
+package "App\\Http\\Controllers\\Web" <<Rectangle>> {
+  class "BerandaController" as BerandaController <<control>> {
+    --
+    + index() : View
+  }
+
+  class "AuthController" as WebAuthController <<control>> {
+    --
+    + masuk() : View
+    + simpanMasuk(request) : RedirectResponse
+    + daftar() : View
+    + simpanDaftar(request) : RedirectResponse
+    + keluar(request) : RedirectResponse
+  }
+
+  class "AkunController" as AkunController <<control>> {
+    --
+    + edit(request, akunService) : View
+    + update(request) : RedirectResponse
+    + updatePassword(request, akunService) : RedirectResponse
+    + destroy(request, akunService) : RedirectResponse
+  }
+
+  class "PemesananSayaController" as PemesananSayaController <<control>> {
+    --
+    + index(request, pemesananService) : View
+    + create() : View
+    + store(request, pemesananService) : RedirectResponse
+    + show(pemesanan, pemesananService) : View
+    + batalkan(request, pemesanan, pemesananService) : RedirectResponse
+    + terimaAlternatif(request, pemesanan, alternatif, pemesananService) : RedirectResponse
+    + tolakAlternatif(request, pemesanan, pemesananService) : RedirectResponse
+  }
+}
+
+package "App\\Services" <<Rectangle>> {
+  class "PemesananService" as PemesananService <<control>> {
+    --
+    + buat(pengguna, data) : Pemesanan
+    + batalkan(pemesanan, pengguna, alasan) : Pemesanan
+    + terimaAlternatif(pemesanan, pengguna, alternatif, catatan) : Pemesanan
+    + tolakSemuaAlternatif(pemesanan, pengguna, catatan) : Pemesanan
+    + selesaikanOtomatis() : int
+  }
+
+  class "AkunService" as AkunService <<control>> {
+    --
+    + punyaPemesananAktif(pengguna) : bool
+    + hapus(pengguna) : void
+    + cabutTokenLain(pengguna, tokenId) : void
+  }
+}
+
+package "App\\Models" <<Rectangle>> {
+  class "User" as User <<entity>> {
+    - id : bigint
+    - nama : varchar(100)
+    - email : varchar(150)
+    - role : Role
+    - aktif : boolean
+    --
+    + pemesanan() : HasMany
+  }
+
+  class "Pemesanan" as Pemesanan <<entity>> {
+    - id : bigint
+    - kode_pemesanan : char(11)
+    - pengguna_id : bigint
+    - tanggal_kunjungan : date
+    - status : StatusPemesanan
+    - status_pembayaran : StatusPembayaran
+    - total_harga : int
+    --
+    + pengguna() : BelongsTo
+    + pembayaran() : HasOne
+    + alternatifJadwal() : HasMany
+  }
+
+  class "Fasilitas" as Fasilitas <<entity>> {
+    - id : bigint
+    - kode_fasilitas : char(5)
+    - nama : varchar(100)
+    - aktif : boolean
+    - urutan : smallint
+    --
+    + tarifAktif() : HasMany
+  }
+
+  class "Pembayaran" as Pembayaran <<entity>> {
+    - id : bigint
+    - kode_pembayaran : char(11)
+    - pemesanan_id : bigint
+    - jumlah : int
+    - metode : varchar(30)
+    --
+    + pemesanan() : BelongsTo
+  }
+
+  class "RiwayatPemesanan" as RiwayatPemesanan <<entity>> {
+    - id : bigint
+    - pemesanan_id : bigint
+    - status_lama : varchar(40)
+    - status_baru : varchar(40)
+    - catatan : text
+    --
+    + pemesanan() : BelongsTo
+  }
+
+  class "AlternatifJadwal" as AlternatifJadwal <<entity>> {
+    - id : bigint
+    - pemesanan_id : bigint
+    - tanggal : date
+    - status : StatusAlternatif
+    --
+    + pemesanan() : BelongsTo
+  }
+}
+
+BerandaController "1" --> "0..*" Fasilitas : menampilkan
+WebAuthController "1" --> "0..*" User : autentikasi dan registrasi
+AkunController ..> AkunService : menggunakan
+AkunService "1" --> "0..*" User
+AkunService "1" --> "0..*" Pemesanan
+PemesananSayaController ..> PemesananService : menggunakan
+PemesananSayaController "1" --> "0..*" Pemesanan : menampilkan
+PemesananService "1" --> "0..*" Pemesanan
+PemesananService "1" --> "0..*" Pembayaran
+PemesananService "1" --> "0..*" RiwayatPemesanan
+PemesananService "1" --> "0..*" AlternatifJadwal
+
+legend bottom left
+  Controller bersifat stateless: seluruh dependensi diterima
+  melalui method injection, bukan atribut.
+end legend
+
+@enduml

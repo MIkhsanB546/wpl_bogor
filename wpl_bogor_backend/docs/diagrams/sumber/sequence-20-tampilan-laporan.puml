@@ -1,0 +1,36 @@
+@startuml
+!include _style.iuml
+autonumber
+title Sequence — Tampilan Laporan Pemesanan
+
+actor "Admin" as A
+participant "Halaman Laporan" as UI <<boundary>>
+participant "LaporanController" as C <<control>>
+participant "PemesananService" as S <<control>>
+participant "Pemesanan" as PM <<entity>>
+
+A -> UI : buka laporan dengan filter
+UI -> C : GET /admin/laporan
+activate C
+C -> S : selesaikanOtomatis()
+activate S
+S --> C : jumlah pemesanan diselesaikan
+deactivate S
+C -> C : terapkan filter tanggal, status,\ndan urutan
+C -> PM : ambil pemesanan sesuai filter
+activate PM
+PM --> C : daftar pemesanan
+deactivate PM
+C -> C : hitung ringkasan laporan
+C --> UI : render halaman laporan
+deactivate C
+UI --> A : tampilkan tabel dan ringkasan
+
+note right of C
+  Filter tanggal bawaan: awal sampai akhir
+  bulan berjalan. Ringkasan berisi jumlah
+  pemesanan, peserta, pendapatan lunas, dan
+  jumlah belum dibayar.
+end note
+
+@enduml

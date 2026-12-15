@@ -1,0 +1,40 @@
+@startuml
+!include _style.iuml
+autonumber
+title Sequence — Penyelesaian Pemesanan Otomatis
+
+participant "Penjadwal (Scheduler)" as CL <<boundary>>
+participant "PemesananService" as S <<control>>
+participant "Pemesanan" as PM <<entity>>
+participant "RiwayatPemesanan" as R <<entity>>
+
+CL -> S : selesaikanOtomatis()
+activate S
+S -> PM : ambil pemesanan disetujui, lunas,\ndan tanggal kunjungan sebelum hari ini
+activate PM
+PM --> S : daftar id pemesanan
+deactivate PM
+
+loop Setiap id pemesanan
+  S -> PM : kunci baris pemesanan
+  activate PM
+  PM --> S : pemesanan
+  deactivate PM
+  alt Masih memenuhi syarat
+    S -> PM : ubah status menjadi selesai
+    S -> R : catat riwayat tanpa pengguna
+  else Tidak lagi memenuhi syarat
+    S -> S : lewati pemesanan
+  end
+end
+
+S --> CL : jumlah pemesanan yang diselesaikan
+deactivate S
+
+note right of S
+  Method yang sama juga dipanggil dari daftar
+  pemesanan, detail pemesanan, dan laporan
+  agar status selalu mutakhir saat dibaca.
+end note
+
+@enduml

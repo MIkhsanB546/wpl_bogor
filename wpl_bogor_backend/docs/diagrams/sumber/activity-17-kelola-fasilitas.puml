@@ -1,0 +1,42 @@
+@startuml
+!include _style.iuml
+title Aktivitas — Kelola Fasilitas
+
+|Admin|
+start
+:Buka daftar fasilitas;
+switch (Aksi?)
+case (tambah)
+  :Buka form tambah fasilitas;
+  :Isi nama, deskripsi, urutan,\ndan status aktif;
+case (ubah)
+  :Buka form ubah fasilitas;
+  :Ubah nama, deskripsi, urutan,\ndan status aktif;
+case (hapus)
+  :Pilih hapus fasilitas;
+  :Konfirmasi penghapusan;
+endswitch
+:Kirim permintaan;
+
+|Sistem|
+:Validasi input dan kelayakan aksi;
+if (Valid?) then (ya)
+  switch (Aksi?)
+  case (tambah)
+    :Simpan fasilitas;
+    :Buat kode fasilitas otomatis;
+  case (ubah)
+    :Perbarui fasilitas;
+  case (hapus)
+    :Hapus fasilitas;
+  endswitch
+  :Siapkan pesan berhasil;
+else (tidak)
+  :Siapkan pesan kesalahan;
+endif
+
+|Admin|
+:Melihat pesan hasil;
+stop
+
+@enduml

@@ -1,0 +1,204 @@
+@startuml
+!include _style.iuml
+left to right direction
+title Diagram Kelas — Lapisan Admin
+
+package "App\\Http\\Controllers\\Admin" <<Rectangle>> {
+  class "AuthController" as AdminAuthController <<control>> {
+    --
+    + create() : View
+    + store(request) : RedirectResponse
+    + destroy(request) : RedirectResponse
+  }
+
+  class "DashboardController" as DashboardController <<control>> {
+    --
+    + index() : View
+  }
+
+  class "FasilitasController" as AdminFasilitasController <<control>> {
+    --
+    + index() : View
+    + create() : View
+    + store(request) : RedirectResponse
+    + edit(fasilitas) : View
+    + update(request, fasilitas) : RedirectResponse
+    + destroy(fasilitas) : RedirectResponse
+  }
+
+  class "TarifFasilitasController" as AdminTarifFasilitasController <<control>> {
+    --
+    + create(fasilitas) : View
+    + store(request, fasilitas) : RedirectResponse
+    + edit(fasilitas, tarif) : View
+    + update(request, fasilitas, tarif) : RedirectResponse
+    + destroy(fasilitas, tarif) : RedirectResponse
+  }
+
+  class "PemesananController" as AdminPemesananController <<control>> {
+    --
+    + index(request, pemesananService) : View
+    + show(pemesanan, pemesananService) : View
+    + tawarkanAlternatif(request, pemesanan, pemesananService) : RedirectResponse
+    + catatPembayaran(request, pemesanan, pemesananService) : RedirectResponse
+    + selesaikan(request, pemesanan, pemesananService) : RedirectResponse
+    + setujui(request, pemesanan, pemesananService) : RedirectResponse
+    + tolak(request, pemesanan, pemesananService) : RedirectResponse
+  }
+
+  class "PengaturanController" as AdminPengaturanController <<control>> {
+    --
+    + edit() : View
+    + update(request) : RedirectResponse
+  }
+
+  class "PenggunaController" as PenggunaController <<control>> {
+    --
+    + index(request) : View
+    + create() : View
+    + store(request) : RedirectResponse
+    + edit(pengguna) : View
+    + update(request, pengguna) : RedirectResponse
+    + ubahStatus(request, pengguna) : RedirectResponse
+  }
+
+  class "LaporanController" as LaporanController <<control>> {
+    --
+    + index(request, pemesananService) : View
+    + pdf(request, pemesananService) : Response
+    + excel(request, pemesananService) : BinaryFileResponse
+    - filter(request) : array
+    - query(filter) : Builder
+    - ringkasan(filter) : array
+    - namaBerkas(filter, ekstensi) : string
+  }
+}
+
+package "App\\Services" <<Rectangle>> {
+  class "PemesananService" as PemesananService <<control>> {
+    --
+    + setujui(pemesanan, admin, catatan) : Pemesanan
+    + tolak(pemesanan, admin, alasan) : Pemesanan
+    + tawarkanAlternatif(pemesanan, admin, tanggal, catatan) : Pemesanan
+    + catatPembayaran(pemesanan, admin, catatan) : Pemesanan
+    + selesaikan(pemesanan, admin, catatan) : Pemesanan
+    + selesaikanOtomatis() : int
+  }
+}
+
+package "App\\Exports" <<Rectangle>> {
+  class "LaporanPemesananExport" as LaporanPemesananExport <<control>> {
+    - pemesanan : Collection
+    --
+    + __construct(pemesanan)
+    + collection() : Collection
+    + headings() : array
+    + map(row) : array
+  }
+}
+
+package "App\\Models" <<Rectangle>> {
+  class "User" as User <<entity>> {
+    - id : bigint
+    - kode_pengguna : char(12)
+    - nama : varchar(100)
+    - email : varchar(150)
+    - role : Role
+    - aktif : boolean
+    --
+    + pemesanan() : HasMany
+  }
+
+  class "Fasilitas" as Fasilitas <<entity>> {
+    - id : bigint
+    - kode_fasilitas : char(5)
+    - nama : varchar(100)
+    - deskripsi : text
+    - aktif : boolean
+    - urutan : smallint
+    --
+    + tarif() : HasMany
+    + tarifAktif() : HasMany
+  }
+
+  class "TarifFasilitas" as TarifFasilitas <<entity>> {
+    - id : bigint
+    - fasilitas_id : bigint
+    - nama : varchar(100)
+    - harga : int
+    - satuan : varchar(20)
+    - aktif : boolean
+    --
+    + fasilitas() : BelongsTo
+  }
+
+  class "Pemesanan" as Pemesanan <<entity>> {
+    - id : bigint
+    - kode_pemesanan : char(11)
+    - pengguna_id : bigint
+    - tanggal_kunjungan : date
+    - status : StatusPemesanan
+    - status_pembayaran : StatusPembayaran
+    - dikonfirmasi_oleh : bigint
+    - total_harga : int
+    --
+    + pengguna() : BelongsTo
+    + pembayaran() : HasOne
+    + riwayat() : HasMany
+    + alternatifJadwal() : HasMany
+  }
+
+  class "Pembayaran" as Pembayaran <<entity>> {
+    - id : bigint
+    - kode_pembayaran : char(11)
+    - pemesanan_id : bigint
+    - jumlah : int
+    - metode : varchar(30)
+    - dicatat_oleh : bigint
+    --
+    + pemesanan() : BelongsTo
+    + dicatatOleh() : BelongsTo
+  }
+
+  class "RiwayatPemesanan" as RiwayatPemesanan <<entity>> {
+    - id : bigint
+    - pemesanan_id : bigint
+    - pengguna_id : bigint
+    - status_lama : varchar(40)
+    - status_baru : varchar(40)
+    --
+    + pemesanan() : BelongsTo
+  }
+
+  class "PengaturanSistem" as PengaturanSistem <<entity>> {
+    - id : bigint
+    - kunci : varchar(100)
+    - nilai : text
+    - keterangan : varchar(150)
+    --
+    + {static} ambil(kunci, default) : ?string
+    + {static} simpan(kunci, nilai, keterangan) : self
+  }
+}
+
+AdminAuthController "1" --> "0..*" User : autentikasi admin
+DashboardController "1" --> "0..*" Pemesanan : meringkas
+AdminFasilitasController "1" --> "0..*" Fasilitas : mengelola
+AdminTarifFasilitasController "1" --> "0..*" TarifFasilitas : mengelola
+PenggunaController "1" --> "0..*" User : mengelola
+AdminPengaturanController "1" --> "0..*" PengaturanSistem : mengubah
+AdminPemesananController ..> PemesananService : menggunakan
+AdminPemesananController "1" --> "0..*" Pemesanan : memproses
+LaporanController ..> PemesananService : menggunakan
+LaporanController "1" --> "0..*" Pemesanan : melaporkan
+LaporanController ..> LaporanPemesananExport : mengekspor
+PemesananService "1" --> "0..*" Pemesanan
+PemesananService "1" --> "0..*" Pembayaran
+PemesananService "1" --> "0..*" RiwayatPemesanan
+
+legend bottom left
+  PenggunaController hanya dapat diakses Super Admin melalui
+  middleware role:super_admin.
+end legend
+
+@enduml
