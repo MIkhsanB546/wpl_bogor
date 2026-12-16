@@ -508,7 +508,7 @@
                         "name": "pemesanan",
                         "in": "path",
                         "required": true,
-                        "description": "The pemesanan ID",
+                        "description": "The pemesanan id pemesanan",
                         "schema": {
                             "type": "integer"
                         }
@@ -580,7 +580,7 @@
                         "name": "pemesanan",
                         "in": "path",
                         "required": true,
-                        "description": "The pemesanan ID",
+                        "description": "The pemesanan id pemesanan",
                         "schema": {
                             "type": "integer"
                         }
@@ -663,7 +663,7 @@
                         "name": "pemesanan",
                         "in": "path",
                         "required": true,
-                        "description": "The pemesanan ID",
+                        "description": "The pemesanan id pemesanan",
                         "schema": {
                             "type": "integer"
                         }
@@ -743,7 +743,7 @@
                         "name": "pemesanan",
                         "in": "path",
                         "required": true,
-                        "description": "The pemesanan ID",
+                        "description": "The pemesanan id pemesanan",
                         "schema": {
                             "type": "integer"
                         }
@@ -1093,9 +1093,7 @@
             "AlternatifJadwalResource": {
                 "type": "object",
                 "properties": {
-                    "id": {
-                        "type": "integer"
-                    },
+                    "id": {},
                     "tanggal": {
                         "type": "string"
                     },
@@ -1238,9 +1236,7 @@
             "FasilitasResource": {
                 "type": "object",
                 "properties": {
-                    "id": {
-                        "type": "integer"
-                    },
+                    "id": {},
                     "kode_fasilitas": {
                         "type": "string"
                     },
@@ -1299,9 +1295,7 @@
             "PembayaranResource": {
                 "type": "object",
                 "properties": {
-                    "id": {
-                        "type": "integer"
-                    },
+                    "id": {},
                     "kode_pembayaran": {
                         "type": "string"
                     },
@@ -1345,9 +1339,7 @@
             "PemesananFasilitasResource": {
                 "type": "object",
                 "properties": {
-                    "id": {
-                        "type": "integer"
-                    },
+                    "id": {},
                     "fasilitas_id": {
                         "type": [
                             "integer",
@@ -1390,9 +1382,7 @@
             "PemesananResource": {
                 "type": "object",
                 "properties": {
-                    "id": {
-                        "type": "integer"
-                    },
+                    "id": {},
                     "kode_pemesanan": {
                         "type": "string"
                     },
@@ -1581,9 +1571,7 @@
             "RiwayatPemesananResource": {
                 "type": "object",
                 "properties": {
-                    "id": {
-                        "type": "integer"
-                    },
+                    "id": {},
                     "status_lama": {
                         "type": [
                             "string",
@@ -1743,9 +1731,7 @@
             "TarifFasilitasResource": {
                 "type": "object",
                 "properties": {
-                    "id": {
-                        "type": "integer"
-                    },
+                    "id": {},
                     "nama": {
                         "type": "string"
                     },
@@ -1840,9 +1826,7 @@
             "UserResource": {
                 "type": "object",
                 "properties": {
-                    "id": {
-                        "type": "integer"
-                    },
+                    "id": {},
                     "kode_pengguna": {
                         "type": "string"
                     },

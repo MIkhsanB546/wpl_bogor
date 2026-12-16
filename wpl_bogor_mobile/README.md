@@ -1,15 +1,15 @@
 # WPL Bogor Mobile
 
 Aplikasi Android untuk pengunjung WPL Bogor. Dibuat dengan Flutter dan terhubung
-ke REST API Laravel di `wpl_bogor_backend`.
+ke REST API Laravel di `wpl_bogor_web`.
 
 ## Fitur
 
 - Halaman informasi publik Bogor Library & Gallery untuk pengunjung tanpa akun
 - Registrasi dan login pengunjung, wajib saat mengajukan pemesanan
 - Beranda fasilitas dan kontak pengelola
-- Pengajuan kunjungan kelompok
-- Daftar dan detail pemesanan
+- Pengajuan kunjungan kelompok dengan estimasi rincian biaya fasilitas dan snack; jumlah snack otomatis mengikuti jumlah anak dan dapat diubah
+- Daftar dan detail pemesanan, termasuk rincian biaya snack
 - Konfirmasi atau penolakan jadwal alternatif
 - Pembatalan pemesanan sebelum disetujui
 - Profil dan ubah data pengunjung
@@ -20,7 +20,7 @@ ke REST API Laravel di `wpl_bogor_backend`.
 Backend harus berjalan lebih dulu:
 
 ```bash
-cd ../wpl_bogor_backend
+cd ../wpl_bogor_web
 php artisan serve
 ```
 
@@ -101,4 +101,6 @@ flutter test
 - HTTP cleartext hanya diizinkan pada manifest `debug` dan `profile`.
   Build release menolak koneksi HTTP biasa; gunakan HTTPS untuk produksi.
 - URL API ditanam saat build melalui `--dart-define=API_BASE_URL=...`.
+- Harga snack dibaca dari API `/api/v1/pengaturan/kontak` dan disimpan sebagai snapshot saat pemesanan dibuat.
+- Fitur ganti kata sandi dan hapus akun tersedia melalui API dan situs web pengunjung, belum tersedia di aplikasi mobile.
 - Panduan deploy lengkap ada di `../DEPLOYMENT.md`.

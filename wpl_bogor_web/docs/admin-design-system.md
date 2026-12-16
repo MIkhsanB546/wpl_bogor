@@ -84,6 +84,17 @@ Harus berada di dalam `<dl>`:
 />
 ```
 
+### Sort Link
+
+```blade
+<x-admin.sort-link kolom="kode_pemesanan" label="Kode" />
+<x-admin.sort-link kolom="total_harga" label="Total" align="right" />
+```
+
+Komponen merender `<th>` yang dapat diklik untuk mengurutkan tabel berdasarkan
+query `sort` (`kolom:asc|desc`) dan memperbarui atribut `aria-sort`. Nilai
+`align` opsional: `left` (bawaan) atau `right`.
+
 ## Aturan Penulisan
 
 - Gunakan `translatedFormat()` untuk tanggal agar bulan tampil dalam bahasa Indonesia.

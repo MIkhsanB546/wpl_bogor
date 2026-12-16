@@ -1,24 +1,54 @@
+# WPL Bogor
+
 Aplikasi Wisata Pustaka Lokal Bogor (WPL Bogor) adalah aplikasi untuk menjadwalkan WPL di Perpustakaan dan Galeri Kota Bogor.
 
-Aplikasi ini terdiri dari backend Laravel REST API dan aplikasi mobile menggunakan Flutter.
+Repositori ini terdiri dari:
 
-## Struktur
+- `wpl_bogor_web` — Laravel 13: REST API `/api/v1` untuk aplikasi mobile, situs publik pengunjung, dashboard admin Blade (`/backend`), dan laporan PDF/Excel.
+- `wpl_bogor_mobile` — aplikasi Android Flutter untuk pengunjung, application ID `id.bogor.wplbogor`.
 
-- `wpl_bogor_backend` — Laravel 13, REST API `/api/v1`, dashboard admin Blade, laporan PDF/Excel.
-- `wpl_bogor_mobile` — Flutter Android untuk pengunjung, application ID `id.bogor.wplbogor`.
+## Prasyarat Backend
+
+- PHP 8.3+ (deployment menggunakan PHP 8.4)
+- Composer 2
+- MySQL 8 / MariaDB 10.4+
+- Node.js 22 + npm
+
+Daftar ekstensi PHP yang dibutuhkan untuk produksi ada di [`DEPLOYMENT.md`](DEPLOYMENT.md).
 
 ## Menjalankan backend
 
+Buat database MySQL terlebih dahulu (default: `wpl_bogor`), lalu jalankan:
+
 ```bash
-cd wpl_bogor_backend
+cd wpl_bogor_web
 composer install
 cp .env.example .env
 php artisan key:generate
+```
+
+Isi bagian berikut di `.env`:
+
+- `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`
+- `SUPER_ADMIN_NAME`, `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD` — `SUPER_ADMIN_PASSWORD` wajib diisi sebelum `db:seed`; seeder akan gagal bila nilainya kosong.
+- `HARGA_SNACK` opsional, nilai bawaan `5000` per porsi.
+
+Lanjutkan migrasi, seed, build aset, dan jalankan server:
+
+```bash
 php artisan migrate --seed
+npm install
+npm run build
+php artisan storage:link
 php artisan serve
 ```
 
-Gunakan akun Super Admin dari variabel `SUPER_ADMIN_*` di `.env`.
+Setelah server berjalan:
+
+- Situs publik pengunjung: `http://127.0.0.1:8000/`
+- Login dashboard admin: `http://127.0.0.1:8000/backend/login`
+- Gunakan akun Super Admin yang dibuat dari variabel `SUPER_ADMIN_*` di `.env`.
+- Dokumentasi API interaktif: `http://127.0.0.1:8000/docs/api` saat `APP_ENV=local`.
 
 ## Menjalankan aplikasi mobile
 
@@ -35,7 +65,21 @@ Untuk perangkat fisik:
 flutter run --dart-define=API_BASE_URL=http://IP_LAN:8000/api/v1
 ```
 
-Detail fitur dan perintah build ada di `wpl_bogor_mobile/README.md`.
+Detail fitur dan perintah build ada di [`wpl_bogor_mobile/README.md`](wpl_bogor_mobile/README.md).
+
+## Pemeriksaan
+
+```bash
+cd wpl_bogor_web
+php artisan test --compact
+vendor/bin/pint --test
+```
+
+```bash
+cd wpl_bogor_mobile
+flutter analyze
+flutter test
+```
 
 ## Build rilis
 
@@ -53,3 +97,11 @@ flutter build apk --release \
 APK release berada di `build/app/outputs/flutter-apk/app-release.apk`.
 App Bundle untuk Play Store berada di
 `build/app/outputs/bundle/release/app-release.aab`.
+
+## Dokumentasi lain
+
+- [`wpl_bogor_web/README.md`](wpl_bogor_web/README.md) — fitur backend, setup, rute, API, dan testing.
+- [`wpl_bogor_web/docs/api/README.md`](wpl_bogor_web/docs/api/README.md) — OpenAPI dan koleksi Bruno.
+- [`wpl_bogor_web/docs/admin-design-system.md`](wpl_bogor_web/docs/admin-design-system.md) — panduan komponen dashboard admin.
+- [`wpl_bogor_mobile/README.md`](wpl_bogor_mobile/README.md) — fitur, build, dan signing aplikasi Android.
+- [`DEPLOYMENT.md`](DEPLOYMENT.md) — deploy produksi dan checklist UAT.

@@ -63,7 +63,7 @@ di dalam collection atau berkas yang di-commit.
 ## Regenerasi
 
 ```bash
-cd wpl_bogor_backend
+cd wpl_bogor_web
 php artisan scramble:export
 ```
 

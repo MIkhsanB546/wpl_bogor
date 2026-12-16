@@ -5,8 +5,9 @@ aplikasi Android Flutter WPL Bogor.
 
 ## 1. Prasyarat Server
 
-- PHP 8.4 dengan ekstensi: `bcmath`, `ctype`, `curl`, `dom`, `fileinfo`, `gd`,
-  `intl`, `mbstring`, `openssl`, `pdo_mysql`, `tokenizer`, `xml`, `zip`
+- PHP 8.3+ sesuai `composer.json` (disarankan 8.4) dengan ekstensi: `bcmath`,
+  `ctype`, `curl`, `dom`, `fileinfo`, `gd`, `intl`, `mbstring`, `openssl`,
+  `pdo_mysql`, `tokenizer`, `xml`, `zip`
 - Composer 2
 - MySQL 8 / MariaDB 10.4+
 - Nginx + PHP-FPM
@@ -17,7 +18,7 @@ aplikasi Android Flutter WPL Bogor.
 
 ```bash
 git clone <repo> wpl_bogor
-cd wpl_bogor/wpl_bogor_backend
+cd wpl_bogor/wpl_bogor_web
 
 composer install --no-dev --optimize-autoloader
 cp .env.example .env
@@ -94,7 +95,7 @@ server {
     listen 443 ssl http2;
     server_name wplbogor.domain.go.id;
 
-    root /var/www/wpl_bogor/wpl_bogor_backend/public;
+    root /var/www/wpl_bogor/wpl_bogor_web/public;
     index index.php;
 
     ssl_certificate     /etc/letsencrypt/live/wplbogor.domain.go.id/fullchain.pem;
@@ -195,27 +196,32 @@ Ubah `version` di `pubspec.yaml`, misalnya `1.0.1+2`:
 
 ## 4. Checklist UAT
 
-Backend dan admin:
+Backend, admin, dan situs publik:
 
 - [ ] Login Super Admin dan Admin berhasil
 - [ ] CRUD fasilitas dan tarif berjalan
-- [ ] Pengaturan kontak tampil di API `/api/v1/pengaturan/kontak`
-- [ ] Pengajuan pemesanan kelompok tersimpan dengan snapshot harga
+- [ ] Manajemen pengguna oleh Super Admin: tambah, ubah, dan ubah status pengguna berjalan; minimal satu Super Admin aktif tetap terjaga
+- [ ] Kode berurutan otomatis untuk pemesanan, pembayaran, pengguna, dan fasilitas terbentuk
+- [ ] Pengaturan kontak dan harga snack (termasuk nilai `0` = gratis) tersimpan dan tampil di API `/api/v1/pengaturan/kontak`
+- [ ] Pengajuan pemesanan kelompok tersimpan dengan snapshot harga fasilitas dan snack
+- [ ] Admin dapat mengubah data pemesanan sebelum pembayaran dan perubahan tercatat di riwayat
 - [ ] Setujui, tolak, dan tawarkan alternatif jadwal berjalan
 - [ ] Penerimaan alternatif oleh pengunjung mengembalikan status ke menunggu persetujuan
 - [ ] Pembayaran tunai tercatat dan status pembayaran berubah
 - [ ] Pemesanan biaya nol otomatis lunas saat disetujui
 - [ ] Penyelesaian kunjungan hanya bisa pada/setelah tanggal kunjungan
+- [ ] Situs publik pengunjung: registrasi, login, pengajuan pemesanan, daftar/detail, pembatalan, dan penerimaan/penolakan alternatif berjalan
+- [ ] Akun pengunjung: ubah profil, ganti kata sandi, dan hapus akun berjalan; data dianonimisasi, token/sesi dicabut, dan penghapusan ditolak bila masih ada pemesanan aktif
 - [ ] Laporan PDF dan Excel terunduh dengan filter yang benar
-- [ ] Riwayat perubahan status tercatat
+- [ ] Riwayat perubahan status dan perubahan data tercatat
 
 Aplikasi Android:
 
 - [ ] Register dan login pengunjung
 - [ ] Beranda menampilkan fasilitas dan kontak
-- [ ] Form pengajuan menghitung estimasi total dengan benar
+- [ ] Form pengajuan menampilkan estimasi rincian biaya fasilitas dan snack; jumlah snack otomatis mengikuti jumlah anak dan dapat diubah
 - [ ] Daftar pemesanan, filter status, dan muat lebih banyak
-- [ ] Detail pemesanan menampilkan alternatif, pembayaran, dan riwayat
+- [ ] Detail pemesanan menampilkan alternatif, rincian biaya snack, pembayaran, dan riwayat
 - [ ] Terima/tolak alternatif jadwal
 - [ ] Pembatalan sebelum disetujui
 - [ ] Ubah profil dan logout
@@ -226,6 +232,7 @@ Aplikasi Android:
 
 - Backup database harian: `mysqldump`, simpan minimal 14 hari.
 - Backup folder `storage/app` jika ada unggahan berkas.
+- Ganti data kontak bawaan seeder (email, nomor WhatsApp, dan akun Instagram contoh) serta harga snack melalui menu Pengaturan sebelum go-live.
 - Pantau `storage/logs/laravel.log` dan log Nginx.
 - Perbarui dependensi Composer/Flutter secara berkala di lingkungan uji.
 - Jangan pernah mengaktifkan `APP_DEBUG=true` di produksi.
