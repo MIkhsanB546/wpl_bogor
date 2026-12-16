@@ -9,6 +9,7 @@
         $total = (int) $pemesanan->total_harga;
         $layananPerOrang = (int) $pemesanan->fasilitas->sum('harga_satuan');
         $subtotalLayanan = (int) $pemesanan->fasilitas->sum('subtotal');
+        $snackGratis = (int) $pemesanan->harga_snack === 0;
         $kelasBanner = match (true) {
             in_array($pemesanan->status, [\App\Enums\StatusPemesanan::Ditolak, \App\Enums\StatusPemesanan::Dibatalkan], true) => 'border-rose-200 bg-rose-50 text-rose-900',
             $pemesanan->status === \App\Enums\StatusPemesanan::Selesai => 'border-sky-200 bg-sky-50 text-sky-900',
@@ -197,11 +198,15 @@
                                                 <p class="text-xs text-slate-400">{{ $pemesanan->jumlah_snack }} porsi</p>
                                             </td>
                                             <td class="py-3 text-right text-slate-600">
-                                                Rp {{ number_format((int) $pemesanan->harga_snack, 0, ',', '.') }}
-                                                <span class="text-xs text-slate-400">/porsi</span>
+                                                @if ($snackGratis)
+                                                    Gratis
+                                                @else
+                                                    Rp {{ number_format((int) $pemesanan->harga_snack, 0, ',', '.') }}
+                                                    <span class="text-xs text-slate-400">/porsi</span>
+                                                @endif
                                             </td>
                                             <td class="py-3 text-right font-medium text-lembaga-950">
-                                                Rp {{ number_format((int) $pemesanan->subtotal_snack, 0, ',', '.') }}
+                                                {{ $snackGratis ? 'Gratis' : 'Rp '.number_format((int) $pemesanan->subtotal_snack, 0, ',', '.') }}
                                             </td>
                                         </tr>
                                     @endif
@@ -223,11 +228,15 @@
                                             <td colspan="2" class="pt-2 text-right text-sm text-slate-500">
                                                 Biaya snack
                                                 <span class="block text-xs text-slate-400">
-                                                    Rp {{ number_format((int) $pemesanan->harga_snack, 0, ',', '.') }}/porsi &times; {{ $pemesanan->jumlah_snack }} porsi
+                                                    @if ($snackGratis)
+                                                        Gratis &times; {{ $pemesanan->jumlah_snack }} porsi
+                                                    @else
+                                                        Rp {{ number_format((int) $pemesanan->harga_snack, 0, ',', '.') }}/porsi &times; {{ $pemesanan->jumlah_snack }} porsi
+                                                    @endif
                                                 </span>
                                             </td>
                                             <td class="pt-2 text-right font-medium tabular-nums text-lembaga-950">
-                                                Rp {{ number_format((int) $pemesanan->subtotal_snack, 0, ',', '.') }}
+                                                {{ $snackGratis ? 'Gratis' : 'Rp '.number_format((int) $pemesanan->subtotal_snack, 0, ',', '.') }}
                                             </td>
                                         </tr>
                                     @endif

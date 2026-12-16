@@ -17,7 +17,7 @@ class MasterDataSeederTest extends TestCase
     {
         $this->seed(FasilitasSeeder::class);
 
-        $this->assertDatabaseCount('fasilitas', 4);
+        $this->assertDatabaseCount('fasilitas', 5);
         $this->assertDatabaseHas('fasilitas', [
             'nama' => 'Tour Galeri',
             'slug' => 'tour-galeri',
@@ -46,7 +46,7 @@ class MasterDataSeederTest extends TestCase
         $this->seed(FasilitasSeeder::class);
         $this->seed(FasilitasSeeder::class);
 
-        $this->assertDatabaseCount('fasilitas', 4);
+        $this->assertDatabaseCount('fasilitas', 5);
         $this->assertDatabaseCount('tarif_fasilitas', 2);
     }
 

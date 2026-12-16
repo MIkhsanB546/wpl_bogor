@@ -8,6 +8,7 @@ use App\Enums\StatusPemesanan;
 use App\Models\AlternatifJadwal;
 use App\Models\Fasilitas;
 use App\Models\Pemesanan;
+use App\Models\PengaturanSistem;
 use App\Models\TarifFasilitas;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -119,6 +120,35 @@ class PemesananWebTest extends TestCase
             ->assertSee('Rp 15.000')
             ->assertSee('Ringkasan Pengajuan')
             ->assertSee($user->nama);
+    }
+
+    public function test_halaman_pengajuan_menampilkan_snack_gratis(): void
+    {
+        PengaturanSistem::simpan(PengaturanSistem::HARGA_SNACK, '0');
+
+        $user = User::factory()->create();
+        $this->fasilitasBerbayar(15000);
+
+        $this->actingAs($user)
+            ->get(route('pemesanan-saya.create'))
+            ->assertOk()
+            ->assertSee('Snack gratis');
+    }
+
+    public function test_detail_pemesanan_menampilkan_snack_gratis(): void
+    {
+        $user = User::factory()->create();
+        $pemesanan = Pemesanan::factory()->for($user, 'pengguna')->create([
+            'jumlah_snack' => 10,
+            'harga_snack' => 0,
+            'subtotal_snack' => 0,
+            'total_harga' => 150000,
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('pemesanan-saya.show', $pemesanan))
+            ->assertOk()
+            ->assertSee('Gratis');
     }
 
     public function test_pengunjung_dapat_mengajukan_kunjungan(): void

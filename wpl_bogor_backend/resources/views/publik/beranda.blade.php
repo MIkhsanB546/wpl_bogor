@@ -488,12 +488,12 @@
                         <span class="font-serif text-lg font-semibold">Rp25.000<span
                                 class="text-xs font-normal text-lembaga-300">/orang</span></span>
                     </div>
-                    <div class="flex items-center justify-between gap-3">
+                    {{-- <div class="flex items-center justify-between gap-3">
                         <span class="text-sm text-lembaga-200">Snack (opsional)</span>
                         <span
                             class="font-serif text-lg font-semibold">Rp{{ number_format($hargaSnack, 0, ',', '.') }}<span
                                 class="text-xs font-normal text-lembaga-300">/porsi</span></span>
-                    </div>
+                    </div> --}}
                     <p class="pt-2 text-[11px] leading-relaxed text-lembaga-400">
                         Pembayaran dilakukan langsung kepada petugas setelah pengajuan disetujui.
                     </p>

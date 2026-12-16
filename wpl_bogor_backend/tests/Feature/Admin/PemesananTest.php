@@ -186,6 +186,23 @@ class PemesananTest extends TestCase
             ->assertSee('Rp 230.000');
     }
 
+    public function test_detail_pemesanan_menampilkan_snack_gratis(): void
+    {
+        $pemesanan = Pemesanan::factory()->create([
+            'nama_kelompok' => 'SD Snack Gratis',
+            'jumlah_snack' => 10,
+            'harga_snack' => 0,
+            'subtotal_snack' => 0,
+            'total_harga' => 180000,
+        ]);
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.pemesanan.show', $pemesanan))
+            ->assertOk()
+            ->assertSee('10 porsi')
+            ->assertSee('Gratis');
+    }
+
     public function test_detail_pemesanan_disetujui_menampilkan_aksi_pembayaran_dan_selesai(): void
     {
         $pemesanan = Pemesanan::factory()->disetujui()->create([

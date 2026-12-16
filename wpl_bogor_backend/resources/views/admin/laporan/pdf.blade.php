@@ -175,8 +175,12 @@
                         {{ $item->jumlah_peserta }} ({{ $item->jumlah_anak }}A/{{ $item->jumlah_dewasa }}D)
                     </td>
                     <td class="angka">
-                        {{ $item->jumlah_snack }} porsi<br>
-                        Rp {{ number_format($item->subtotal_snack, 0, ',', '.') }}
+                        @if ($item->jumlah_snack > 0)
+                            {{ $item->jumlah_snack }} porsi<br>
+                            {{ $item->harga_snack > 0 ? 'Rp '.number_format($item->subtotal_snack, 0, ',', '.') : 'Gratis' }}
+                        @else
+                            &mdash;
+                        @endif
                     </td>
                     <td class="angka">Rp {{ number_format($item->total_harga, 0, ',', '.') }}</td>
                     <td>{{ $item->status?->label() }}</td>

@@ -31,8 +31,8 @@ class PengaturanController extends Controller
         PengaturanSistem::simpan(PengaturanSistem::KONTAK_INSTAGRAM, $data['kontak_instagram'] ?? null);
         PengaturanSistem::simpan(
             PengaturanSistem::HARGA_SNACK,
-            (string) (int) $data['harga_snack'],
-            'Harga snack per porsi.',
+            (string) (int) ($data['harga_snack'] ?? 0),
+            'Harga snack per porsi. Kosong atau 0 berarti gratis.',
         );
 
         return redirect()

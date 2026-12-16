@@ -20,6 +20,7 @@
 
         $layananPerOrang = (int) $pemesanan->fasilitas->sum('harga_satuan');
         $subtotalLayanan = (int) $pemesanan->fasilitas->sum('subtotal');
+        $snackGratis = (int) $pemesanan->harga_snack === 0;
 
         $telepon = preg_replace('/[^0-9]/', '', $pemesanan->pengguna?->nomor_telepon ?? '');
 
@@ -381,8 +382,12 @@
                         {{ $pemesanan->jumlah_snack }} porsi
                         @if ($pemesanan->jumlah_snack > 0)
                             <span class="text-slate-500">
-                                &middot; Rp {{ number_format($pemesanan->harga_snack, 0, ',', '.') }}/porsi
-                                &middot; Rp {{ number_format($pemesanan->subtotal_snack, 0, ',', '.') }}
+                                @if ($snackGratis)
+                                    &middot; Gratis
+                                @else
+                                    &middot; Rp {{ number_format($pemesanan->harga_snack, 0, ',', '.') }}/porsi
+                                    &middot; Rp {{ number_format($pemesanan->subtotal_snack, 0, ',', '.') }}
+                                @endif
                             </span>
                         @endif
                     </x-admin.detail-item>
@@ -425,10 +430,10 @@
                                     <td class="py-2 pr-4 text-slate-700">Snack</td>
                                     <td class="py-2 pr-4 text-slate-500">{{ $pemesanan->jumlah_snack }} porsi</td>
                                     <td class="py-2 pr-4 text-right tabular-nums text-slate-700">
-                                        Rp {{ number_format($pemesanan->harga_snack, 0, ',', '.') }}
+                                        {{ $snackGratis ? 'Gratis' : 'Rp '.number_format($pemesanan->harga_snack, 0, ',', '.') }}
                                     </td>
                                     <td class="py-2 text-right font-medium tabular-nums text-slate-800">
-                                        Rp {{ number_format($pemesanan->subtotal_snack, 0, ',', '.') }}
+                                        {{ $snackGratis ? 'Gratis' : 'Rp '.number_format($pemesanan->subtotal_snack, 0, ',', '.') }}
                                     </td>
                                 </tr>
                             @endif
@@ -450,11 +455,15 @@
                                     <td colspan="3" class="pt-2 text-right text-sm text-slate-500">
                                         Biaya snack
                                         <span class="block text-xs text-slate-400">
-                                            Rp {{ number_format($pemesanan->harga_snack, 0, ',', '.') }}/porsi &times; {{ $pemesanan->jumlah_snack }} porsi
+                                            @if ($snackGratis)
+                                                Gratis &times; {{ $pemesanan->jumlah_snack }} porsi
+                                            @else
+                                                Rp {{ number_format($pemesanan->harga_snack, 0, ',', '.') }}/porsi &times; {{ $pemesanan->jumlah_snack }} porsi
+                                            @endif
                                         </span>
                                     </td>
                                     <td class="pt-2 text-right font-medium tabular-nums text-slate-800">
-                                        Rp {{ number_format($pemesanan->subtotal_snack, 0, ',', '.') }}
+                                        {{ $snackGratis ? 'Gratis' : 'Rp '.number_format($pemesanan->subtotal_snack, 0, ',', '.') }}
                                     </td>
                                 </tr>
                             @endif

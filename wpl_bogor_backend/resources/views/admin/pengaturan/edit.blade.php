@@ -67,7 +67,8 @@
                 <h2 class="text-sm font-semibold text-slate-900">Harga Snack</h2>
                 <p class="mt-1 text-xs leading-5 text-slate-500">
                     Harga per porsi untuk pengajuan baru. Pemesanan yang sudah ada tetap memakai
-                    harga saat pemesanan dibuat.
+                    harga saat pemesanan dibuat. Kosongkan atau isi 0 untuk menampilkan
+                    <span class="font-medium text-slate-700">snack gratis</span>.
                 </p>
 
                 <div class="mt-3">
@@ -83,9 +84,18 @@
                             step="500"
                             value="{{ old('harga_snack', $hargaSnack) }}"
                             inputmode="numeric"
+                            placeholder="0"
                             class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none"
                         >
                     </div>
+                    @if ($hargaSnack === 0)
+                        <p class="mt-1 text-xs font-medium text-emerald-700">Saat ini snack gratis.</p>
+                    @else
+                        <p class="mt-1 text-xs text-slate-500">
+                            Saat ini {{ \App\Models\PengaturanSistem::labelHargaSnack($hargaSnack) }}/porsi.
+                            Isi 0 atau kosongkan bila snack gratis.
+                        </p>
+                    @endif
                     @error('harga_snack')
                         <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
                     @enderror

@@ -31,18 +31,35 @@ class PengaturanSistem extends Model
     }
 
     /**
-     * Harga snack per porsi yang berlaku saat ini. Nilai dari pengaturan
-     * diutamakan; bila belum diatur, gunakan nilai bawaan konfigurasi.
+     * Harga snack per porsi yang berlaku saat ini. Bila pengaturan sudah ada
+     * tetapi kosong atau nol, snack dianggap gratis. Bila pengaturan belum
+     * pernah dibuat, gunakan nilai bawaan konfigurasi.
      */
     public static function hargaSnack(): int
     {
-        $nilai = static::ambil(self::HARGA_SNACK);
+        $pengaturan = static::query()->where('kunci', self::HARGA_SNACK)->first();
 
-        if ($nilai === null || $nilai === '' || ! is_numeric($nilai)) {
+        if ($pengaturan === null) {
             return (int) config('pemesanan.harga_snack', 5000);
         }
 
+        $nilai = $pengaturan->nilai;
+
+        if ($nilai === null || $nilai === '' || ! is_numeric($nilai)) {
+            return 0;
+        }
+
         return max(0, (int) $nilai);
+    }
+
+    /**
+     * Label harga snack untuk tampilan, misalnya "Rp 5.000" atau "Gratis".
+     */
+    public static function labelHargaSnack(?int $harga = null): string
+    {
+        $harga ??= static::hargaSnack();
+
+        return $harga > 0 ? 'Rp '.number_format($harga, 0, ',', '.') : 'Gratis';
     }
 
     public static function simpan(string $kunci, ?string $nilai, ?string $keterangan = null): self

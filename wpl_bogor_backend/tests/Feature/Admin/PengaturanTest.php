@@ -101,6 +101,66 @@ class PengaturanTest extends TestCase
         $this->assertSame(22500, $pemesanan->total_harga);
     }
 
+    public function test_harga_snack_kosong_atau_nol_berarti_gratis(): void
+    {
+        PengaturanSistem::simpan(PengaturanSistem::HARGA_SNACK, '');
+
+        $this->assertSame(0, PengaturanSistem::hargaSnack());
+        $this->assertSame('Gratis', PengaturanSistem::labelHargaSnack());
+
+        PengaturanSistem::simpan(PengaturanSistem::HARGA_SNACK, '0');
+
+        $this->assertSame(0, PengaturanSistem::hargaSnack());
+        $this->assertSame('Gratis', PengaturanSistem::labelHargaSnack());
+    }
+
+    public function test_admin_dapat_menyimpan_harga_snack_kosong_untuk_snack_gratis(): void
+    {
+        $this->actingAs(User::factory()->admin()->create())
+            ->put(route('admin.pengaturan.update'), [
+                'kontak_whatsapp' => '628222',
+                'kontak_email' => 'kontak@example.com',
+                'kontak_instagram' => '@kontak',
+                'harga_snack' => '',
+            ])
+            ->assertRedirect(route('admin.pengaturan.edit'));
+
+        $this->assertDatabaseHas('pengaturan_sistem', [
+            'kunci' => PengaturanSistem::HARGA_SNACK,
+            'nilai' => '0',
+        ]);
+        $this->assertSame(0, PengaturanSistem::hargaSnack());
+    }
+
+    public function test_halaman_pengaturan_menampilkan_status_snack_gratis(): void
+    {
+        PengaturanSistem::simpan(PengaturanSistem::HARGA_SNACK, '0');
+
+        $this->actingAs(User::factory()->admin()->create())
+            ->get(route('admin.pengaturan.edit'))
+            ->assertOk()
+            ->assertSee('Saat ini snack gratis.');
+    }
+
+    public function test_snack_gratis_tidak_menambah_total_pemesanan(): void
+    {
+        PengaturanSistem::simpan(PengaturanSistem::HARGA_SNACK, '0');
+
+        $pemesanan = app(PemesananService::class)->buat(User::factory()->create(), [
+            'nama_kelompok' => 'Kelompok Tanpa Biaya Snack',
+            'jenis_kelompok' => 'Sekolah',
+            'tanggal_kunjungan' => now()->addDay()->toDateString(),
+            'jumlah_anak' => 3,
+            'jumlah_dewasa' => 1,
+            'jumlah_snack' => 3,
+            'fasilitas' => [],
+        ]);
+
+        $this->assertSame(0, $pemesanan->harga_snack);
+        $this->assertSame(0, $pemesanan->subtotal_snack);
+        $this->assertSame(0, $pemesanan->total_harga);
+    }
+
     public function test_pengunjung_tidak_dapat_mengakses_pengaturan(): void
     {
         $this->actingAs(User::factory()->create())
