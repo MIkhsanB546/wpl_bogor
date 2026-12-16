@@ -126,31 +126,43 @@
         </div>
     </header>
 
-    @if (session('sukses'))
-        <div class="mx-auto max-w-6xl px-4 pt-5 sm:px-6">
-            <div role="status" class="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-                <svg viewBox="0 0 24 24" class="mt-0.5 h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <path d="m4.5 12.75 6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <p>{{ session('sukses') }}</p>
-            </div>
-        </div>
-    @endif
-
-    @if ($errors->any())
-        @hasSection('sembunyikan-galat')
-        @else
-            <div class="mx-auto max-w-6xl px-4 pt-5 sm:px-6">
-                <div role="alert" class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
-                    <p class="font-semibold">Periksa kembali isian Anda.</p>
-                    <ul class="mt-1 list-inside list-disc space-y-0.5">
-                        @foreach ($errors->all() as $galat)
-                            <li>{{ $galat }}</li>
-                        @endforeach
-                    </ul>
+    @if (session('sukses') || $errors->any())
+        <div class="pointer-events-none fixed inset-x-4 top-4 z-[60] flex flex-col gap-2 sm:inset-x-auto sm:right-6 sm:top-6 sm:w-full sm:max-w-sm">
+            @if (session('sukses'))
+                <div role="status" data-notifikasi data-durasi="5000" class="pointer-events-auto flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 shadow-lg shadow-emerald-900/10 transition-all duration-300 ease-out">
+                    <svg viewBox="0 0 24 24" class="mt-0.5 h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="m4.5 12.75 6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <p class="min-w-0 flex-1 leading-6">{{ session('sukses') }}</p>
+                    <button type="button" data-tutup-notifikasi aria-label="Tutup notifikasi" class="-mr-1 -mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-emerald-700 transition hover:bg-emerald-100 hover:text-emerald-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+                        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/>
+                        </svg>
+                    </button>
                 </div>
-            </div>
-        @endif
+            @endif
+
+            @hasSection('sembunyikan-galat')
+            @else
+                @if ($errors->any())
+                    <div role="alert" data-notifikasi data-durasi="8000" class="pointer-events-auto flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800 shadow-lg shadow-rose-900/10 transition-all duration-300 ease-out">
+                        <div class="min-w-0 flex-1">
+                            <p class="font-semibold">Periksa kembali isian Anda.</p>
+                            <ul class="mt-1 list-inside list-disc space-y-0.5">
+                                @foreach ($errors->all() as $galat)
+                                    <li>{{ $galat }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                        <button type="button" data-tutup-notifikasi aria-label="Tutup notifikasi" class="-mr-1 -mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-rose-700 transition hover:bg-rose-100 hover:text-rose-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500">
+                            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                @endif
+            @endif
+        </div>
     @endif
 
     <main id="konten-utama">
@@ -220,6 +232,63 @@
             </div>
         </div>
     </footer>
+
+    @if (session('sukses') || $errors->any())
+        <script>
+            (() => {
+                const daftarNotifikasi = document.querySelectorAll('[data-notifikasi]');
+
+                if (!daftarNotifikasi.length) {
+                    return;
+                }
+
+                const tutupNotifikasi = (elemen) => {
+                    if (elemen.dataset.menutup === '1') {
+                        return;
+                    }
+
+                    elemen.dataset.menutup = '1';
+                    elemen.classList.add('translate-x-4', 'opacity-0');
+                    window.setTimeout(() => elemen.remove(), 300);
+                };
+
+                daftarNotifikasi.forEach((elemen) => {
+                    const durasi = Number(elemen.dataset.durasi || 5000);
+                    const tombolTutup = elemen.querySelector('[data-tutup-notifikasi]');
+                    let timer = null;
+
+                    const jadwalkanTutup = () => {
+                        if (elemen.dataset.menutup === '1') {
+                            return;
+                        }
+
+                        window.clearTimeout(timer);
+                        timer = window.setTimeout(() => tutupNotifikasi(elemen), durasi);
+                    };
+
+                    const tundaTutup = () => window.clearTimeout(timer);
+
+                    elemen.classList.add('opacity-0', 'translate-x-4');
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            elemen.classList.remove('opacity-0', 'translate-x-4');
+                        });
+                    });
+
+                    tombolTutup?.addEventListener('click', () => {
+                        tundaTutup();
+                        tutupNotifikasi(elemen);
+                    });
+                    elemen.addEventListener('mouseenter', tundaTutup);
+                    elemen.addEventListener('mouseleave', jadwalkanTutup);
+                    elemen.addEventListener('focusin', tundaTutup);
+                    elemen.addEventListener('focusout', jadwalkanTutup);
+
+                    jadwalkanTutup();
+                });
+            })();
+        </script>
+    @endif
 
     @stack('skrip')
 </body>
