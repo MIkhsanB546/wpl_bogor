@@ -1,11 +1,11 @@
 {
-    "name": "wpl_bogor_mobile",
-    "short_name": "wpl_bogor_mobile",
+    "name": "WPL Bogor",
+    "short_name": "WPL Bogor",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#172554",
+    "theme_color": "#172554",
+    "description": "Aplikasi pengunjung Perpustakaan dan Galeri Kota Bogor.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
