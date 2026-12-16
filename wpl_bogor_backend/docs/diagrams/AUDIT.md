@@ -2,8 +2,9 @@
 
 Dokumen ini merangkum audit menyeluruh diagram WPL Bogor: apa yang diperiksa,
 kesalahan yang ditemukan, perbaikan yang dilakukan, dan hasil validasi.
-Perubahan hanya menyentuh diagram dan skrip render; kode aplikasi, skema
-database, serta business logic tidak diubah.
+Diagram diperbarui mengikuti kode dan skema aktual. Selain diagram, penamaan
+primary key tabel bisnis diselaraskan pada migrasi, model, dan kode terkait;
+business logic tidak diubah.
 
 ## Ruang lingkup dan sumber kebenaran
 
@@ -49,6 +50,14 @@ Perbaikan:
 - LRS menampilkan seluruh kolom, tipe ringkas, penanda `(PK)`, `(FK)`,
   `(unique)`, dan `(nullable)`. Garis relasi ditempel ke baris atribut PK dan FK
   melalui lane vertikal/horizontal eksplisit.
+- Primary key setiap tabel bisnis memakai nama tabel: `users.id_user`,
+  `fasilitas.id_fasilitas`, `tarif_fasilitas.id_tarif_fasilitas`,
+  `pengaturan_sistem.id_pengaturan_sistem`, `pemesanan.id_pemesanan`,
+  `pemesanan_fasilitas.id_pemesanan_fasilitas`,
+  `riwayat_pemesanan.id_riwayat_pemesanan`,
+  `alternatif_jadwal.id_alternatif_jadwal`, dan `pembayaran.id_pembayaran`.
+  Foreign key tetap memakai nama relasi seperti `pengguna_id` dan
+  `pemesanan_id`.
 - Setiap tabel memakai satu batang horizontal bersama pada baris PK; cabang ke
   tabel anak keluar pada koridor X yang berbeda agar garis tidak menumpuk.
   Label kardinalitas ditempatkan di sisi garis yang benar dan digeser keluar

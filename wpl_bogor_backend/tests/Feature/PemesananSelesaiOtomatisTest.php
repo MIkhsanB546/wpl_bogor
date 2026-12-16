@@ -25,11 +25,11 @@ class PemesananSelesaiOtomatisTest extends TestCase
             ->assertSuccessful();
 
         $this->assertDatabaseHas('pemesanan', [
-            'id' => $pemesanan->id,
+            'id_pemesanan' => $pemesanan->getKey(),
             'status' => StatusPemesanan::Selesai->value,
         ]);
         $this->assertDatabaseHas('riwayat_pemesanan', [
-            'pemesanan_id' => $pemesanan->id,
+            'pemesanan_id' => $pemesanan->getKey(),
             'pengguna_id' => null,
             'status_lama' => StatusPemesanan::Disetujui->value,
             'status_baru' => StatusPemesanan::Selesai->value,
@@ -61,19 +61,19 @@ class PemesananSelesaiOtomatisTest extends TestCase
             ->assertSuccessful();
 
         $this->assertDatabaseHas('pemesanan', [
-            'id' => $belumLunas->id,
+            'id_pemesanan' => $belumLunas->getKey(),
             'status' => StatusPemesanan::Disetujui->value,
         ]);
         $this->assertDatabaseHas('pemesanan', [
-            'id' => $hariIni->id,
+            'id_pemesanan' => $hariIni->getKey(),
             'status' => StatusPemesanan::Disetujui->value,
         ]);
         $this->assertDatabaseHas('pemesanan', [
-            'id' => $akanDatang->id,
+            'id_pemesanan' => $akanDatang->getKey(),
             'status' => StatusPemesanan::Disetujui->value,
         ]);
         $this->assertDatabaseHas('pemesanan', [
-            'id' => $belumDisetujui->id,
+            'id_pemesanan' => $belumDisetujui->getKey(),
             'status' => StatusPemesanan::MenungguPersetujuan->value,
         ]);
     }
@@ -111,7 +111,7 @@ class PemesananSelesaiOtomatisTest extends TestCase
             ->assertOk();
 
         $this->assertDatabaseHas('pemesanan', [
-            'id' => $pemesanan->id,
+            'id_pemesanan' => $pemesanan->getKey(),
             'status' => StatusPemesanan::Selesai->value,
         ]);
     }

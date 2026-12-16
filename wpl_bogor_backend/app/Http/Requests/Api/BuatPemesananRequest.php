@@ -35,9 +35,9 @@ class BuatPemesananRequest extends FormRequest
             /** Fasilitas yang dipilih; minimal satu dan tidak boleh duplikat. */
             'fasilitas' => ['required', 'array', 'min:1'],
             /** ID fasilitas aktif yang dipilih. */
-            'fasilitas.*.fasilitas_id' => ['required', 'integer', 'distinct', 'exists:fasilitas,id'],
+            'fasilitas.*.fasilitas_id' => ['required', 'integer', 'distinct', 'exists:fasilitas,id_fasilitas'],
             /** ID tarif fasilitas; wajib untuk fasilitas berbayar. */
-            'fasilitas.*.tarif_fasilitas_id' => ['nullable', 'integer', 'exists:tarif_fasilitas,id'],
+            'fasilitas.*.tarif_fasilitas_id' => ['nullable', 'integer', 'exists:tarif_fasilitas,id_tarif_fasilitas'],
         ];
     }
 

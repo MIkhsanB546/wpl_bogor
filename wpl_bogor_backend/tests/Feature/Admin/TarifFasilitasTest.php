@@ -32,7 +32,7 @@ class TarifFasilitasTest extends TestCase
             ->assertRedirect(route('admin.fasilitas.edit', $fasilitas));
 
         $this->assertDatabaseHas('tarif_fasilitas', [
-            'fasilitas_id' => $fasilitas->id,
+            'fasilitas_id' => $fasilitas->getKey(),
             'nama' => 'Tanpa Pemandu',
             'harga' => 15000,
             'satuan' => 'orang',
@@ -58,7 +58,7 @@ class TarifFasilitasTest extends TestCase
             ->assertRedirect(route('admin.fasilitas.edit', $fasilitas));
 
         $this->assertDatabaseHas('tarif_fasilitas', [
-            'id' => $tarif->id,
+            'id_tarif_fasilitas' => $tarif->getKey(),
             'nama' => 'Dengan Pemandu',
             'harga' => 25000,
         ]);
@@ -73,7 +73,7 @@ class TarifFasilitasTest extends TestCase
             ->delete(route('admin.fasilitas.tarif.destroy', [$fasilitas, $tarif]))
             ->assertRedirect(route('admin.fasilitas.edit', $fasilitas));
 
-        $this->assertDatabaseMissing('tarif_fasilitas', ['id' => $tarif->id]);
+        $this->assertDatabaseMissing('tarif_fasilitas', ['id_tarif_fasilitas' => $tarif->getKey()]);
     }
 
     public function test_tarif_tidak_dapat_diubah_melalui_fasilitas_lain(): void
@@ -92,7 +92,7 @@ class TarifFasilitasTest extends TestCase
             ])
             ->assertNotFound();
 
-        $this->assertDatabaseMissing('tarif_fasilitas', ['id' => $tarif->id, 'nama' => 'Diubah']);
+        $this->assertDatabaseMissing('tarif_fasilitas', ['id_tarif_fasilitas' => $tarif->getKey(), 'nama' => 'Diubah']);
     }
 
     public function test_harga_tarif_tidak_boleh_negatif(): void

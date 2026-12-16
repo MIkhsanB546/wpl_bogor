@@ -23,6 +23,8 @@ class PengaturanSistem extends Model
 
     protected $table = 'pengaturan_sistem';
 
+    protected $primaryKey = 'id_pengaturan_sistem';
+
     public static function ambil(string $kunci, ?string $default = null): ?string
     {
         return static::query()->where('kunci', $kunci)->value('nilai') ?? $default;

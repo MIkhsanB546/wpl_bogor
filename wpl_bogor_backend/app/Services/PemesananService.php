@@ -39,7 +39,7 @@ class PemesananService
             $subtotalSnack = $jumlahSnack * $hargaSnack;
 
             $pemesanan = Pemesanan::create([
-                'pengguna_id' => $pengguna->id,
+                'pengguna_id' => $pengguna->getKey(),
                 'nama_kelompok' => $data['nama_kelompok'],
                 'jenis_kelompok' => $data['jenis_kelompok'],
                 'tanggal_kunjungan' => $data['tanggal_kunjungan'],
@@ -62,9 +62,9 @@ class PemesananService
                 $totalHarga += $subtotal;
 
                 $pemesanan->fasilitas()->create([
-                    'fasilitas_id' => $item['fasilitas']->id,
+                    'fasilitas_id' => $item['fasilitas']->getKey(),
                     'nama_fasilitas' => $item['fasilitas']->nama,
-                    'tarif_fasilitas_id' => $item['tarif']?->id,
+                    'tarif_fasilitas_id' => $item['tarif']?->getKey(),
                     'nama_tarif' => $item['tarif']?->nama,
                     'harga_satuan' => $item['tarif']?->harga ?? 0,
                     'subtotal' => $subtotal,
@@ -148,7 +148,7 @@ class PemesananService
 
             $statusLama = $pemesanan->status;
             $pemesanan->status = StatusPemesanan::Disetujui;
-            $pemesanan->dikonfirmasi_oleh = $admin->id;
+            $pemesanan->dikonfirmasi_oleh = $admin->getKey();
             $pemesanan->save();
 
             $this->catatRiwayat(
@@ -199,7 +199,7 @@ class PemesananService
             $pemesanan->pembayaran()->create([
                 'jumlah' => $pemesanan->total_harga,
                 'metode' => 'tunai',
-                'dicatat_oleh' => $admin->id,
+                'dicatat_oleh' => $admin->getKey(),
                 'dibayar_pada' => now(),
                 'catatan' => $catatan,
             ]);
@@ -267,7 +267,7 @@ class PemesananService
             ->where('status', StatusPemesanan::Disetujui->value)
             ->where('status_pembayaran', StatusPembayaran::Lunas->value)
             ->whereDate('tanggal_kunjungan', '<', now()->toDateString())
-            ->pluck('id');
+            ->pluck('id_pemesanan');
 
         $jumlah = 0;
 
@@ -400,7 +400,7 @@ class PemesananService
             }
 
             if (
-                $alternatif->pemesanan_id !== $pemesanan->id
+                $alternatif->pemesanan_id !== $pemesanan->getKey()
                 || $alternatif->status !== StatusAlternatif::Ditawarkan
             ) {
                 throw ValidationException::withMessages([
@@ -411,14 +411,14 @@ class PemesananService
             $tanggalLama = $pemesanan->tanggal_kunjungan?->toDateString();
 
             $pemesanan->alternatifJadwal()
-                ->whereKey($alternatif->id)
+                ->whereKey($alternatif->getKey())
                 ->update([
                     'status' => StatusAlternatif::Diterima->value,
                     'dijawab_pada' => now(),
                 ]);
 
             $pemesanan->alternatifJadwal()
-                ->whereKeyNot($alternatif->id)
+                ->whereKeyNot($alternatif->getKey())
                 ->where('status', StatusAlternatif::Ditawarkan->value)
                 ->update([
                     'status' => StatusAlternatif::Ditolak->value,
@@ -540,19 +540,19 @@ class PemesananService
                 ]);
             }
 
-            if (in_array($fasilitas->id, $idTerpakai, true)) {
+            if (in_array($fasilitas->getKey(), $idTerpakai, true)) {
                 throw ValidationException::withMessages([
                     "fasilitas.$index.fasilitas_id" => 'Fasilitas tidak boleh dipilih lebih dari sekali.',
                 ]);
             }
 
-            $idTerpakai[] = $fasilitas->id;
+            $idTerpakai[] = $fasilitas->getKey();
 
             $tarif = null;
 
             if (! empty($item['tarif_fasilitas_id'])) {
                 $tarif = TarifFasilitas::query()
-                    ->where('fasilitas_id', $fasilitas->id)
+                    ->where('fasilitas_id', $fasilitas->getKey())
                     ->where('aktif', true)
                     ->find($item['tarif_fasilitas_id']);
 
@@ -598,7 +598,7 @@ class PemesananService
         ?StatusPembayaran $statusPembayaranBaru = null,
     ): RiwayatPemesanan {
         return $pemesanan->riwayat()->create([
-            'pengguna_id' => $oleh?->id,
+            'pengguna_id' => $oleh?->getKey(),
             'status_lama' => $statusLama,
             'status_baru' => $statusBaru,
             'status_pembayaran_lama' => $statusPembayaranLama,

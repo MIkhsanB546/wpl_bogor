@@ -18,6 +18,8 @@ class Fasilitas extends Model
 
     protected $table = 'fasilitas';
 
+    protected $primaryKey = 'id_fasilitas';
+
     /**
      * @return array<string, string>
      */
@@ -49,7 +51,7 @@ class Fasilitas extends Model
 
     public function tarif(): HasMany
     {
-        return $this->hasMany(TarifFasilitas::class);
+        return $this->hasMany(TarifFasilitas::class, 'fasilitas_id');
     }
 
     protected function kolomKode(): string

@@ -17,7 +17,7 @@ class AlternatifJadwalResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
+            'id' => $this->getKey(),
             'tanggal' => $this->tanggal?->toDateString(),
             'status' => $this->status?->value,
             'status_label' => $this->status?->label(),

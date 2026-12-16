@@ -19,7 +19,7 @@ class FasilitasResource extends JsonResource
         $tarif = $this->relationLoaded('tarif') ? $this->tarif : collect();
 
         return [
-            'id' => $this->id,
+            'id' => $this->getKey(),
             'kode_fasilitas' => $this->kode_fasilitas,
             'nama' => $this->nama,
             'slug' => $this->slug,

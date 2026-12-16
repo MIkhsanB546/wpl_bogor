@@ -74,7 +74,7 @@ class FasilitasTest extends TestCase
             ->assertRedirect(route('admin.fasilitas.edit', $fasilitas));
 
         $this->assertDatabaseHas('fasilitas', [
-            'id' => $fasilitas->id,
+            'id_fasilitas' => $fasilitas->getKey(),
             'nama' => 'Nama Baru',
             'slug' => 'nama-baru',
             'aktif' => 0,
@@ -90,8 +90,8 @@ class FasilitasTest extends TestCase
             ->delete(route('admin.fasilitas.destroy', $fasilitas))
             ->assertRedirect(route('admin.fasilitas.index'));
 
-        $this->assertDatabaseMissing('fasilitas', ['id' => $fasilitas->id]);
-        $this->assertDatabaseMissing('tarif_fasilitas', ['id' => $tarif->id]);
+        $this->assertDatabaseMissing('fasilitas', ['id_fasilitas' => $fasilitas->getKey()]);
+        $this->assertDatabaseMissing('tarif_fasilitas', ['id_tarif_fasilitas' => $tarif->getKey()]);
     }
 
     public function test_validasi_nama_fasilitas_wajib_diisi(): void

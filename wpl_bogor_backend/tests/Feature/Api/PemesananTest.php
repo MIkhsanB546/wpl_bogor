@@ -47,8 +47,8 @@ class PemesananTest extends TestCase
             'jumlah_snack' => 10,
             'catatan' => 'Mohon dipandu.',
             'fasilitas' => [
-                ['fasilitas_id' => $fasilitas->id, 'tarif_fasilitas_id' => $tarif->id],
-                ['fasilitas_id' => $gratis->id],
+                ['fasilitas_id' => $fasilitas->getKey(), 'tarif_fasilitas_id' => $tarif->getKey()],
+                ['fasilitas_id' => $gratis->getKey()],
             ],
         ]);
 
@@ -64,7 +64,7 @@ class PemesananTest extends TestCase
             ->assertJsonCount(2, 'data.fasilitas');
 
         $this->assertDatabaseHas('pemesanan', [
-            'pengguna_id' => $user->id,
+            'pengguna_id' => $user->getKey(),
             'nama_kelompok' => 'SD Negeri 1 Bogor',
             'jumlah_peserta' => 12,
             'harga_snack' => 5000,
@@ -80,13 +80,13 @@ class PemesananTest extends TestCase
         // Snapshot tersimpan walau tarif berubah.
         $tarif->update(['harga' => 99999]);
         $this->assertDatabaseHas('pemesanan_fasilitas', [
-            'pemesanan_id' => $pemesanan->id,
+            'pemesanan_id' => $pemesanan->getKey(),
             'nama_fasilitas' => 'Tour Galeri',
             'harga_satuan' => 15000,
             'subtotal' => 180000,
         ]);
         $this->assertDatabaseHas('riwayat_pemesanan', [
-            'pemesanan_id' => $pemesanan->id,
+            'pemesanan_id' => $pemesanan->getKey(),
             'status_baru' => StatusPemesanan::MenungguPersetujuan->value,
         ]);
     }
@@ -103,7 +103,7 @@ class PemesananTest extends TestCase
             'jumlah_anak' => 7,
             'jumlah_dewasa' => 3,
             'fasilitas' => [
-                ['fasilitas_id' => $fasilitas->id, 'tarif_fasilitas_id' => $fasilitas->tarif()->first()->id],
+                ['fasilitas_id' => $fasilitas->getKey(), 'tarif_fasilitas_id' => $fasilitas->tarif()->first()->getKey()],
             ],
         ])->assertCreated()
             ->assertJsonPath('data.jumlah_snack', 7)
@@ -124,7 +124,7 @@ class PemesananTest extends TestCase
             'jumlah_dewasa' => 2,
             'jumlah_snack' => 0,
             'fasilitas' => [
-                ['fasilitas_id' => $fasilitas->id, 'tarif_fasilitas_id' => $fasilitas->tarif()->first()->id],
+                ['fasilitas_id' => $fasilitas->getKey(), 'tarif_fasilitas_id' => $fasilitas->tarif()->first()->getKey()],
             ],
         ])->assertCreated()
             ->assertJsonPath('data.jumlah_snack', 0)
@@ -158,7 +158,7 @@ class PemesananTest extends TestCase
             'jumlah_anak' => 0,
             'jumlah_dewasa' => 0,
             'fasilitas' => [
-                ['fasilitas_id' => $fasilitas->id, 'tarif_fasilitas_id' => $fasilitas->tarif()->first()->id],
+                ['fasilitas_id' => $fasilitas->getKey(), 'tarif_fasilitas_id' => $fasilitas->tarif()->first()->getKey()],
             ],
         ])->assertUnprocessable()->assertJsonValidationErrors('jumlah_peserta');
     }
@@ -175,7 +175,7 @@ class PemesananTest extends TestCase
             'jumlah_anak' => 1,
             'jumlah_dewasa' => 1,
             'fasilitas' => [
-                ['fasilitas_id' => $fasilitas->id, 'tarif_fasilitas_id' => $fasilitas->tarif()->first()->id],
+                ['fasilitas_id' => $fasilitas->getKey(), 'tarif_fasilitas_id' => $fasilitas->tarif()->first()->getKey()],
             ],
         ])->assertUnprocessable()->assertJsonValidationErrors('tanggal_kunjungan');
     }
@@ -192,7 +192,7 @@ class PemesananTest extends TestCase
             'jumlah_anak' => 1,
             'jumlah_dewasa' => 1,
             'fasilitas' => [
-                ['fasilitas_id' => $fasilitas->id],
+                ['fasilitas_id' => $fasilitas->getKey()],
             ],
         ])->assertUnprocessable()->assertJsonValidationErrors('fasilitas.0.tarif_fasilitas_id');
     }
@@ -223,7 +223,7 @@ class PemesananTest extends TestCase
         $pemesanan = Pemesanan::factory()->create();
         Sanctum::actingAs(User::factory()->create());
 
-        $this->getJson("/api/v1/pemesanan/{$pemesanan->id}")->assertForbidden();
+        $this->getJson("/api/v1/pemesanan/{$pemesanan->getKey()}")->assertForbidden();
     }
 
     public function test_pemesanan_lunas_yang_lewat_otomatis_selesai_di_daftar_pengunjung(): void
@@ -237,11 +237,11 @@ class PemesananTest extends TestCase
 
         $this->getJson('/api/v1/pemesanan')
             ->assertOk()
-            ->assertJsonPath('data.0.id', $pemesanan->id)
+            ->assertJsonPath('data.0.id', $pemesanan->getKey())
             ->assertJsonPath('data.0.status', StatusPemesanan::Selesai->value);
 
         $this->assertDatabaseHas('pemesanan', [
-            'id' => $pemesanan->id,
+            'id_pemesanan' => $pemesanan->getKey(),
             'status' => StatusPemesanan::Selesai->value,
         ]);
     }
@@ -252,12 +252,12 @@ class PemesananTest extends TestCase
         $pemesanan = Pemesanan::factory()->for($user, 'pengguna')->create();
         Sanctum::actingAs($user);
 
-        $this->postJson("/api/v1/pemesanan/{$pemesanan->id}/batalkan", [
+        $this->postJson("/api/v1/pemesanan/{$pemesanan->getKey()}/batalkan", [
             'alasan' => 'Jadwal bentrok.',
         ])->assertOk()->assertJsonPath('data.status', StatusPemesanan::Dibatalkan->value);
 
         $this->assertDatabaseHas('riwayat_pemesanan', [
-            'pemesanan_id' => $pemesanan->id,
+            'pemesanan_id' => $pemesanan->getKey(),
             'status_baru' => StatusPemesanan::Dibatalkan->value,
             'catatan' => 'Jadwal bentrok.',
         ]);
@@ -269,6 +269,6 @@ class PemesananTest extends TestCase
         $pemesanan = Pemesanan::factory()->for($user, 'pengguna')->disetujui()->create();
         Sanctum::actingAs($user);
 
-        $this->postJson("/api/v1/pemesanan/{$pemesanan->id}/batalkan")->assertForbidden();
+        $this->postJson("/api/v1/pemesanan/{$pemesanan->getKey()}/batalkan")->assertForbidden();
     }
 }

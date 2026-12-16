@@ -59,7 +59,7 @@ TABLES: dict[str, Table] = {
         40,
         70,
         [
-            field("id", "bigint", "PK"),
+            field("id_fasilitas", "bigint", "PK"),
             field("kode_fasilitas", "char(5)", "unique"),
             field("nama", "varchar(100)"),
             field("slug", "varchar(120)", "unique"),
@@ -75,7 +75,7 @@ TABLES: dict[str, Table] = {
         470,
         70,
         [
-            field("id", "bigint", "PK"),
+            field("id_tarif_fasilitas", "bigint", "PK"),
             field("fasilitas_id", "bigint", "FK"),
             field("nama", "varchar(100)"),
             field("harga", "integer"),
@@ -91,7 +91,7 @@ TABLES: dict[str, Table] = {
         930,
         70,
         [
-            field("id", "bigint", "PK"),
+            field("id_pemesanan_fasilitas", "bigint", "PK"),
             field("pemesanan_id", "bigint", "FK"),
             field("fasilitas_id", "bigint", "FK, nullable"),
             field("nama_fasilitas", "varchar(100)"),
@@ -108,7 +108,7 @@ TABLES: dict[str, Table] = {
         1400,
         70,
         [
-            field("id", "bigint", "PK"),
+            field("id_pengaturan_sistem", "bigint", "PK"),
             field("kunci", "varchar(100)", "unique"),
             field("nilai", "text", "nullable"),
             field("keterangan", "varchar(150)", "nullable"),
@@ -132,7 +132,7 @@ TABLES: dict[str, Table] = {
         40,
         390,
         [
-            field("id", "bigint", "PK"),
+            field("id_user", "bigint", "PK"),
             field("kode_pengguna", "char(12)", "unique"),
             field("nama", "varchar(100)"),
             field("email", "varchar(150)", "unique"),
@@ -151,7 +151,7 @@ TABLES: dict[str, Table] = {
         470,
         390,
         [
-            field("id", "bigint", "PK"),
+            field("id_pemesanan", "bigint", "PK"),
             field("kode_pemesanan", "char(11)", "unique"),
             field("pengguna_id", "bigint", "FK"),
             field("nama_kelompok", "varchar(150)"),
@@ -177,7 +177,7 @@ TABLES: dict[str, Table] = {
         930,
         390,
         [
-            field("id", "bigint", "PK"),
+            field("id_riwayat_pemesanan", "bigint", "PK"),
             field("pemesanan_id", "bigint", "FK"),
             field("pengguna_id", "bigint", "FK, nullable"),
             field("status_lama", "varchar(40)", "nullable"),
@@ -196,7 +196,7 @@ TABLES: dict[str, Table] = {
         470,
         1010,
         [
-            field("id", "bigint", "PK"),
+            field("id_alternatif_jadwal", "bigint", "PK"),
             field("pemesanan_id", "bigint", "FK"),
             field("tanggal", "date"),
             field("status", "varchar(20)"),
@@ -211,7 +211,7 @@ TABLES: dict[str, Table] = {
         40,
         1230,
         [
-            field("id", "bigint", "PK"),
+            field("id_pembayaran", "bigint", "PK"),
             field("kode_pembayaran", "char(11)", "unique"),
             field("pemesanan_id", "bigint", "FK, unique"),
             field("jumlah", "integer"),
@@ -266,8 +266,8 @@ EDGES: list[Edge] = [
     ),
     # tarif_fasilitas (1) -> pemesanan_fasilitas (N)
     edge(
-        [(T["tarif_fasilitas"].right, T["tarif_fasilitas"].row_y("id")),
-         (812, T["tarif_fasilitas"].row_y("id")),
+        [(T["tarif_fasilitas"].right, T["tarif_fasilitas"].row_y("id_tarif_fasilitas")),
+         (812, T["tarif_fasilitas"].row_y("id_tarif_fasilitas")),
          (812, T["pemesanan_fasilitas"].row_y("tarif_fasilitas_id")),
          (T["pemesanan_fasilitas"].left, T["pemesanan_fasilitas"].row_y("tarif_fasilitas_id"))],
         (806, 121, "1"),

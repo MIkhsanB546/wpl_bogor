@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('tarif_fasilitas', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('fasilitas_id')->constrained('fasilitas')->cascadeOnDelete();
+            $table->id('id_tarif_fasilitas');
+            $table->foreignId('fasilitas_id')->constrained('fasilitas', 'id_fasilitas')->cascadeOnDelete();
             $table->string('nama', 100);
             $table->unsignedInteger('harga')->default(0);
             $table->string('satuan', 20)->default('orang');

@@ -57,7 +57,7 @@ class KodeGeneratorTest extends TestCase
 
         $pemesanan = Pemesanan::factory()->create();
         $pembayaran = Pembayaran::factory()->create([
-            'pemesanan_id' => $pemesanan->id,
+            'pemesanan_id' => $pemesanan->getKey(),
         ]);
 
         $this->assertSame('USR261208001', $pengguna->kode_pengguna);

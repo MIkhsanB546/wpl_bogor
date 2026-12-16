@@ -32,7 +32,7 @@ class AkunController extends Controller
                 'string',
                 'email',
                 'max:150',
-                Rule::unique('users', 'email')->ignore($pengguna->id),
+                Rule::unique('users', 'email')->ignore($pengguna),
             ],
             'nomor_telepon' => ['nullable', 'string', 'max:20'],
         ];

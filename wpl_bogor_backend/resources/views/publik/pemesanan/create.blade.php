@@ -189,23 +189,23 @@
                         <div class="mt-5 space-y-3">
                             @foreach ($fasilitas as $item)
                                 @php
-                                    $terpilih = in_array($item->id, $dipilihLama, true);
-                                    $tarifTerpilih = $tarifLama[$item->id] ?? null;
+                                    $terpilih = in_array($item->getKey(), $dipilihLama, true);
+                                    $tarifTerpilih = $tarifLama[$item->getKey()] ?? null;
                                 @endphp
 
                                 <div class="rounded-xl border border-lembaga-200 bg-[#fbf8f1] p-4 transition has-[:checked]:border-lembaga-500 has-[:checked]:bg-lembaga-50/60">
                                     <div class="flex items-start gap-3">
                                         <input
-                                            id="fasilitas-{{ $item->id }}"
+                                            id="fasilitas-{{ $item->getKey() }}"
                                             type="checkbox"
-                                            name="fasilitas[{{ $item->id }}][fasilitas_id]"
-                                            value="{{ $item->id }}"
+                                            name="fasilitas[{{ $item->getKey() }}][fasilitas_id]"
+                                            value="{{ $item->getKey() }}"
                                             data-fasilitas
                                             @checked($terpilih)
                                             class="mt-1 h-4 w-4 shrink-0 rounded border-lembaga-300 text-lembaga-900 focus:ring-lembaga-500"
                                         >
                                         <div class="min-w-0 flex-1">
-                                            <label for="fasilitas-{{ $item->id }}" class="cursor-pointer font-semibold text-lembaga-950">{{ $item->nama }}</label>
+                                            <label for="fasilitas-{{ $item->getKey() }}" class="cursor-pointer font-semibold text-lembaga-950">{{ $item->nama }}</label>
                                             @if ($item->deskripsi)
                                                 <p class="mt-0.5 text-sm leading-relaxed text-slate-500">{{ $item->deskripsi }}</p>
                                             @endif
@@ -213,17 +213,17 @@
                                             @if ($item->tarifAktif->isNotEmpty())
                                                 <div class="mt-3">
                                                     @if ($item->tarifAktif->count() > 1)
-                                                        <label for="tarif-{{ $item->id }}" class="block text-xs font-medium text-slate-500">Pilihan tarif</label>
+                                                        <label for="tarif-{{ $item->getKey() }}" class="block text-xs font-medium text-slate-500">Pilihan tarif</label>
                                                     @endif
                                                     <select
-                                                        id="tarif-{{ $item->id }}"
-                                                        name="fasilitas[{{ $item->id }}][tarif_fasilitas_id]"
+                                                        id="tarif-{{ $item->getKey() }}"
+                                                        name="fasilitas[{{ $item->getKey() }}][tarif_fasilitas_id]"
                                                         data-tarif
                                                         @disabled(! $terpilih)
                                                         class="mt-1 block w-full rounded-lg border border-lembaga-200 bg-white px-3 py-2.5 text-sm text-lembaga-950 shadow-sm outline-none disabled:cursor-not-allowed disabled:bg-lembaga-100 disabled:text-slate-400 focus:border-lembaga-500 focus:ring-2 focus:ring-lembaga-100"
                                                     >
                                                         @foreach ($item->tarifAktif as $tarif)
-                                                            <option value="{{ $tarif->id }}" data-harga="{{ (int) $tarif->harga }}" @selected((int) $tarifTerpilih === (int) $tarif->id)>
+                                                            <option value="{{ $tarif->getKey() }}" data-harga="{{ (int) $tarif->harga }}" @selected((int) $tarifTerpilih === (int) $tarif->getKey())>
                                                                 {{ $tarif->nama }} — Rp {{ number_format((int) $tarif->harga, 0, ',', '.') }}/{{ $tarif->satuan }}
                                                             </option>
                                                         @endforeach

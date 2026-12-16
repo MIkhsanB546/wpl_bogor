@@ -30,15 +30,15 @@ return new class extends Migration
         });
 
         Schema::table('pembayaran', function (Blueprint $table): void {
-            $table->char('kode_pembayaran', 11)->nullable()->after('id');
+            $table->char('kode_pembayaran', 11)->nullable()->after('id_pembayaran');
         });
 
         Schema::table('users', function (Blueprint $table): void {
-            $table->char('kode_pengguna', 12)->nullable()->after('id');
+            $table->char('kode_pengguna', 12)->nullable()->after('id_user');
         });
 
         Schema::table('fasilitas', function (Blueprint $table): void {
-            $table->char('kode_fasilitas', 5)->nullable()->after('id');
+            $table->char('kode_fasilitas', 5)->nullable()->after('id_fasilitas');
         });
 
         $this->regenerasiPemesanan();
@@ -142,13 +142,13 @@ return new class extends Migration
     {
         $perTanggal = [];
 
-        foreach (DB::table('pemesanan')->orderBy('id')->get(['id', 'created_at']) as $item) {
-            $perTanggal[Carbon::parse($item->created_at)->format('ymd')][] = $item->id;
+        foreach (DB::table('pemesanan')->orderBy('id_pemesanan')->get(['id_pemesanan', 'created_at']) as $item) {
+            $perTanggal[Carbon::parse($item->created_at)->format('ymd')][] = $item->id_pemesanan;
         }
 
         foreach ($perTanggal as $tanggal => $ids) {
             foreach ($ids as $posisi => $id) {
-                DB::table('pemesanan')->where('id', $id)->update([
+                DB::table('pemesanan')->where('id_pemesanan', $id)->update([
                     'kode_pemesanan' => 'WPL'.$tanggal.$this->nomorUrut($posisi + 1, 2),
                 ]);
             }
@@ -161,16 +161,16 @@ return new class extends Migration
     {
         $perTanggal = [];
 
-        foreach (DB::table('pembayaran')->orderBy('dibayar_pada')->orderBy('id')->get(['id', 'dibayar_pada', 'created_at']) as $item) {
+        foreach (DB::table('pembayaran')->orderBy('dibayar_pada')->orderBy('id_pembayaran')->get(['id_pembayaran', 'dibayar_pada', 'created_at']) as $item) {
             $tanggal = Carbon::parse($item->dibayar_pada ?? $item->created_at)->format('ymd');
-            $perTanggal[$tanggal][] = $item->id;
+            $perTanggal[$tanggal][] = $item->id_pembayaran;
         }
 
         foreach ($perTanggal as $tanggal => $ids) {
             foreach ($ids as $posisi => $id) {
-                $item = DB::table('pembayaran')->where('id', $id)->first(['dibayar_pada', 'created_at']);
+                $item = DB::table('pembayaran')->where('id_pembayaran', $id)->first(['dibayar_pada', 'created_at']);
 
-                DB::table('pembayaran')->where('id', $id)->update([
+                DB::table('pembayaran')->where('id_pembayaran', $id)->update([
                     'kode_pembayaran' => 'BYR'.$tanggal.$this->nomorUrut($posisi + 1, 2),
                     'dibayar_pada' => $item->dibayar_pada ?? $item->created_at,
                 ]);
@@ -184,13 +184,13 @@ return new class extends Migration
     {
         $perTanggal = [];
 
-        foreach (DB::table('users')->orderBy('created_at')->orderBy('id')->get(['id', 'created_at']) as $item) {
-            $perTanggal[Carbon::parse($item->created_at)->format('ymd')][] = $item->id;
+        foreach (DB::table('users')->orderBy('created_at')->orderBy('id_user')->get(['id_user', 'created_at']) as $item) {
+            $perTanggal[Carbon::parse($item->created_at)->format('ymd')][] = $item->id_user;
         }
 
         foreach ($perTanggal as $tanggal => $ids) {
             foreach ($ids as $posisi => $id) {
-                DB::table('users')->where('id', $id)->update([
+                DB::table('users')->where('id_user', $id)->update([
                     'kode_pengguna' => 'USR'.$tanggal.$this->nomorUrut($posisi + 1, 3),
                 ]);
             }
@@ -201,10 +201,10 @@ return new class extends Migration
 
     private function regenerasiFasilitas(): void
     {
-        $baris = DB::table('fasilitas')->orderBy('urutan')->orderBy('id')->get(['id']);
+        $baris = DB::table('fasilitas')->orderBy('urutan')->orderBy('id_fasilitas')->get(['id_fasilitas']);
 
         foreach ($baris as $posisi => $item) {
-            DB::table('fasilitas')->where('id', $item->id)->update([
+            DB::table('fasilitas')->where('id_fasilitas', $item->id_fasilitas)->update([
                 'kode_fasilitas' => 'FAS'.$this->nomorUrut($posisi + 1, 2),
             ]);
         }

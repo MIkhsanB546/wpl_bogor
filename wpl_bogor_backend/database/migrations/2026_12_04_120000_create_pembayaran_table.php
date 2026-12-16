@@ -12,11 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('pembayaran', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('pemesanan_id')->unique()->constrained('pemesanan')->cascadeOnDelete();
+            $table->id('id_pembayaran');
+            $table->foreignId('pemesanan_id')->unique()->constrained('pemesanan', 'id_pemesanan')->cascadeOnDelete();
             $table->unsignedInteger('jumlah');
             $table->string('metode', 30)->default('tunai');
-            $table->foreignId('dicatat_oleh')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('dicatat_oleh')->nullable()->constrained('users', 'id_user')->nullOnDelete();
             $table->timestamp('dibayar_pada');
             $table->text('catatan')->nullable();
             $table->timestamps();

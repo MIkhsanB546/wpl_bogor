@@ -34,13 +34,13 @@ class AkunService
 
             if (config('session.driver') === 'database') {
                 DB::table(config('session.table', 'sessions'))
-                    ->where('user_id', $user->id)
+                    ->where('user_id', $user->getKey())
                     ->delete();
             }
 
             $user->forceFill([
                 'nama' => 'Akun Dihapus',
-                'email' => 'dihapus+'.$user->id.'@invalid.local',
+                'email' => 'dihapus+'.$user->getKey().'@invalid.local',
                 'nomor_telepon' => null,
                 'password' => Str::random(64),
                 'aktif' => false,

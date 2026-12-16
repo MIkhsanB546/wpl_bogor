@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('dikonfirmasi_oleh')
                 ->nullable()
                 ->after('status_pembayaran')
-                ->constrained('users')
+                ->constrained('users', 'id_user')
                 ->nullOnDelete();
         });
 
@@ -27,10 +27,10 @@ return new class extends Migration
                 'dikonfirmasi_oleh' => DB::raw(
                     '(select riwayat_pemesanan.pengguna_id
                         from riwayat_pemesanan
-                        where riwayat_pemesanan.pemesanan_id = pemesanan.id
+                        where riwayat_pemesanan.pemesanan_id = pemesanan.id_pemesanan
                           and riwayat_pemesanan.status_baru = \'disetujui\'
                           and riwayat_pemesanan.pengguna_id is not null
-                        order by riwayat_pemesanan.created_at desc, riwayat_pemesanan.id desc
+                        order by riwayat_pemesanan.created_at desc, riwayat_pemesanan.id_riwayat_pemesanan desc
                         limit 1)'
                 ),
             ]);

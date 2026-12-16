@@ -44,7 +44,7 @@ class PemesananController extends Controller
         ]);
 
         $query = Pemesanan::query()
-            ->where('pengguna_id', $request->user()->id)
+            ->where('pengguna_id', $request->user()->getKey())
             ->with('fasilitas')
             ->latest();
 
@@ -138,7 +138,7 @@ class PemesananController extends Controller
         PemesananService $service,
     ): JsonResponse {
         Gate::authorize('konfirmasiAlternatif', $pemesanan);
-        abort_unless($alternatif->pemesanan_id === $pemesanan->id, 404);
+        abort_unless($alternatif->pemesanan_id === $pemesanan->getKey(), 404);
 
         $pemesanan = $service->terimaAlternatif($pemesanan, $alternatif, $request->user());
 

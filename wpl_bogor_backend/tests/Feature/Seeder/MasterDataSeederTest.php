@@ -27,13 +27,13 @@ class MasterDataSeederTest extends TestCase
         $galeri = Fasilitas::where('slug', 'tour-galeri')->firstOrFail();
 
         $this->assertDatabaseHas('tarif_fasilitas', [
-            'fasilitas_id' => $galeri->id,
+            'fasilitas_id' => $galeri->getKey(),
             'nama' => 'Tanpa Pemandu',
             'harga' => 15000,
             'satuan' => 'orang',
         ]);
         $this->assertDatabaseHas('tarif_fasilitas', [
-            'fasilitas_id' => $galeri->id,
+            'fasilitas_id' => $galeri->getKey(),
             'nama' => 'Dengan Pemandu',
             'harga' => 25000,
             'satuan' => 'orang',

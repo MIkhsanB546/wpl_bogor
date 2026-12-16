@@ -109,7 +109,7 @@ class LaporanTest extends TestCase
         Pemesanan::factory()->disetujui()->create([
             'nama_kelompok' => 'Grup Petugas',
             'tanggal_kunjungan' => now()->toDateString(),
-            'dikonfirmasi_oleh' => $petugas->id,
+            'dikonfirmasi_oleh' => $petugas->getKey(),
         ]);
 
         $this->actingAs($this->admin())
@@ -123,7 +123,7 @@ class LaporanTest extends TestCase
     {
         $petugas = User::factory()->admin()->create(['nama' => 'Petugas Export']);
         $pemesanan = Pemesanan::factory()->disetujui()->create([
-            'dikonfirmasi_oleh' => $petugas->id,
+            'dikonfirmasi_oleh' => $petugas->getKey(),
         ]);
 
         $export = new LaporanPemesananExport(

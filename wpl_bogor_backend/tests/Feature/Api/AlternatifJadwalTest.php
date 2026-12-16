@@ -44,7 +44,7 @@ class AlternatifJadwalTest extends TestCase
         ['pemesanan' => $pemesanan] = $this->pemesananMenungguKonfirmasi($user);
         Sanctum::actingAs($user);
 
-        $this->getJson("/api/v1/pemesanan/{$pemesanan->id}")
+        $this->getJson("/api/v1/pemesanan/{$pemesanan->getKey()}")
             ->assertOk()
             ->assertJsonCount(2, 'data.alternatif_jadwal')
             ->assertJsonPath('data.alternatif_jadwal.0.status', StatusAlternatif::Ditawarkan->value);
@@ -61,26 +61,26 @@ class AlternatifJadwalTest extends TestCase
 
         Sanctum::actingAs($user);
 
-        $this->postJson("/api/v1/pemesanan/{$pemesanan->id}/alternatif/{$diterima->id}/terima")
+        $this->postJson("/api/v1/pemesanan/{$pemesanan->getKey()}/alternatif/{$diterima->getKey()}/terima")
             ->assertOk()
             ->assertJsonPath('data.status', StatusPemesanan::MenungguPersetujuan->value)
             ->assertJsonPath('data.tanggal_kunjungan', $tanggalA);
 
         $this->assertDatabaseHas('alternatif_jadwal', [
-            'id' => $diterima->id,
+            'id_alternatif_jadwal' => $diterima->getKey(),
             'status' => StatusAlternatif::Diterima->value,
         ]);
         $this->assertDatabaseHas('alternatif_jadwal', [
-            'id' => $ditolak->id,
+            'id_alternatif_jadwal' => $ditolak->getKey(),
             'status' => StatusAlternatif::Ditolak->value,
         ]);
         $this->assertDatabaseHas('pemesanan', [
-            'id' => $pemesanan->id,
+            'id_pemesanan' => $pemesanan->getKey(),
             'status' => StatusPemesanan::MenungguPersetujuan->value,
         ]);
         $this->assertSame($tanggalA, $pemesanan->fresh()->tanggal_kunjungan?->toDateString());
 
-        $riwayat = $pemesanan->fresh()->riwayat()->latest('id')->firstOrFail();
+        $riwayat = $pemesanan->fresh()->riwayat()->latest('id_riwayat_pemesanan')->firstOrFail();
 
         $this->assertSame(StatusPemesanan::MenungguPersetujuan, $riwayat->status_baru);
         $this->assertSame($tanggalA, $riwayat->tanggal_baru?->toDateString());
@@ -92,18 +92,18 @@ class AlternatifJadwalTest extends TestCase
         ['pemesanan' => $pemesanan] = $this->pemesananMenungguKonfirmasi($user);
         Sanctum::actingAs($user);
 
-        $this->postJson("/api/v1/pemesanan/{$pemesanan->id}/alternatif/tolak", [
+        $this->postJson("/api/v1/pemesanan/{$pemesanan->getKey()}/alternatif/tolak", [
             'alasan' => 'Semua tanggal bentrok.',
         ])
             ->assertOk()
             ->assertJsonPath('data.status', StatusPemesanan::MenungguPersetujuan->value);
 
         $this->assertDatabaseMissing('alternatif_jadwal', [
-            'pemesanan_id' => $pemesanan->id,
+            'pemesanan_id' => $pemesanan->getKey(),
             'status' => StatusAlternatif::Ditawarkan->value,
         ]);
         $this->assertDatabaseHas('riwayat_pemesanan', [
-            'pemesanan_id' => $pemesanan->id,
+            'pemesanan_id' => $pemesanan->getKey(),
             'status_lama' => StatusPemesanan::MenungguKonfirmasiAlternatif->value,
             'status_baru' => StatusPemesanan::MenungguPersetujuan->value,
         ]);
@@ -117,7 +117,7 @@ class AlternatifJadwalTest extends TestCase
 
         Sanctum::actingAs(User::factory()->create());
 
-        $this->postJson("/api/v1/pemesanan/{$pemesanan->id}/alternatif/{$alternatif->id}/terima")
+        $this->postJson("/api/v1/pemesanan/{$pemesanan->getKey()}/alternatif/{$alternatif->getKey()}/terima")
             ->assertForbidden();
     }
 
@@ -128,7 +128,7 @@ class AlternatifJadwalTest extends TestCase
         $alternatif = AlternatifJadwal::factory()->for($pemesanan)->create();
         Sanctum::actingAs($user);
 
-        $this->postJson("/api/v1/pemesanan/{$pemesanan->id}/alternatif/{$alternatif->id}/terima")
+        $this->postJson("/api/v1/pemesanan/{$pemesanan->getKey()}/alternatif/{$alternatif->getKey()}/terima")
             ->assertForbidden();
     }
 
@@ -142,7 +142,7 @@ class AlternatifJadwalTest extends TestCase
         $alternatifLain = AlternatifJadwal::factory()->for($lain)->create();
         Sanctum::actingAs($user);
 
-        $this->postJson("/api/v1/pemesanan/{$pemesanan->id}/alternatif/{$alternatifLain->id}/terima")
+        $this->postJson("/api/v1/pemesanan/{$pemesanan->getKey()}/alternatif/{$alternatifLain->getKey()}/terima")
             ->assertNotFound();
     }
 
@@ -152,14 +152,14 @@ class AlternatifJadwalTest extends TestCase
         ['pemesanan' => $pemesanan] = $this->pemesananMenungguKonfirmasi($user);
         Sanctum::actingAs($user);
 
-        $this->postJson("/api/v1/pemesanan/{$pemesanan->id}/batalkan", [
+        $this->postJson("/api/v1/pemesanan/{$pemesanan->getKey()}/batalkan", [
             'alasan' => 'Dibatalkan saja.',
         ])
             ->assertOk()
             ->assertJsonPath('data.status', StatusPemesanan::Dibatalkan->value);
 
         $this->assertDatabaseMissing('alternatif_jadwal', [
-            'pemesanan_id' => $pemesanan->id,
+            'pemesanan_id' => $pemesanan->getKey(),
             'status' => StatusAlternatif::Ditawarkan->value,
         ]);
     }

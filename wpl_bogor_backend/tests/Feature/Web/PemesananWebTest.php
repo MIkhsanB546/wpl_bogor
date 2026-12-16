@@ -46,8 +46,8 @@ class PemesananWebTest extends TestCase
             'catatan' => 'Mohon dipandu.',
             'fasilitas' => [
                 [
-                    'fasilitas_id' => $fasilitas->id,
-                    'tarif_fasilitas_id' => $tarif?->id,
+                    'fasilitas_id' => $fasilitas->getKey(),
+                    'tarif_fasilitas_id' => $tarif?->getKey(),
                 ],
             ],
         ];
@@ -137,7 +137,7 @@ class PemesananWebTest extends TestCase
         $response->assertSessionHas('sukses');
 
         $this->assertDatabaseHas('pemesanan', [
-            'pengguna_id' => $user->id,
+            'pengguna_id' => $user->getKey(),
             'nama_kelompok' => 'SD Negeri 1 Bogor',
             'jumlah_peserta' => 12,
             'subtotal_snack' => 50000,
@@ -205,11 +205,11 @@ class PemesananWebTest extends TestCase
             $pemesanan->fresh()->tanggal_kunjungan?->toDateString(),
         );
         $this->assertDatabaseHas('alternatif_jadwal', [
-            'id' => $diterima->id,
+            'id_alternatif_jadwal' => $diterima->getKey(),
             'status' => StatusAlternatif::Diterima->value,
         ]);
         $this->assertDatabaseMissing('alternatif_jadwal', [
-            'pemesanan_id' => $pemesanan->id,
+            'pemesanan_id' => $pemesanan->getKey(),
             'status' => StatusAlternatif::Ditawarkan->value,
         ]);
     }
@@ -231,7 +231,7 @@ class PemesananWebTest extends TestCase
 
         $this->assertSame(StatusPemesanan::MenungguPersetujuan, $pemesanan->fresh()->status);
         $this->assertDatabaseMissing('alternatif_jadwal', [
-            'pemesanan_id' => $pemesanan->id,
+            'pemesanan_id' => $pemesanan->getKey(),
             'status' => StatusAlternatif::Ditawarkan->value,
         ]);
     }

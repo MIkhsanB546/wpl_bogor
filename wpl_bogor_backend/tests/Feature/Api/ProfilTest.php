@@ -33,7 +33,7 @@ class ProfilTest extends TestCase
             ->assertJsonPath('data.email', 'baru@example.com');
 
         $this->assertDatabaseHas('users', [
-            'id' => $pengguna->id,
+            'id_user' => $pengguna->getKey(),
             'nama' => 'Nama Baru',
             'email' => 'baru@example.com',
             'nomor_telepon' => '0811111111',
@@ -58,7 +58,7 @@ class ProfilTest extends TestCase
             ->assertJsonValidationErrors('current_password');
 
         $this->assertDatabaseHas('users', [
-            'id' => $pengguna->id,
+            'id_user' => $pengguna->getKey(),
             'email' => 'lama@example.com',
         ]);
     }
@@ -114,10 +114,10 @@ class ProfilTest extends TestCase
 
         $this->assertTrue(Hash::check('password-baru', $pengguna->fresh()->password));
         $this->assertDatabaseHas('personal_access_tokens', [
-            'id' => $tokenAktif->accessToken->id,
+            'id' => $tokenAktif->accessToken->getKey(),
         ]);
         $this->assertDatabaseMissing('personal_access_tokens', [
-            'id' => $tokenLain->accessToken->id,
+            'id' => $tokenLain->accessToken->getKey(),
         ]);
 
         $this->postJson('/api/v1/auth/login', [
@@ -190,9 +190,9 @@ class ProfilTest extends TestCase
 
         $this->assertSoftDeleted($pengguna);
         $this->assertDatabaseHas('users', [
-            'id' => $pengguna->id,
+            'id_user' => $pengguna->getKey(),
             'nama' => 'Akun Dihapus',
-            'email' => 'dihapus+'.$pengguna->id.'@invalid.local',
+            'email' => 'dihapus+'.$pengguna->getKey().'@invalid.local',
             'nomor_telepon' => null,
             'aktif' => false,
         ]);

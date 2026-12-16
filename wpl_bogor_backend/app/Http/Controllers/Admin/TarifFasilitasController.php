@@ -27,14 +27,14 @@ class TarifFasilitasController extends Controller
 
     public function edit(Fasilitas $fasilitas, TarifFasilitas $tarif): View
     {
-        abort_unless($tarif->fasilitas_id === $fasilitas->id, 404);
+        abort_unless($tarif->fasilitas_id === $fasilitas->getKey(), 404);
 
         return view('admin.fasilitas.tarif.edit', compact('fasilitas', 'tarif'));
     }
 
     public function update(TarifFasilitasRequest $request, Fasilitas $fasilitas, TarifFasilitas $tarif): RedirectResponse
     {
-        abort_unless($tarif->fasilitas_id === $fasilitas->id, 404);
+        abort_unless($tarif->fasilitas_id === $fasilitas->getKey(), 404);
 
         $tarif->update($request->validated());
 
@@ -45,7 +45,7 @@ class TarifFasilitasController extends Controller
 
     public function destroy(Fasilitas $fasilitas, TarifFasilitas $tarif): RedirectResponse
     {
-        abort_unless($tarif->fasilitas_id === $fasilitas->id, 404);
+        abort_unless($tarif->fasilitas_id === $fasilitas->getKey(), 404);
 
         $tarif->delete();
 

@@ -16,6 +16,8 @@ class TarifFasilitas extends Model
 
     protected $table = 'tarif_fasilitas';
 
+    protected $primaryKey = 'id_tarif_fasilitas';
+
     /**
      * @return array<string, string>
      */
@@ -30,6 +32,6 @@ class TarifFasilitas extends Model
 
     public function fasilitas(): BelongsTo
     {
-        return $this->belongsTo(Fasilitas::class);
+        return $this->belongsTo(Fasilitas::class, 'fasilitas_id');
     }
 }

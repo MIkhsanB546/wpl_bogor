@@ -11,12 +11,12 @@ class PemesananPolicy
 {
     public function view(User $user, Pemesanan $pemesanan): bool
     {
-        return $user->id === $pemesanan->pengguna_id || $this->admin($user);
+        return $user->getKey() === $pemesanan->pengguna_id || $this->admin($user);
     }
 
     public function batalkan(User $user, Pemesanan $pemesanan): bool
     {
-        return $user->id === $pemesanan->pengguna_id
+        return $user->getKey() === $pemesanan->pengguna_id
             && (bool) $pemesanan->status?->bisaDibatalkan();
     }
 
@@ -39,7 +39,7 @@ class PemesananPolicy
 
     public function konfirmasiAlternatif(User $user, Pemesanan $pemesanan): bool
     {
-        return $user->id === $pemesanan->pengguna_id
+        return $user->getKey() === $pemesanan->pengguna_id
             && (bool) $pemesanan->status?->bisaKonfirmasiAlternatif();
     }
 

@@ -34,6 +34,12 @@ Tabel yang dicakup: `users`, `fasilitas`, `tarif_fasilitas`,
 `pengaturan_sistem`, `kode_sequence`, `pemesanan`, `pemesanan_fasilitas`,
 `riwayat_pemesanan`, `alternatif_jadwal`, dan `pembayaran`.
 
+Primary key tabel bisnis memakai nama tabel, bukan `id` generik: `id_user`,
+`id_fasilitas`, `id_tarif_fasilitas`, `id_pengaturan_sistem`, `id_pemesanan`,
+`id_pemesanan_fasilitas`, `id_riwayat_pemesanan`, `id_alternatif_jadwal`, dan
+`id_pembayaran`. Foreign key tetap memakai nama relasi seperti `pengguna_id`,
+`pemesanan_id`, dan `fasilitas_id`.
+
 Tabel infrastruktur framework (`sessions`, `cache`, `jobs`,
 `personal_access_tokens`) tidak digambarkan karena bukan entitas bisnis.
 `users` memakai *soft delete* melalui kolom `deleted_at`; penghapusan akun juga

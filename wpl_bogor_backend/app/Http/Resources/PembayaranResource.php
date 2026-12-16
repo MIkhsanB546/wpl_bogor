@@ -17,7 +17,7 @@ class PembayaranResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
+            'id' => $this->getKey(),
             'kode_pembayaran' => $this->kode_pembayaran,
             'jumlah' => (int) $this->jumlah,
             'metode' => $this->metode,

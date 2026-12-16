@@ -37,7 +37,7 @@ class PenggunaController extends Controller
             ->when($role, fn ($query) => $query->where('role', $role))
             ->when($status === 'aktif', fn ($query) => $query->where('aktif', true))
             ->when($status === 'nonaktif', fn ($query) => $query->where('aktif', false))
-            ->latest('id')
+            ->latest('id_user')
             ->paginate(10)
             ->withQueryString();
 

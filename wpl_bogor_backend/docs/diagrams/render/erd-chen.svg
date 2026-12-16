@@ -3,101 +3,101 @@
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="black"/></marker><marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"><circle cx="5" cy="5" r="4" fill="white" stroke="black" stroke-width="1.5"/></marker></defs>
 <text x="1080.0" y="40.0" font-family="Liberation Sans" font-size="15" font-weight="bold" text-anchor="middle" fill="black">ERD (Entity Relationship Diagram) Notasi Chen — Basis Data WPL Bogor</text>
 <path d="M 215.2 103.0 L 300.0 173.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="215.2" cy="103.0" rx="16.9" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="215.2" y="106.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">id</text>
-<path d="M 211.3 109.5 L 219.1 109.5" stroke="black" stroke-width="1"/>
-<path d="M 291.4 103.0 L 300.0 173.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="291.4" cy="103.0" rx="43.3" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="291.4" y="106.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">kode_fasilitas</text>
-<path d="M 376.2 103.0 L 300.0 173.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="376.2" cy="103.0" rx="25.5" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="376.2" y="106.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">nama</text>
+<ellipse cx="215.2" cy="103.0" rx="36.3" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="215.2" y="106.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">id_fasilitas</text>
+<path d="M 191.9 109.5 L 238.5 109.5" stroke="black" stroke-width="1"/>
+<path d="M 310.8 103.0 L 300.0 173.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<ellipse cx="310.8" cy="103.0" rx="43.3" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="310.8" y="106.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">kode_fasilitas</text>
+<path d="M 395.6 103.0 L 300.0 173.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<ellipse cx="395.6" cy="103.0" rx="25.5" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="395.6" y="106.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">nama</text>
 <path d="M 821.9 103.0 L 900.0 173.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="821.9" cy="103.0" rx="16.9" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="821.9" y="106.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">id</text>
-<path d="M 818.0 109.5 L 825.8 109.5" stroke="black" stroke-width="1"/>
-<path d="M 891.1 103.0 L 900.0 173.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="891.1" cy="103.0" rx="36.3" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="891.1" y="106.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">fasilitas_id</text>
-<path d="M 969.2 103.0 L 900.0 173.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="969.2" cy="103.0" rx="25.8" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="969.2" y="106.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">harga</text>
+<ellipse cx="821.9" cy="103.0" rx="47.5" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="821.9" y="106.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">id_tarif_fasilitas</text>
+<path d="M 787.4 109.5 L 856.3 109.5" stroke="black" stroke-width="1"/>
+<path d="M 921.7 103.0 L 900.0 173.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<ellipse cx="921.7" cy="103.0" rx="36.3" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="921.7" y="106.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">fasilitas_id</text>
+<path d="M 999.8 103.0 L 900.0 173.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<ellipse cx="999.8" cy="103.0" rx="25.8" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="999.8" y="106.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">harga</text>
 <path d="M 1346.4 103.0 L 1500.0 173.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="1346.4" cy="103.0" rx="16.9" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="1346.4" y="106.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">id</text>
-<path d="M 1342.5 109.5 L 1350.3 109.5" stroke="black" stroke-width="1"/>
-<path d="M 1425.1 103.0 L 1500.0 173.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="1425.1" cy="103.0" rx="45.8" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="1425.1" y="106.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">pemesanan_id</text>
-<path d="M 1523.2 103.0 L 1500.0 173.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="1523.2" cy="103.0" rx="36.3" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="1523.2" y="106.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">fasilitas_id</text>
-<path d="M 1623.0 103.0 L 1500.0 173.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="1623.0" cy="103.0" rx="47.5" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="1623.0" y="106.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">tarif_fasilitas_id</text>
+<ellipse cx="1346.4" cy="103.0" rx="65.3" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="1346.4" y="106.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">id_pemesanan_fasilitas</text>
+<path d="M 1294.1 109.5 L 1398.6 109.5" stroke="black" stroke-width="1"/>
+<path d="M 1473.5 103.0 L 1500.0 173.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<ellipse cx="1473.5" cy="103.0" rx="45.8" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="1473.5" y="106.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">pemesanan_id</text>
+<path d="M 1571.6 103.0 L 1500.0 173.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<ellipse cx="1571.6" cy="103.0" rx="36.3" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="1571.6" y="106.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">fasilitas_id</text>
+<path d="M 1671.4 103.0 L 1500.0 173.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<ellipse cx="1671.4" cy="103.0" rx="47.5" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="1671.4" y="106.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">tarif_fasilitas_id</text>
 <path d="M 209.6 553.0 L 300.0 623.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="209.6" cy="553.0" rx="16.9" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="209.6" y="556.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">id</text>
-<path d="M 205.7 559.5 L 213.5 559.5" stroke="black" stroke-width="1"/>
-<path d="M 291.4 553.0 L 300.0 623.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="291.4" cy="553.0" rx="48.9" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="291.4" y="556.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">kode_pengguna</text>
-<path d="M 381.8 553.0 L 300.0 623.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="381.8" cy="553.0" rx="25.5" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="381.8" y="556.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">nama</text>
+<ellipse cx="209.6" cy="553.0" rx="29.4" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="209.6" y="556.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">id_user</text>
+<path d="M 193.2 559.5 L 226.0 559.5" stroke="black" stroke-width="1"/>
+<path d="M 303.9 553.0 L 300.0 623.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<ellipse cx="303.9" cy="553.0" rx="48.9" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="303.9" y="556.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">kode_pengguna</text>
+<path d="M 394.3 553.0 L 300.0 623.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<ellipse cx="394.3" cy="553.0" rx="25.5" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="394.3" y="556.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">nama</text>
 <path d="M 695.1 553.0 L 900.0 623.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="695.1" cy="553.0" rx="16.9" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="695.1" y="556.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">id</text>
-<path d="M 691.2 559.5 L 699.0 559.5" stroke="black" stroke-width="1"/>
-<path d="M 780.7 553.0 L 900.0 623.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="780.7" cy="553.0" rx="52.8" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="780.7" y="556.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">kode_pemesanan</text>
-<path d="M 891.4 553.0 L 900.0 623.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="891.4" cy="553.0" rx="41.9" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="891.4" y="556.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">pengguna_id</text>
-<path d="M 1001.2 553.0 L 900.0 623.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="1001.2" cy="553.0" rx="51.9" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="1001.2" y="556.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">dikonfirmasi_oleh</text>
-<path d="M 1095.5 553.0 L 900.0 623.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="1095.5" cy="553.0" rx="26.3" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="1095.5" y="556.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">status</text>
+<ellipse cx="695.1" cy="553.0" rx="45.8" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="695.1" y="556.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">id_pemesanan</text>
+<path d="M 662.3 559.5 L 727.9 559.5" stroke="black" stroke-width="1"/>
+<path d="M 809.6 553.0 L 900.0 623.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<ellipse cx="809.6" cy="553.0" rx="52.8" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="809.6" y="556.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">kode_pemesanan</text>
+<path d="M 920.3 553.0 L 900.0 623.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<ellipse cx="920.3" cy="553.0" rx="41.9" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="920.3" y="556.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">pengguna_id</text>
+<path d="M 1030.1 553.0 L 900.0 623.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<ellipse cx="1030.1" cy="553.0" rx="51.9" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="1030.1" y="556.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">dikonfirmasi_oleh</text>
+<path d="M 1124.4 553.0 L 900.0 623.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<ellipse cx="1124.4" cy="553.0" rx="26.3" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="1124.4" y="556.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">status</text>
 <path d="M 196.3 953.0 L 300.0 1023.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="196.3" cy="953.0" rx="16.9" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="196.3" y="956.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">id</text>
-<path d="M 192.4 959.5 L 200.2 959.5" stroke="black" stroke-width="1"/>
-<path d="M 275.0 953.0 L 300.0 1023.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="275.0" cy="953.0" rx="45.8" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="275.0" y="956.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">pemesanan_id</text>
-<path d="M 378.7 953.0 L 300.0 1023.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="378.7" cy="953.0" rx="41.9" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="378.7" y="956.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">pengguna_id</text>
+<ellipse cx="196.3" cy="953.0" rx="64.4" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="196.3" y="956.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">id_riwayat_pemesanan</text>
+<path d="M 144.9 959.5 L 247.7 959.5" stroke="black" stroke-width="1"/>
+<path d="M 322.5 953.0 L 300.0 1023.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<ellipse cx="322.5" cy="953.0" rx="45.8" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="322.5" y="956.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">pemesanan_id</text>
+<path d="M 426.2 953.0 L 300.0 1023.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<ellipse cx="426.2" cy="953.0" rx="41.9" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="426.2" y="956.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">pengguna_id</text>
 <path d="M 735.8 1147.0 L 900.0 1077.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="735.8" cy="1147.0" rx="16.9" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="735.8" y="1150.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">id</text>
-<path d="M 731.9 1153.5 L 739.7 1153.5" stroke="black" stroke-width="1"/>
-<path d="M 823.1 1147.0 L 900.0 1077.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="823.1" cy="1147.0" rx="54.4" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="823.1" y="1150.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">kode_pembayaran</text>
-<path d="M 939.3 1147.0 L 900.0 1077.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="939.3" cy="1147.0" rx="45.8" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="939.3" y="1150.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">pemesanan_id</text>
-<path d="M 1041.1 1147.0 L 900.0 1077.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="1041.1" cy="1147.0" rx="40.0" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="1041.1" y="1150.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">dicatat_oleh</text>
+<ellipse cx="735.8" cy="1147.0" rx="47.5" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="735.8" y="1150.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">id_pembayaran</text>
+<path d="M 701.3 1153.5 L 770.3 1153.5" stroke="black" stroke-width="1"/>
+<path d="M 853.7 1147.0 L 900.0 1077.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<ellipse cx="853.7" cy="1147.0" rx="54.4" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="853.7" y="1150.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">kode_pembayaran</text>
+<path d="M 969.9 1147.0 L 900.0 1077.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<ellipse cx="969.9" cy="1147.0" rx="45.8" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="969.9" y="1150.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">pemesanan_id</text>
+<path d="M 1071.7 1147.0 L 900.0 1077.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<ellipse cx="1071.7" cy="1147.0" rx="40.0" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="1071.7" y="1150.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">dicatat_oleh</text>
 <path d="M 1446.2 1147.0 L 1500.0 1077.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="1446.2" cy="1147.0" rx="16.9" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="1446.2" y="1150.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">id</text>
-<path d="M 1442.3 1153.5 L 1450.1 1153.5" stroke="black" stroke-width="1"/>
-<path d="M 1524.9 1147.0 L 1500.0 1077.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="1524.9" cy="1147.0" rx="45.8" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="1524.9" y="1150.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">pemesanan_id</text>
+<ellipse cx="1446.2" cy="1147.0" rx="55.8" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="1446.2" y="1150.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">id_alternatif_jadwal</text>
+<path d="M 1403.4 1153.5 L 1489.0 1153.5" stroke="black" stroke-width="1"/>
+<path d="M 1563.8 1147.0 L 1500.0 1077.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<ellipse cx="1563.8" cy="1147.0" rx="45.8" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="1563.8" y="1150.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">pemesanan_id</text>
 <path d="M 1947.3 553.0 L 1980.0 623.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="1947.3" cy="553.0" rx="16.9" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="1947.3" y="556.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">id</text>
-<path d="M 1943.4 559.5 L 1951.2 559.5" stroke="black" stroke-width="1"/>
-<path d="M 2004.9 553.0 L 1980.0 623.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
-<ellipse cx="2004.9" cy="553.0" rx="24.7" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
-<text x="2004.9" y="556.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">kunci</text>
+<ellipse cx="1947.3" cy="553.0" rx="62.2" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="1947.3" y="556.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">id_pengaturan_sistem</text>
+<path d="M 1898.1 559.5 L 1996.5 559.5" stroke="black" stroke-width="1"/>
+<path d="M 2050.2 553.0 L 1980.0 623.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<ellipse cx="2050.2" cy="553.0" rx="24.7" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
+<text x="2050.2" y="556.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">kunci</text>
 <path d="M 1980.0 793.0 L 1980.0 863.0" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
 <ellipse cx="1980.0" cy="793.0" rx="25.2" ry="16.0" fill="white" stroke="black" stroke-width="1.1"/>
 <text x="1980.0" y="796.5" font-family="Liberation Sans" font-size="10" font-weight="normal" text-anchor="middle" fill="black">prefix</text>

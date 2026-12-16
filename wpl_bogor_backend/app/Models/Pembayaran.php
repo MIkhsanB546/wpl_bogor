@@ -24,6 +24,8 @@ class Pembayaran extends Model
 
     protected $table = 'pembayaran';
 
+    protected $primaryKey = 'id_pembayaran';
+
     /**
      * @return array<string, string>
      */
@@ -37,7 +39,7 @@ class Pembayaran extends Model
 
     public function pemesanan(): BelongsTo
     {
-        return $this->belongsTo(Pemesanan::class);
+        return $this->belongsTo(Pemesanan::class, 'pemesanan_id');
     }
 
     protected function kolomKode(): string

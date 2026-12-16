@@ -17,7 +17,7 @@ class RiwayatPemesananResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
+            'id' => $this->getKey(),
             'status_lama' => $this->status_lama?->value,
             'status_lama_label' => $this->status_lama?->label(),
             'status_baru' => $this->status_baru?->value,

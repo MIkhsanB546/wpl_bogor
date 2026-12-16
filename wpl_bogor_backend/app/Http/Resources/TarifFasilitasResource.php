@@ -17,7 +17,7 @@ class TarifFasilitasResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
+            'id' => $this->getKey(),
             'nama' => $this->nama,
             'harga' => (int) $this->harga,
             'satuan' => $this->satuan,

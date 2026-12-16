@@ -48,7 +48,7 @@ class AuthTest extends TestCase
 
         $response->assertOk()
             ->assertJsonPath('success', true)
-            ->assertJsonPath('data.user.id', $user->id)
+            ->assertJsonPath('data.user.id', $user->getKey())
             ->assertJsonStructure(['data' => ['token']]);
     }
 

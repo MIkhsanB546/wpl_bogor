@@ -24,6 +24,8 @@ class PemesananFasilitas extends Model
 
     protected $table = 'pemesanan_fasilitas';
 
+    protected $primaryKey = 'id_pemesanan_fasilitas';
+
     /**
      * @return array<string, string>
      */
@@ -37,16 +39,16 @@ class PemesananFasilitas extends Model
 
     public function pemesanan(): BelongsTo
     {
-        return $this->belongsTo(Pemesanan::class);
+        return $this->belongsTo(Pemesanan::class, 'pemesanan_id');
     }
 
     public function fasilitas(): BelongsTo
     {
-        return $this->belongsTo(Fasilitas::class);
+        return $this->belongsTo(Fasilitas::class, 'fasilitas_id');
     }
 
     public function tarifFasilitas(): BelongsTo
     {
-        return $this->belongsTo(TarifFasilitas::class);
+        return $this->belongsTo(TarifFasilitas::class, 'tarif_fasilitas_id');
     }
 }

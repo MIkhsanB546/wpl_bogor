@@ -80,6 +80,6 @@ class PemesananSorter
     {
         return $query
             ->orderBy($sort['kolom'], $sort['arah'])
-            ->orderBy('id', $sort['arah']);
+            ->orderBy('id_pemesanan', $sort['arah']);
     }
 }

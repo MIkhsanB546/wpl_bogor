@@ -57,26 +57,26 @@ class Relation:
 
 
 ENTITIES = [
-    Entity("fasilitas", 300, 200, [("id", True), ("kode_fasilitas", False), ("nama", False)]),
-    Entity("tarif_fasilitas", 900, 200, [("id", True), ("fasilitas_id", False), ("harga", False)]),
+    Entity("fasilitas", 300, 200, [("id_fasilitas", True), ("kode_fasilitas", False), ("nama", False)]),
+    Entity("tarif_fasilitas", 900, 200, [("id_tarif_fasilitas", True), ("fasilitas_id", False), ("harga", False)]),
     Entity(
         "pemesanan_fasilitas",
         1500,
         200,
         [
-            ("id", True),
+            ("id_pemesanan_fasilitas", True),
             ("pemesanan_id", False),
             ("fasilitas_id", False),
             ("tarif_fasilitas_id", False),
         ],
     ),
-    Entity("users", 300, 650, [("id", True), ("kode_pengguna", False), ("nama", False)]),
+    Entity("users", 300, 650, [("id_user", True), ("kode_pengguna", False), ("nama", False)]),
     Entity(
         "pemesanan",
         900,
         650,
         [
-            ("id", True),
+            ("id_pemesanan", True),
             ("kode_pemesanan", False),
             ("pengguna_id", False),
             ("dikonfirmasi_oleh", False),
@@ -87,17 +87,17 @@ ENTITIES = [
         "riwayat_pemesanan",
         300,
         1050,
-        [("id", True), ("pemesanan_id", False), ("pengguna_id", False)],
+        [("id_riwayat_pemesanan", True), ("pemesanan_id", False), ("pengguna_id", False)],
     ),
     Entity(
         "pembayaran",
         900,
         1050,
-        [("id", True), ("kode_pembayaran", False), ("pemesanan_id", False), ("dicatat_oleh", False)],
+        [("id_pembayaran", True), ("kode_pembayaran", False), ("pemesanan_id", False), ("dicatat_oleh", False)],
         fan_below=True,
     ),
-    Entity("alternatif_jadwal", 1500, 1050, [("id", True), ("pemesanan_id", False)], fan_below=True),
-    Entity("pengaturan_sistem", 1980, 650, [("id", True), ("kunci", False)]),
+    Entity("alternatif_jadwal", 1500, 1050, [("id_alternatif_jadwal", True), ("pemesanan_id", False)], fan_below=True),
+    Entity("pengaturan_sistem", 1980, 650, [("id_pengaturan_sistem", True), ("kunci", False)]),
     Entity("kode_sequence", 1980, 890, [("prefix", True)]),
 ]
 

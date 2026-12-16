@@ -37,6 +37,8 @@ class Pemesanan extends Model
 
     protected $table = 'pemesanan';
 
+    protected $primaryKey = 'id_pemesanan';
+
     /**
      * @return array<string, string>
      */
@@ -73,26 +75,26 @@ class Pemesanan extends Model
 
     public function fasilitas(): HasMany
     {
-        return $this->hasMany(PemesananFasilitas::class);
+        return $this->hasMany(PemesananFasilitas::class, 'pemesanan_id');
     }
 
     public function riwayat(): HasMany
     {
-        return $this->hasMany(RiwayatPemesanan::class)
+        return $this->hasMany(RiwayatPemesanan::class, 'pemesanan_id')
             ->orderBy('created_at')
-            ->orderBy('id');
+            ->orderBy('id_riwayat_pemesanan');
     }
 
     public function alternatifJadwal(): HasMany
     {
-        return $this->hasMany(AlternatifJadwal::class)
+        return $this->hasMany(AlternatifJadwal::class, 'pemesanan_id')
             ->orderBy('tanggal')
-            ->orderBy('id');
+            ->orderBy('id_alternatif_jadwal');
     }
 
     public function pembayaran(): HasOne
     {
-        return $this->hasOne(Pembayaran::class);
+        return $this->hasOne(Pembayaran::class, 'pemesanan_id');
     }
 
     public function dikonfirmasiOleh(): BelongsTo

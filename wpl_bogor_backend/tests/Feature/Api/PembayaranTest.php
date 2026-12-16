@@ -29,7 +29,7 @@ class PembayaranTest extends TestCase
 
         Sanctum::actingAs($user);
 
-        $this->getJson("/api/v1/pemesanan/{$pemesanan->id}")
+        $this->getJson("/api/v1/pemesanan/{$pemesanan->getKey()}")
             ->assertOk()
             ->assertJsonPath('data.status_pembayaran', StatusPembayaran::Lunas->value)
             ->assertJsonPath('data.pembayaran.jumlah', 90000)
@@ -46,7 +46,7 @@ class PembayaranTest extends TestCase
 
         Sanctum::actingAs($user);
 
-        $this->getJson("/api/v1/pemesanan/{$pemesanan->id}")
+        $this->getJson("/api/v1/pemesanan/{$pemesanan->getKey()}")
             ->assertOk()
             ->assertJsonPath('data.status_pembayaran', StatusPembayaran::BelumDibayar->value)
             ->assertJsonPath('data.pembayaran', null);

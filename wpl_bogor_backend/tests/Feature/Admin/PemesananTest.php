@@ -122,7 +122,7 @@ class PemesananTest extends TestCase
         $petugas = User::factory()->admin()->create(['nama' => 'Petugas Konfirmasi']);
         $pemesanan = Pemesanan::factory()->disetujui()->create([
             'nama_kelompok' => 'Grup Terkonfirmasi',
-            'dikonfirmasi_oleh' => $petugas->id,
+            'dikonfirmasi_oleh' => $petugas->getKey(),
         ]);
 
         $this->actingAs($this->admin())
@@ -210,7 +210,7 @@ class PemesananTest extends TestCase
         ]);
 
         Pembayaran::factory()->create([
-            'pemesanan_id' => $pemesanan->id,
+            'pemesanan_id' => $pemesanan->getKey(),
             'jumlah' => 90000,
         ]);
 
@@ -236,13 +236,13 @@ class PemesananTest extends TestCase
             ->assertRedirect();
 
         $this->assertDatabaseHas('pemesanan', [
-            'id' => $pemesanan->id,
+            'id_pemesanan' => $pemesanan->getKey(),
             'status' => StatusPemesanan::Disetujui->value,
-            'dikonfirmasi_oleh' => $admin->id,
+            'dikonfirmasi_oleh' => $admin->getKey(),
         ]);
         $this->assertDatabaseHas('riwayat_pemesanan', [
-            'pemesanan_id' => $pemesanan->id,
-            'pengguna_id' => $admin->id,
+            'pemesanan_id' => $pemesanan->getKey(),
+            'pengguna_id' => $admin->getKey(),
             'status_lama' => StatusPemesanan::MenungguPersetujuan->value,
             'status_baru' => StatusPemesanan::Disetujui->value,
             'catatan' => 'Jadwal tersedia.',
@@ -261,11 +261,11 @@ class PemesananTest extends TestCase
             ->assertRedirect();
 
         $this->assertDatabaseHas('pemesanan', [
-            'id' => $pemesanan->id,
+            'id_pemesanan' => $pemesanan->getKey(),
             'status' => StatusPemesanan::Ditolak->value,
         ]);
         $this->assertDatabaseHas('riwayat_pemesanan', [
-            'pemesanan_id' => $pemesanan->id,
+            'pemesanan_id' => $pemesanan->getKey(),
             'status_baru' => StatusPemesanan::Ditolak->value,
             'catatan' => 'Tanggal sudah penuh.',
         ]);
@@ -280,7 +280,7 @@ class PemesananTest extends TestCase
             ->assertSessionHasErrors('alasan');
 
         $this->assertDatabaseHas('pemesanan', [
-            'id' => $pemesanan->id,
+            'id_pemesanan' => $pemesanan->getKey(),
             'status' => StatusPemesanan::MenungguPersetujuan->value,
         ]);
     }

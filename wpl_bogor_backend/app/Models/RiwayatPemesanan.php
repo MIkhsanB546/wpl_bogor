@@ -28,6 +28,8 @@ class RiwayatPemesanan extends Model
 
     protected $table = 'riwayat_pemesanan';
 
+    protected $primaryKey = 'id_riwayat_pemesanan';
+
     /**
      * @return array<string, string>
      */
@@ -45,7 +47,7 @@ class RiwayatPemesanan extends Model
 
     public function pemesanan(): BelongsTo
     {
-        return $this->belongsTo(Pemesanan::class);
+        return $this->belongsTo(Pemesanan::class, 'pemesanan_id');
     }
 
     public function pengguna(): BelongsTo

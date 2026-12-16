@@ -35,7 +35,7 @@ class AlternatifJadwalTest extends TestCase
             ->assertRedirect();
 
         $this->assertDatabaseHas('pemesanan', [
-            'id' => $pemesanan->id,
+            'id_pemesanan' => $pemesanan->getKey(),
             'status' => StatusPemesanan::MenungguKonfirmasiAlternatif->value,
         ]);
 
@@ -50,9 +50,9 @@ class AlternatifJadwalTest extends TestCase
             $alternatif->every(fn ($item): bool => $item->status === StatusAlternatif::Ditawarkan),
         );
 
-        $riwayat = $pemesanan->fresh()->riwayat()->latest('id')->firstOrFail();
+        $riwayat = $pemesanan->fresh()->riwayat()->latest('id_riwayat_pemesanan')->firstOrFail();
 
-        $this->assertSame($admin->id, $riwayat->pengguna_id);
+        $this->assertSame($admin->getKey(), $riwayat->pengguna_id);
         $this->assertSame(StatusPemesanan::MenungguPersetujuan, $riwayat->status_lama);
         $this->assertSame(StatusPemesanan::MenungguKonfirmasiAlternatif, $riwayat->status_baru);
         $this->assertSame(now()->addWeek()->toDateString(), $riwayat->tanggal_lama?->toDateString());
@@ -69,7 +69,7 @@ class AlternatifJadwalTest extends TestCase
             ->assertSessionHasErrors('tanggal.0');
 
         $this->assertDatabaseHas('pemesanan', [
-            'id' => $pemesanan->id,
+            'id_pemesanan' => $pemesanan->getKey(),
             'status' => StatusPemesanan::MenungguPersetujuan->value,
         ]);
         $this->assertDatabaseCount('alternatif_jadwal', 0);

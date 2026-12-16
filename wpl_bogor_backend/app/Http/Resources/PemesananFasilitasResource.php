@@ -17,7 +17,7 @@ class PemesananFasilitasResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
+            'id' => $this->getKey(),
             'fasilitas_id' => $this->fasilitas_id,
             'nama_fasilitas' => $this->nama_fasilitas,
             'tarif_fasilitas_id' => $this->tarif_fasilitas_id,

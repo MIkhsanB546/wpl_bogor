@@ -58,7 +58,7 @@ package "App\\Services" <<Rectangle>> {
 
 package "App\\Models" <<Rectangle>> {
   class "User" as User <<entity>> {
-    - id : bigint
+    - id_user : bigint
     - nama : varchar(100)
     - email : varchar(150)
     - role : Role
@@ -68,7 +68,7 @@ package "App\\Models" <<Rectangle>> {
   }
 
   class "Pemesanan" as Pemesanan <<entity>> {
-    - id : bigint
+    - id_pemesanan : bigint
     - kode_pemesanan : char(11)
     - pengguna_id : bigint
     - tanggal_kunjungan : date
@@ -82,7 +82,7 @@ package "App\\Models" <<Rectangle>> {
   }
 
   class "Fasilitas" as Fasilitas <<entity>> {
-    - id : bigint
+    - id_fasilitas : bigint
     - kode_fasilitas : char(5)
     - nama : varchar(100)
     - aktif : boolean
@@ -92,7 +92,7 @@ package "App\\Models" <<Rectangle>> {
   }
 
   class "Pembayaran" as Pembayaran <<entity>> {
-    - id : bigint
+    - id_pembayaran : bigint
     - kode_pembayaran : char(11)
     - pemesanan_id : bigint
     - jumlah : int
@@ -102,7 +102,7 @@ package "App\\Models" <<Rectangle>> {
   }
 
   class "RiwayatPemesanan" as RiwayatPemesanan <<entity>> {
-    - id : bigint
+    - id_riwayat_pemesanan : bigint
     - pemesanan_id : bigint
     - status_lama : varchar(40)
     - status_baru : varchar(40)
@@ -112,7 +112,7 @@ package "App\\Models" <<Rectangle>> {
   }
 
   class "AlternatifJadwal" as AlternatifJadwal <<entity>> {
-    - id : bigint
+    - id_alternatif_jadwal : bigint
     - pemesanan_id : bigint
     - tanggal : date
     - status : StatusAlternatif

@@ -51,7 +51,7 @@ package "App\\Enums" <<Rectangle>> {
 
 package "App\\Models" <<Rectangle>> {
   class "User" as User <<entity>> {
-    - id : bigint
+    - id_user : bigint
     - kode_pengguna : char(12)
     - nama : varchar(100)
     - email : varchar(150)
@@ -70,7 +70,7 @@ package "App\\Models" <<Rectangle>> {
   }
 
   class "Fasilitas" as Fasilitas <<entity>> {
-    - id : bigint
+    - id_fasilitas : bigint
     - kode_fasilitas : char(5)
     - nama : varchar(100)
     - slug : varchar(120)
@@ -86,7 +86,7 @@ package "App\\Models" <<Rectangle>> {
   }
 
   class "TarifFasilitas" as TarifFasilitas <<entity>> {
-    - id : bigint
+    - id_tarif_fasilitas : bigint
     - fasilitas_id : bigint
     - nama : varchar(100)
     - harga : int
@@ -98,7 +98,7 @@ package "App\\Models" <<Rectangle>> {
   }
 
   class "PengaturanSistem" as PengaturanSistem <<entity>> {
-    - id : bigint
+    - id_pengaturan_sistem : bigint
     - kunci : varchar(100)
     - nilai : text
     - keterangan : varchar(150)
@@ -109,7 +109,7 @@ package "App\\Models" <<Rectangle>> {
   }
 
   class "Pemesanan" as Pemesanan <<entity>> {
-    - id : bigint
+    - id_pemesanan : bigint
     - kode_pemesanan : char(11)
     - pengguna_id : bigint
     - nama_kelompok : varchar(150)
@@ -138,7 +138,7 @@ package "App\\Models" <<Rectangle>> {
   }
 
   class "PemesananFasilitas" as PemesananFasilitas <<entity>> {
-    - id : bigint
+    - id_pemesanan_fasilitas : bigint
     - pemesanan_id : bigint
     - fasilitas_id : bigint
     - tarif_fasilitas_id : bigint
@@ -153,7 +153,7 @@ package "App\\Models" <<Rectangle>> {
   }
 
   class "RiwayatPemesanan" as RiwayatPemesanan <<entity>> {
-    - id : bigint
+    - id_riwayat_pemesanan : bigint
     - pemesanan_id : bigint
     - pengguna_id : bigint
     - status_lama : varchar(40)
@@ -169,7 +169,7 @@ package "App\\Models" <<Rectangle>> {
   }
 
   class "AlternatifJadwal" as AlternatifJadwal <<entity>> {
-    - id : bigint
+    - id_alternatif_jadwal : bigint
     - pemesanan_id : bigint
     - tanggal : date
     - status : StatusAlternatif
@@ -180,7 +180,7 @@ package "App\\Models" <<Rectangle>> {
   }
 
   class "Pembayaran" as Pembayaran <<entity>> {
-    - id : bigint
+    - id_pembayaran : bigint
     - kode_pembayaran : char(11)
     - pemesanan_id : bigint
     - jumlah : int

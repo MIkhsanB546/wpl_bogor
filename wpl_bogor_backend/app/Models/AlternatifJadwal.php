@@ -23,6 +23,8 @@ class AlternatifJadwal extends Model
 
     protected $table = 'alternatif_jadwal';
 
+    protected $primaryKey = 'id_alternatif_jadwal';
+
     /**
      * @return array<string, string>
      */
@@ -37,6 +39,6 @@ class AlternatifJadwal extends Model
 
     public function pemesanan(): BelongsTo
     {
-        return $this->belongsTo(Pemesanan::class);
+        return $this->belongsTo(Pemesanan::class, 'pemesanan_id');
     }
 }

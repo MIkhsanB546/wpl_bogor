@@ -34,18 +34,18 @@ class PembayaranTest extends TestCase
             ->assertRedirect();
 
         $this->assertDatabaseHas('pemesanan', [
-            'id' => $pemesanan->id,
+            'id_pemesanan' => $pemesanan->getKey(),
             'status_pembayaran' => StatusPembayaran::Lunas->value,
         ]);
         $this->assertDatabaseHas('pembayaran', [
-            'pemesanan_id' => $pemesanan->id,
+            'pemesanan_id' => $pemesanan->getKey(),
             'jumlah' => 90000,
             'metode' => 'tunai',
-            'dicatat_oleh' => $admin->id,
+            'dicatat_oleh' => $admin->getKey(),
             'catatan' => 'Dibayar di loket.',
         ]);
         $this->assertDatabaseHas('riwayat_pemesanan', [
-            'pemesanan_id' => $pemesanan->id,
+            'pemesanan_id' => $pemesanan->getKey(),
             'status_pembayaran_lama' => StatusPembayaran::BelumDibayar->value,
             'status_pembayaran_baru' => StatusPembayaran::Lunas->value,
         ]);
@@ -104,13 +104,13 @@ class PembayaranTest extends TestCase
             ->assertRedirect();
 
         $this->assertDatabaseHas('pemesanan', [
-            'id' => $pemesanan->id,
+            'id_pemesanan' => $pemesanan->getKey(),
             'status' => StatusPemesanan::Disetujui->value,
             'status_pembayaran' => StatusPembayaran::Lunas->value,
         ]);
         $this->assertDatabaseCount('pembayaran', 0);
         $this->assertDatabaseHas('riwayat_pemesanan', [
-            'pemesanan_id' => $pemesanan->id,
+            'pemesanan_id' => $pemesanan->getKey(),
             'status_pembayaran_baru' => StatusPembayaran::Lunas->value,
         ]);
     }
@@ -130,12 +130,12 @@ class PembayaranTest extends TestCase
             ->assertRedirect();
 
         $this->assertDatabaseHas('pemesanan', [
-            'id' => $pemesanan->id,
+            'id_pemesanan' => $pemesanan->getKey(),
             'status' => StatusPemesanan::Selesai->value,
         ]);
         $this->assertDatabaseHas('riwayat_pemesanan', [
-            'pemesanan_id' => $pemesanan->id,
-            'pengguna_id' => $admin->id,
+            'pemesanan_id' => $pemesanan->getKey(),
+            'pengguna_id' => $admin->getKey(),
             'status_lama' => StatusPemesanan::Disetujui->value,
             'status_baru' => StatusPemesanan::Selesai->value,
         ]);
@@ -152,7 +152,7 @@ class PembayaranTest extends TestCase
             ->assertForbidden();
 
         $this->assertDatabaseHas('pemesanan', [
-            'id' => $pemesanan->id,
+            'id_pemesanan' => $pemesanan->getKey(),
             'status' => StatusPemesanan::Disetujui->value,
         ]);
     }

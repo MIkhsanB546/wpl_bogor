@@ -24,7 +24,7 @@ class PemesananSayaController extends Controller
         $status = StatusPemesanan::tryFrom((string) $request->query('status', ''));
 
         $daftar = Pemesanan::query()
-            ->where('pengguna_id', $request->user()->id)
+            ->where('pengguna_id', $request->user()->getKey())
             ->with(['fasilitas', 'pembayaran'])
             ->when($status, fn ($query) => $query->where('status', $status))
             ->latest()
@@ -32,7 +32,7 @@ class PemesananSayaController extends Controller
             ->withQueryString();
 
         $jumlahPerStatus = Pemesanan::query()
-            ->where('pengguna_id', $request->user()->id)
+            ->where('pengguna_id', $request->user()->getKey())
             ->selectRaw('status, count(*) as jumlah')
             ->groupBy('status')
             ->pluck('jumlah', 'status');
@@ -104,7 +104,7 @@ class PemesananSayaController extends Controller
         PemesananService $pemesananService,
     ): RedirectResponse {
         Gate::authorize('konfirmasiAlternatif', $pemesanan);
-        abort_unless($alternatif->pemesanan_id === $pemesanan->id, 404);
+        abort_unless($alternatif->pemesanan_id === $pemesanan->getKey(), 404);
 
         $pemesananService->terimaAlternatif($pemesanan, $alternatif, auth()->user());
 

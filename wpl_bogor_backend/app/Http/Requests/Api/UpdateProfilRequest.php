@@ -29,7 +29,7 @@ class UpdateProfilRequest extends FormRequest
                 'string',
                 'email',
                 'max:150',
-                Rule::unique('users', 'email')->ignore($this->user()?->getKey()),
+                Rule::unique('users', 'email')->ignore($this->user()?->getKey(), 'id_user'),
             ],
             /** Nomor telepon pengunjung (opsional). */
             'nomor_telepon' => ['nullable', 'string', 'max:20'],

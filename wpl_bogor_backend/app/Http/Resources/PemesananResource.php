@@ -17,7 +17,7 @@ class PemesananResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
+            'id' => $this->getKey(),
             'kode_pemesanan' => $this->kode_pemesanan,
             'nama_kelompok' => $this->nama_kelompok,
             'jenis_kelompok' => $this->jenis_kelompok,
