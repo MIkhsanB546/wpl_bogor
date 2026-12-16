@@ -1,13 +1,14 @@
 @startuml
 !include _style.iuml
 autonumber
+hide footbox
 title Sequence — Ganti Kata Sandi
 
 actor "Pengunjung" as P
-participant "Halaman Akun" as UI <<boundary>>
-participant "AkunController" as C <<control>>
-participant "AkunService" as S <<control>>
-participant "User" as U <<entity>>
+participant "Halaman Akun" as UI
+participant "AkunController" as C
+participant "AkunService" as S
+participant "User" as U
 
 P -> UI : isi kata sandi saat ini, baru, dan konfirmasi
 UI -> C : PUT /akun/kata-sandi

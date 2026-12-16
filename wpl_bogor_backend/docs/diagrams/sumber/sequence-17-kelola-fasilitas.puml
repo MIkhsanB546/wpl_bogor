@@ -1,12 +1,13 @@
 @startuml
 !include _style.iuml
 autonumber
+hide footbox
 title Sequence — Kelola Fasilitas
 
 actor "Admin" as A
-participant "Halaman Fasilitas" as UI <<boundary>>
-participant "FasilitasController" as C <<control>>
-participant "Fasilitas" as F <<entity>>
+participant "Halaman Fasilitas" as UI
+participant "FasilitasController" as C
+participant "Fasilitas" as F
 
 A -> UI : pilih aksi pengelolaan
 activate UI

@@ -1,14 +1,15 @@
 @startuml
 !include _style.iuml
 autonumber
+hide footbox
 title Sequence — Hapus Akun Pengunjung
 
 actor "Pengunjung" as P
-participant "Halaman Akun" as UI <<boundary>>
-participant "AkunController" as C <<control>>
-participant "AkunService" as S <<control>>
-participant "Pemesanan" as PM <<entity>>
-participant "User" as U <<entity>>
+participant "Halaman Akun" as UI
+participant "AkunController" as C
+participant "AkunService" as S
+participant "Pemesanan" as PM
+participant "User" as U
 
 P -> UI : centang persetujuan dan isi kata sandi
 UI -> C : DELETE /akun

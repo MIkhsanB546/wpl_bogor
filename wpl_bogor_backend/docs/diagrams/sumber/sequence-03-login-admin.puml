@@ -1,12 +1,13 @@
 @startuml
 !include _style.iuml
 autonumber
+hide footbox
 title Sequence — Login Admin
 
 actor "Admin" as A
-participant "Halaman Login Admin" as UI <<boundary>>
-participant "AuthController" as C <<control>>
-participant "User" as U <<entity>>
+participant "Halaman Login Admin" as UI
+participant "AuthController" as C
+participant "User" as U
 
 A -> UI : isi email dan kata sandi
 UI -> C : POST /admin/login

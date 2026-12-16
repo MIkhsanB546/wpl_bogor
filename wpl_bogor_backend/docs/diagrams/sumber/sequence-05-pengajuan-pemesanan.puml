@@ -1,18 +1,19 @@
 @startuml
 !include _style.iuml
 autonumber
+hide footbox
 title Sequence — Pengajuan Pemesanan Kunjungan
 
 actor "Pengunjung" as P
-participant "Halaman Pemesanan" as UI <<boundary>>
-participant "PemesananSayaController" as C <<control>>
-participant "PemesananService" as S <<control>>
-participant "Pemesanan" as PM <<entity>>
-participant "PemesananFasilitas" as PF <<entity>>
-participant "Fasilitas" as F <<entity>>
-participant "TarifFasilitas" as T <<entity>>
-participant "PengaturanSistem" as PS <<entity>>
-participant "RiwayatPemesanan" as R <<entity>>
+participant "Halaman Pemesanan" as UI
+participant "PemesananSayaController" as C
+participant "PemesananService" as S
+participant "Pemesanan" as PM
+participant "PemesananFasilitas" as PF
+participant "Fasilitas" as F
+participant "TarifFasilitas" as T
+participant "PengaturanSistem" as PS
+participant "RiwayatPemesanan" as R
 
 P -> UI : pilih fasilitas dan isi data kunjungan
 UI -> C : POST /pemesanan

@@ -121,8 +121,8 @@ Perbaikan:
 
 Temuan:
 
-- Diagram lama memakai participant `database "Database"`, bukan entity domain.
-- Tidak ada stereotype BCE (`«boundary»`, `«control»`, `«entity»`).
+- Diagram lama memakai participant `database "Database"`, bukan entity domain,
+  dan peran boundary/control/entity tidak konsisten.
 - Beberapa skenario digabung dalam satu diagram (login admin dan logout,
   pengelolaan akun, pengelolaan fasilitas dan tarif).
 - Skenario API, ubah profil, ganti kata sandi, hapus akun, ekspor laporan, dan
@@ -131,15 +131,19 @@ Temuan:
 Perbaikan:
 
 - Sequence ditulis ulang menjadi 23 diagram, satu skenario utama per diagram.
-- Setiap diagram memakai minimal satu `«boundary»`, satu `«control»`, dan satu
-  `«entity»`; participant `Database` dihapus.
+- Peran BCE ditulis secara tradisional: nama participant halaman/endpoint,
+  controller/service, dan model domain tanpa label `«boundary»`, `«control»`,
+  atau `«entity»`; participant `Database` dihapus.
+- Footbox participant di bawah diagram disembunyikan (`hide footbox`) sehingga
+  simbol aktor dan objek hanya tampil sekali di bagian atas.
 - Entity yang dipakai adalah model yang benar-benar ada: `User`, `Pemesanan`,
   `PemesananFasilitas`, `Fasilitas`, `TarifFasilitas`, `PengaturanSistem`,
   `Pembayaran`, `RiwayatPemesanan`, dan `AlternatifJadwal`.
 - Pesan balasan memakai garis putus-putus. `alt` dipakai untuk cabang validasi
   dan keputusan, `opt` untuk langkah opsional, dan `loop` untuk perulangan.
-- Skenario otomatis memakai `«boundary»` Penjadwal/Scheduler, `«control»`
-  PemesananService, dan entity Pemesanan/RiwayatPemesanan.
+- Skenario otomatis memakai participant Penjadwal/Scheduler sebagai boundary,
+  PemesananService sebagai control, serta Pemesanan/RiwayatPemesanan sebagai
+  entity.
 - Logout menyertakan entity `User` karena `Auth::logout()` mengakhiri token
   ingat pengguna, bukan hanya sesi. Urutan pesan mengikuti kode:
   `Auth::logout()` lebih dulu, lalu token ingat pengguna diputus, kemudian sesi
@@ -201,7 +205,8 @@ Perbaikan:
   - pembatalan menolak alternatif yang masih terbuka;
   - hapus akun diblokir bila masih ada pemesanan aktif.
 - Entity pada sequence sama dengan class pada class diagram; boundary adalah
-  halaman/endpoint, control adalah controller/service nyata.
+  halaman/endpoint, control adalah controller/service nyata. Peran tersebut
+  tidak diberi label stereotype pada diagram.
 
 ## Perubahan struktur berkas
 

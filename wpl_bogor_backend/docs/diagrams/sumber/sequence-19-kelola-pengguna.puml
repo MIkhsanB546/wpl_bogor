@@ -1,12 +1,13 @@
 @startuml
 !include _style.iuml
 autonumber
+hide footbox
 title Sequence — Kelola Pengguna (Super Admin)
 
 actor "Super Admin" as A
-participant "Halaman Pengguna" as UI <<boundary>>
-participant "PenggunaController" as C <<control>>
-participant "User" as U <<entity>>
+participant "Halaman Pengguna" as UI
+participant "PenggunaController" as C
+participant "User" as U
 
 A -> UI : pilih aksi pengelolaan
 activate UI

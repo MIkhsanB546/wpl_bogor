@@ -1,12 +1,13 @@
 @startuml
 !include _style.iuml
 autonumber
+hide footbox
 title Sequence — Kelola Pengaturan Sistem
 
 actor "Admin" as A
-participant "Halaman Pengaturan" as UI <<boundary>>
-participant "PengaturanController" as C <<control>>
-participant "PengaturanSistem" as PS <<entity>>
+participant "Halaman Pengaturan" as UI
+participant "PengaturanController" as C
+participant "PengaturanSistem" as PS
 
 A -> UI : buka halaman pengaturan
 UI -> C : GET /admin/pengaturan

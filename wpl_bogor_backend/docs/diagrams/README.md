@@ -90,11 +90,14 @@ lane `Sistem`, sehingga setiap aksi tetap terbaca sebagai satu alur.
 
 ### Sequence diagram
 
-Seluruh sequence diagram memakai batasan BCE: `«boundary»` untuk halaman atau
-titik masuk, `«control»` untuk controller/service, dan `«entity»` untuk model
-domain. Tidak ada participant `Database`; akses data dinyatakan melalui entity.
-Pesan balasan memakai garis putus-putus, dan `alt`/`opt`/`loop` dipakai untuk
-cabang validasi, keputusan, serta perulangan.
+Seluruh sequence diagram memakai penamaan BCE tradisional: halaman atau titik
+masuk (boundary), controller/service (control), dan model domain (entity)
+ditulis sebagai nama participant biasa tanpa label `«boundary»`, `«control»`,
+atau `«entity»`. Tidak ada participant `Database`; akses data dinyatakan
+melalui entity. Footbox di bawah diagram disembunyikan dengan `hide footbox`
+agar simbol aktor dan objek hanya tampil sekali di bagian atas. Pesan balasan
+memakai garis putus-putus, dan `alt`/`opt`/`loop` dipakai untuk cabang
+validasi, keputusan, serta perulangan.
 
 | Berkas | Skenario |
 | --- | --- |
@@ -184,8 +187,9 @@ tidak terpotong pada batas bawaan 4096 piksel.
 - Activity diagram memakai swimlane aktor dan `Sistem`; hanya pihak yang
   terlibat yang dibuatkan lane. Satu berkas = satu proses, dengan satu initial
   node dan satu final node, serta decision/merge yang eksplisit.
-- Sequence diagram memakai stereotype BCE dan tidak memakai participant
-  `Database`. Entity yang dipakai adalah model domain yang benar-benar ada.
+- Sequence diagram memakai penamaan BCE tradisional tanpa stereotype dan tanpa
+  participant `Database`. Entity yang dipakai adalah model domain yang
+  benar-benar ada, dan footbox participant di bawah diagram disembunyikan.
 - Class diagram memakai garis ortogonal, tiga kompartemen, visibility, dan
   multiplicity. Relasi konseptual (asosiasi, komposisi, dependensi) tidak
   menyalin mentah ERD.

@@ -1,12 +1,13 @@
 @startuml
 !include _style.iuml
 autonumber
+hide footbox
 title Sequence — Login Pengunjung
 
 actor "Pengunjung" as P
-participant "Halaman Masuk" as UI <<boundary>>
-participant "AuthController" as C <<control>>
-participant "User" as U <<entity>>
+participant "Halaman Masuk" as UI
+participant "AuthController" as C
+participant "User" as U
 
 P -> UI : isi email dan kata sandi
 UI -> C : POST /masuk

@@ -1,14 +1,15 @@
 @startuml
 !include _style.iuml
 autonumber
+hide footbox
 title Sequence — Ekspor Laporan Excel
 
 actor "Admin" as A
-participant "Halaman Laporan" as UI <<boundary>>
-participant "LaporanController" as C <<control>>
-participant "PemesananService" as S <<control>>
-participant "LaporanPemesananExport" as E <<control>>
-participant "Pemesanan" as PM <<entity>>
+participant "Halaman Laporan" as UI
+participant "LaporanController" as C
+participant "PemesananService" as S
+participant "LaporanPemesananExport" as E
+participant "Pemesanan" as PM
 
 A -> UI : klik ekspor Excel
 UI -> C : GET /admin/laporan/excel

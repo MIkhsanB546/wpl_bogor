@@ -1,12 +1,13 @@
 @startuml
 !include _style.iuml
 autonumber
+hide footbox
 title Sequence — Ubah Profil Pengunjung
 
 actor "Pengunjung" as P
-participant "Halaman Akun" as UI <<boundary>>
-participant "AkunController" as C <<control>>
-participant "User" as U <<entity>>
+participant "Halaman Akun" as UI
+participant "AkunController" as C
+participant "User" as U
 
 P -> UI : ubah nama, email, dan nomor telepon
 UI -> C : PUT /akun

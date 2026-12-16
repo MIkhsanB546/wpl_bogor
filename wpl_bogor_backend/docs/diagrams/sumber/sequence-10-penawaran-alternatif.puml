@@ -1,15 +1,16 @@
 @startuml
 !include _style.iuml
 autonumber
+hide footbox
 title Sequence — Penawaran Alternatif Jadwal
 
 actor "Admin" as A
-participant "Halaman Detail Pemesanan Admin" as UI <<boundary>>
-participant "PemesananController" as C <<control>>
-participant "PemesananService" as S <<control>>
-participant "Pemesanan" as PM <<entity>>
-participant "AlternatifJadwal" as AJ <<entity>>
-participant "RiwayatPemesanan" as R <<entity>>
+participant "Halaman Detail Pemesanan Admin" as UI
+participant "PemesananController" as C
+participant "PemesananService" as S
+participant "Pemesanan" as PM
+participant "AlternatifJadwal" as AJ
+participant "RiwayatPemesanan" as R
 
 A -> UI : isi satu atau lebih tanggal alternatif
 UI -> C : POST /admin/pemesanan/{id}/alternatif

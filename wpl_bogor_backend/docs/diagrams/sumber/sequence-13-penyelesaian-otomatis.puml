@@ -1,12 +1,13 @@
 @startuml
 !include _style.iuml
 autonumber
+hide footbox
 title Sequence — Penyelesaian Pemesanan Otomatis
 
-participant "Penjadwal (Scheduler)" as CL <<boundary>>
-participant "PemesananService" as S <<control>>
-participant "Pemesanan" as PM <<entity>>
-participant "RiwayatPemesanan" as R <<entity>>
+participant "Penjadwal (Scheduler)" as CL
+participant "PemesananService" as S
+participant "Pemesanan" as PM
+participant "RiwayatPemesanan" as R
 
 CL -> S : selesaikanOtomatis()
 activate S

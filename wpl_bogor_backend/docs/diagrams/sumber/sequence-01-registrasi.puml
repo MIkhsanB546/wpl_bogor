@@ -1,12 +1,13 @@
 @startuml
 !include _style.iuml
 autonumber
+hide footbox
 title Sequence — Registrasi Akun Pengunjung (Web)
 
 actor "Pengunjung" as P
-participant "Halaman Daftar" as UI <<boundary>>
-participant "AuthController" as C <<control>>
-participant "User" as U <<entity>>
+participant "Halaman Daftar" as UI
+participant "AuthController" as C
+participant "User" as U
 
 P -> UI : isi nama, email, telepon, dan kata sandi
 UI -> C : POST /daftar

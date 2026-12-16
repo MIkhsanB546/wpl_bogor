@@ -1,15 +1,16 @@
 @startuml
 !include _style.iuml
 autonumber
+hide footbox
 title Sequence — Konfirmasi Alternatif Jadwal
 
 actor "Pengunjung" as P
-participant "Halaman Detail Pemesanan" as UI <<boundary>>
-participant "PemesananSayaController" as C <<control>>
-participant "PemesananService" as S <<control>>
-participant "Pemesanan" as PM <<entity>>
-participant "AlternatifJadwal" as A <<entity>>
-participant "RiwayatPemesanan" as R <<entity>>
+participant "Halaman Detail Pemesanan" as UI
+participant "PemesananSayaController" as C
+participant "PemesananService" as S
+participant "Pemesanan" as PM
+participant "AlternatifJadwal" as A
+participant "RiwayatPemesanan" as R
 
 P -> UI : pilih terima atau tolak alternatif
 activate UI

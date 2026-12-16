@@ -1,15 +1,16 @@
 @startuml
 !include _style.iuml
 autonumber
+hide footbox
 title Sequence — Pencatatan Pembayaran
 
 actor "Admin" as A
-participant "Halaman Detail Pemesanan Admin" as UI <<boundary>>
-participant "PemesananController" as C <<control>>
-participant "PemesananService" as S <<control>>
-participant "Pemesanan" as PM <<entity>>
-participant "Pembayaran" as PB <<entity>>
-participant "RiwayatPemesanan" as R <<entity>>
+participant "Halaman Detail Pemesanan Admin" as UI
+participant "PemesananController" as C
+participant "PemesananService" as S
+participant "Pemesanan" as PM
+participant "Pembayaran" as PB
+participant "RiwayatPemesanan" as R
 
 A -> UI : klik catat pembayaran dan isi catatan
 UI -> C : POST /admin/pemesanan/{id}/pembayaran
