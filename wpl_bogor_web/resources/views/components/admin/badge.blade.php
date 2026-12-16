@@ -11,6 +11,7 @@
     };
 @endphp
 
-<span {{ $attributes->merge(['class' => "inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset {$kelas}"]) }}>
+<span
+    {{ $attributes->merge(['class' => "inline-flex items-center rounded-full px-2.5 py-1 text-center text-xs font-medium ring-1 ring-inset {$kelas}"]) }}>
     {{ $slot }}
 </span>
