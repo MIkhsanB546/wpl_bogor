@@ -19,19 +19,24 @@ class FasilitasSeeder extends Seeder
                 'urutan' => 1,
             ],
             [
+                'nama' => 'Auditorium',
+                'deskripsi' => 'Ruang pertemuan dan acara yang dilengkapi dengan sistem audio visual.',
+                'urutan' => 2,
+            ],
+            [
                 'nama' => 'Ruang Baca',
                 'deskripsi' => 'Ruang baca untuk kelompok yang ingin menikmati koleksi perpustakaan.',
-                'urutan' => 2,
+                'urutan' => 3,
             ],
             [
                 'nama' => 'Ruang Anak',
                 'deskripsi' => 'Ruang bermain dan belajar yang ramah untuk anak-anak.',
-                'urutan' => 3,
+                'urutan' => 4,
             ],
             [
                 'nama' => 'Area Multimedia',
                 'deskripsi' => 'Area untuk menonton dan mendengarkan koleksi multimedia.',
-                'urutan' => 4,
+                'urutan' => 5,
             ],
         ];
 
