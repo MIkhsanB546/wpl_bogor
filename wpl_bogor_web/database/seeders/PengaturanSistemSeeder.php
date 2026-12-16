@@ -15,12 +15,12 @@ class PengaturanSistemSeeder extends Seeder
         $daftar = [
             [
                 'kunci' => PengaturanSistem::KONTAK_WHATSAPP,
-                'nilai' => '6281234567890',
+                'nilai' => '0895320966119',
                 'keterangan' => 'Nomor WhatsApp resmi WPL Bogor. Ganti dengan nomor yang aktif.',
             ],
             [
                 'kunci' => PengaturanSistem::KONTAK_EMAIL,
-                'nilai' => 'info@example.com',
+                'nilai' => 'diskarpus@kotabogor.go.id',
                 'keterangan' => 'Alamat email resmi WPL Bogor.',
             ],
             [
@@ -30,7 +30,7 @@ class PengaturanSistemSeeder extends Seeder
             ],
             [
                 'kunci' => PengaturanSistem::HARGA_SNACK,
-                'nilai' => (string) (int) config('pemesanan.harga_snack', 5000),
+                'nilai' => (string) (int) config('pemesanan.harga_snack', 0),
                 'keterangan' => 'Harga snack per porsi untuk pengajuan baru.',
             ],
         ];
