@@ -11,11 +11,9 @@ class AuthResult {
 }
 
 class AuthRepository {
-  AuthRepository({
-    required ApiClient client,
-    required TokenStorage storage,
-  })  : _client = client,
-        _storage = storage;
+  AuthRepository({required ApiClient client, required TokenStorage storage})
+    : _client = client,
+      _storage = storage;
 
   final ApiClient _client;
   final TokenStorage _storage;
@@ -26,10 +24,7 @@ class AuthRepository {
   }) async {
     final response = await _client.post(
       '/auth/login',
-      data: <String, dynamic>{
-        'email': email,
-        'password': password,
-      },
+      data: <String, dynamic>{'email': email, 'password': password},
     );
 
     return _simpanSesi(response);
@@ -78,17 +73,47 @@ class AuthRepository {
 
   Future<User> updateProfile({
     required String nama,
+    required String email,
     String? nomorTelepon,
+    String? currentPassword,
   }) async {
-    final response = await _client.put(
-      '/profil',
-      data: <String, dynamic>{
-        'nama': nama,
-        'nomor_telepon': nomorTelepon,
-      },
-    );
+    final data = <String, dynamic>{
+      'nama': nama,
+      'email': email,
+      'nomor_telepon': nomorTelepon,
+    };
+
+    if (currentPassword != null && currentPassword.isNotEmpty) {
+      data['current_password'] = currentPassword;
+    }
+
+    final response = await _client.put('/profil', data: data);
 
     return User.fromJson(_bacaData(response));
+  }
+
+  Future<void> changePassword({
+    required String currentPassword,
+    required String password,
+    required String passwordConfirmation,
+  }) async {
+    await _client.put(
+      '/profil/kata-sandi',
+      data: <String, dynamic>{
+        'current_password': currentPassword,
+        'password': password,
+        'password_confirmation': passwordConfirmation,
+      },
+    );
+  }
+
+  Future<void> deleteAccount(String password) async {
+    await _client.delete(
+      '/profil',
+      data: <String, dynamic>{'password': password},
+    );
+
+    await _storage.clear();
   }
 
   Future<void> logout() async {
@@ -104,7 +129,9 @@ class AuthRepository {
   Future<AuthResult> _simpanSesi(Map<String, dynamic> response) async {
     final data = _bacaData(response);
     final token = data['token']?.toString() ?? '';
-    final user = User.fromJson((data['user'] as Map?)?.cast<String, dynamic>() ?? <String, dynamic>{});
+    final user = User.fromJson(
+      (data['user'] as Map?)?.cast<String, dynamic>() ?? <String, dynamic>{},
+    );
 
     await _storage.write(token);
 

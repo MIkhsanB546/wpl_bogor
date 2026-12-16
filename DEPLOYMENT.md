@@ -224,7 +224,7 @@ Aplikasi Android:
 - [ ] Detail pemesanan menampilkan alternatif, rincian biaya snack, pembayaran, dan riwayat
 - [ ] Terima/tolak alternatif jadwal
 - [ ] Pembatalan sebelum disetujui
-- [ ] Ubah profil dan logout
+- [ ] Ubah profil (termasuk email), ganti kata sandi, hapus akun, dan logout
 - [ ] Tautan WhatsApp/email/Instagram membuka aplikasi yang sesuai
 - [ ] APK release terpasang dan terhubung ke API HTTPS
 

@@ -102,5 +102,6 @@ flutter test
   Build release menolak koneksi HTTP biasa; gunakan HTTPS untuk produksi.
 - URL API ditanam saat build melalui `--dart-define=API_BASE_URL=...`.
 - Harga snack dibaca dari API `/api/v1/pengaturan/kontak` dan disimpan sebagai snapshot saat pemesanan dibuat.
-- Fitur ganti kata sandi dan hapus akun tersedia melalui API dan situs web pengunjung, belum tersedia di aplikasi mobile.
+- Profil pengunjung dapat mengubah nama, email, dan nomor telepon. Perubahan email memerlukan kata sandi saat ini.
+- Ganti kata sandi dan hapus akun tersedia di menu Profil aplikasi mobile dan situs web pengunjung.
 - Panduan deploy lengkap ada di `../DEPLOYMENT.md`.

@@ -7,17 +7,17 @@ import 'api_exception.dart';
 
 class ApiClient {
   ApiClient(this._tokenStorage)
-      : _dio = Dio(
-          BaseOptions(
-            baseUrl: AppConfig.apiBaseUrl,
-            connectTimeout: const Duration(seconds: 20),
-            receiveTimeout: const Duration(seconds: 20),
-            headers: const <String, dynamic>{
-              'Accept': 'application/json',
-              'Content-Type': 'application/json',
-            },
-          ),
-        ) {
+    : _dio = Dio(
+        BaseOptions(
+          baseUrl: AppConfig.apiBaseUrl,
+          connectTimeout: const Duration(seconds: 20),
+          receiveTimeout: const Duration(seconds: 20),
+          headers: const <String, dynamic>{
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+          },
+        ),
+      ) {
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {
@@ -59,10 +59,7 @@ class ApiClient {
     }
   }
 
-  Future<Map<String, dynamic>> post(
-    String path, {
-    Object? data,
-  }) async {
+  Future<Map<String, dynamic>> post(String path, {Object? data}) async {
     try {
       final response = await _dio.post<dynamic>(path, data: data);
 
@@ -72,12 +69,19 @@ class ApiClient {
     }
   }
 
-  Future<Map<String, dynamic>> put(
-    String path, {
-    Object? data,
-  }) async {
+  Future<Map<String, dynamic>> put(String path, {Object? data}) async {
     try {
       final response = await _dio.put<dynamic>(path, data: data);
+
+      return _asMap(response.data);
+    } on DioException catch (error) {
+      throw ApiException.fromDio(error);
+    }
+  }
+
+  Future<Map<String, dynamic>> delete(String path, {Object? data}) async {
+    try {
+      final response = await _dio.delete<dynamic>(path, data: data);
 
       return _asMap(response.data);
     } on DioException catch (error) {

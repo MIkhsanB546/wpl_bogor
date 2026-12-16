@@ -35,13 +35,8 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
-  Future<bool> login({
-    required String email,
-    required String password,
-  }) async {
-    return _jalankan(
-      () => _repository.login(email: email, password: password),
-    );
+  Future<bool> login({required String email, required String password}) async {
+    return _jalankan(() => _repository.login(email: email, password: password));
   }
 
   Future<bool> register({
@@ -64,7 +59,9 @@ class AuthProvider extends ChangeNotifier {
 
   Future<bool> updateProfile({
     required String nama,
+    required String email,
     String? nomorTelepon,
+    String? currentPassword,
   }) async {
     _isLoading = true;
     _errorMessage = null;
@@ -73,8 +70,57 @@ class AuthProvider extends ChangeNotifier {
     try {
       _user = await _repository.updateProfile(
         nama: nama,
+        email: email,
         nomorTelepon: nomorTelepon,
+        currentPassword: currentPassword,
       );
+
+      return true;
+    } on ApiException catch (error) {
+      _errorMessage = error.firstError ?? error.message;
+
+      return false;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<bool> changePassword({
+    required String currentPassword,
+    required String password,
+    required String passwordConfirmation,
+  }) async {
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      await _repository.changePassword(
+        currentPassword: currentPassword,
+        password: password,
+        passwordConfirmation: passwordConfirmation,
+      );
+
+      return true;
+    } on ApiException catch (error) {
+      _errorMessage = error.firstError ?? error.message;
+
+      return false;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<bool> deleteAccount(String password) async {
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      await _repository.deleteAccount(password);
+      _user = null;
 
       return true;
     } on ApiException catch (error) {
