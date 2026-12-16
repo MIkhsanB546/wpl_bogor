@@ -10,7 +10,10 @@ use App\Http\Requests\Admin\SelesaikanPemesananRequest;
 use App\Http\Requests\Admin\SetujuiPemesananRequest;
 use App\Http\Requests\Admin\TawarkanAlternatifRequest;
 use App\Http\Requests\Admin\TolakPemesananRequest;
+use App\Http\Requests\Admin\UbahPemesananRequest;
+use App\Models\Fasilitas;
 use App\Models\Pemesanan;
+use App\Models\PengaturanSistem;
 use App\Services\PemesananService;
 use App\Support\PemesananSorter;
 use Illuminate\Http\RedirectResponse;
@@ -82,6 +85,45 @@ class PemesananController extends Controller
         ]);
 
         return view('admin.pemesanan.show', compact('pemesanan'));
+    }
+
+    public function edit(Pemesanan $pemesanan): View
+    {
+        Gate::authorize('ubah', $pemesanan);
+
+        $pemesanan->load('fasilitas');
+
+        $idFasilitasTerpilih = $pemesanan->fasilitas->pluck('fasilitas_id')->filter()->all();
+
+        $fasilitas = Fasilitas::query()
+            ->where(function ($query) use ($idFasilitasTerpilih) {
+                $query->where('aktif', true);
+
+                if ($idFasilitasTerpilih !== []) {
+                    $query->orWhereIn('id_fasilitas', $idFasilitasTerpilih);
+                }
+            })
+            ->with(['tarifAktif' => fn ($query) => $query->orderBy('urutan')])
+            ->orderBy('urutan')
+            ->get();
+
+        return view('admin.pemesanan.edit', [
+            'pemesanan' => $pemesanan,
+            'fasilitas' => $fasilitas,
+            'hargaSnack' => $pemesanan->harga_snack ?? PengaturanSistem::hargaSnack(),
+        ]);
+    }
+
+    public function update(
+        UbahPemesananRequest $request,
+        Pemesanan $pemesanan,
+        PemesananService $service,
+    ): RedirectResponse {
+        $service->ubah($pemesanan, $request->user(), $request->validated());
+
+        return redirect()
+            ->route('admin.pemesanan.show', $pemesanan)
+            ->with('status', 'Pemesanan '.$pemesanan->kode_pemesanan.' berhasil diperbarui.');
     }
 
     public function tawarkanAlternatif(

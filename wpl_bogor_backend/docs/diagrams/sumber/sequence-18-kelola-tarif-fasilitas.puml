@@ -14,7 +14,7 @@ A -> UI : pilih aksi tarif pada fasilitas
 activate UI
 
 alt Tambah tarif
-  UI -> C : POST /admin/fasilitas/{fasilitas}/tarif
+  UI -> C : POST /backend/fasilitas/{fasilitas}/tarif
   activate C
   C -> C : validasi input
   C -> F : tarif()->create(data)
@@ -24,7 +24,7 @@ alt Tambah tarif
   C --> UI : redirect dengan pesan berhasil
   deactivate C
 else Ubah tarif
-  UI -> C : PUT /admin/fasilitas/{fasilitas}/tarif/{tarif}
+  UI -> C : PUT /backend/fasilitas/{fasilitas}/tarif/{tarif}
   activate C
   C -> C : pastikan tarif milik fasilitas
   C -> C : validasi input
@@ -35,7 +35,7 @@ else Ubah tarif
   C --> UI : redirect dengan pesan berhasil
   deactivate C
 else Hapus tarif
-  UI -> C : DELETE /admin/fasilitas/{fasilitas}/tarif/{tarif}
+  UI -> C : DELETE /backend/fasilitas/{fasilitas}/tarif/{tarif}
   activate C
   C -> C : pastikan tarif milik fasilitas
   C -> T : delete()

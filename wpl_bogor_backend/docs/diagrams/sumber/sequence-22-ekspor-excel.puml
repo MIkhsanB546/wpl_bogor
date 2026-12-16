@@ -12,7 +12,7 @@ participant "LaporanPemesananExport" as E
 participant "Pemesanan" as PM
 
 A -> UI : klik ekspor Excel
-UI -> C : GET /admin/laporan/excel
+UI -> C : GET /backend/laporan/excel
 activate C
 C -> S : selesaikanOtomatis()
 activate S

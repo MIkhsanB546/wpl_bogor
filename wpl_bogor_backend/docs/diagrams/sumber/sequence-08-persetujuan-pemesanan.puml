@@ -12,7 +12,7 @@ participant "Pemesanan" as PM
 participant "RiwayatPemesanan" as R
 
 A -> UI : klik setujui dan isi catatan
-UI -> C : POST /admin/pemesanan/{id}/setujui
+UI -> C : POST /backend/pemesanan/{id}/setujui
 activate C
 C -> C : otorisasi policy setujui
 

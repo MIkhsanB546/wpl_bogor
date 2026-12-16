@@ -11,7 +11,7 @@ participant "PemesananService" as S
 participant "Pemesanan" as PM
 
 A -> UI : buka laporan dengan filter
-UI -> C : GET /admin/laporan
+UI -> C : GET /backend/laporan
 activate C
 C -> S : selesaikanOtomatis()
 activate S

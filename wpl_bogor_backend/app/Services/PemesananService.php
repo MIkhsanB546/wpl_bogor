@@ -88,6 +88,111 @@ class PemesananService
         });
     }
 
+    /**
+     * Perbarui data pemesanan oleh admin tanpa mengubah status pemesanan.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    public function ubah(Pemesanan $pemesanan, User $admin, array $data): Pemesanan
+    {
+        return DB::transaction(function () use ($pemesanan, $admin, $data) {
+            $pemesanan = $this->kunciPemesanan($pemesanan);
+
+            if (! $pemesanan->status?->bisaDiubah()) {
+                throw ValidationException::withMessages([
+                    'status' => 'Pemesanan ini tidak dapat diubah pada status saat ini.',
+                ]);
+            }
+
+            if ($pemesanan->pembayaran !== null) {
+                throw ValidationException::withMessages([
+                    'status_pembayaran' => 'Pemesanan yang sudah memiliki pembayaran tidak dapat diubah.',
+                ]);
+            }
+
+            $jumlahPeserta = (int) $data['jumlah_anak'] + (int) $data['jumlah_dewasa'];
+
+            if ($jumlahPeserta < 1) {
+                throw ValidationException::withMessages([
+                    'jumlah_peserta' => 'Jumlah peserta minimal 1 orang.',
+                ]);
+            }
+
+            $fasilitasLama = $pemesanan->fasilitas()->get()->keyBy('fasilitas_id');
+            $idFasilitasLama = $fasilitasLama->keys()->reject(fn ($id) => $id === null)->all();
+            $fasilitasTerpilih = $this->validasiFasilitas($data['fasilitas'], $idFasilitasLama);
+
+            $hargaSnack = $pemesanan->harga_snack ?? PengaturanSistem::hargaSnack();
+            $jumlahSnack = (int) ($data['jumlah_snack'] ?? $data['jumlah_anak']);
+            $subtotalSnack = $jumlahSnack * $hargaSnack;
+
+            $statusLama = $pemesanan->status;
+            $tanggalLama = $pemesanan->tanggal_kunjungan?->toDateString();
+
+            $pemesanan->fill([
+                'nama_kelompok' => $data['nama_kelompok'],
+                'jenis_kelompok' => $data['jenis_kelompok'],
+                'tanggal_kunjungan' => $data['tanggal_kunjungan'],
+                'jumlah_anak' => $data['jumlah_anak'],
+                'jumlah_dewasa' => $data['jumlah_dewasa'],
+                'jumlah_peserta' => $jumlahPeserta,
+                'jumlah_snack' => $jumlahSnack,
+                'harga_snack' => $hargaSnack,
+                'subtotal_snack' => $subtotalSnack,
+                'catatan' => $data['catatan'] ?? null,
+            ]);
+
+            $pemesanan->fasilitas()->delete();
+
+            $totalHarga = $subtotalSnack;
+
+            foreach ($fasilitasTerpilih as $item) {
+                $hargaSatuan = $item['tarif']?->harga ?? 0;
+                $barisLama = $fasilitasLama->get($item['fasilitas']->getKey());
+
+                if (
+                    $barisLama !== null
+                    && (int) $barisLama->tarif_fasilitas_id === (int) $item['tarif']?->getKey()
+                ) {
+                    $hargaSatuan = (int) $barisLama->harga_satuan;
+                }
+
+                $subtotal = $hargaSatuan * $jumlahPeserta;
+                $totalHarga += $subtotal;
+
+                $pemesanan->fasilitas()->create([
+                    'fasilitas_id' => $item['fasilitas']->getKey(),
+                    'nama_fasilitas' => $item['fasilitas']->nama,
+                    'tarif_fasilitas_id' => $item['tarif']?->getKey(),
+                    'nama_tarif' => $item['tarif']?->nama,
+                    'harga_satuan' => $hargaSatuan,
+                    'subtotal' => $subtotal,
+                ]);
+            }
+
+            $pemesanan->total_harga = $totalHarga;
+            $pemesanan->save();
+
+            $catatanRiwayat = 'Data pemesanan diperbarui oleh admin.';
+
+            if (! empty($data['catatan_perubahan'])) {
+                $catatanRiwayat .= ' Catatan: '.$data['catatan_perubahan'];
+            }
+
+            $this->catatRiwayat(
+                $pemesanan,
+                $admin,
+                $statusLama,
+                $statusLama,
+                $catatanRiwayat,
+                $tanggalLama,
+                $pemesanan->tanggal_kunjungan?->toDateString(),
+            );
+
+            return $pemesanan->load(['fasilitas', 'riwayat.pengguna', 'alternatifJadwal', 'pembayaran']);
+        });
+    }
+
     public function batalkan(Pemesanan $pemesanan, User $pengguna, ?string $alasan = null): Pemesanan
     {
         return DB::transaction(function () use ($pemesanan, $pengguna, $alasan) {
@@ -522,16 +627,23 @@ class PemesananService
 
     /**
      * @param  array<int, array<string, mixed>>  $daftar
+     * @param  array<int, int|string>  $idFasilitasDiizinkan
      * @return array<int, array{fasilitas: Fasilitas, tarif: ?TarifFasilitas}>
      */
-    private function validasiFasilitas(array $daftar): array
+    private function validasiFasilitas(array $daftar, array $idFasilitasDiizinkan = []): array
     {
         $hasil = [];
         $idTerpakai = [];
 
         foreach ($daftar as $index => $item) {
             $fasilitas = Fasilitas::query()
-                ->where('aktif', true)
+                ->where(function ($query) use ($idFasilitasDiizinkan) {
+                    $query->where('aktif', true);
+
+                    if ($idFasilitasDiizinkan !== []) {
+                        $query->orWhereIn('id_fasilitas', $idFasilitasDiizinkan);
+                    }
+                })
                 ->find($item['fasilitas_id']);
 
             if (! $fasilitas) {

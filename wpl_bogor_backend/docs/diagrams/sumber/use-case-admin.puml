@@ -48,7 +48,7 @@ S --> UC16
 legend bottom
   **Catatan**
   * Tarif selalu terikat pada satu fasilitas
-    (route admin/fasilitas/{fasilitas}/tarif).
+    (route backend/fasilitas/{fasilitas}/tarif).
   * Mengelola pengguna hanya untuk Super Admin (middleware role:super_admin).
   * Command pemesanan:selesaikan-otomatis juga dipanggil saat daftar,
     detail, dan laporan pemesanan dibuka.

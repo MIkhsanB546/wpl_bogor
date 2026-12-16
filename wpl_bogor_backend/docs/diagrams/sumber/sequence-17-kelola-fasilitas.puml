@@ -13,7 +13,7 @@ A -> UI : pilih aksi pengelolaan
 activate UI
 
 alt Tambah fasilitas
-  UI -> C : POST /admin/fasilitas
+  UI -> C : POST /backend/fasilitas
   activate C
   C -> C : validasi input
   C -> F : create(nama, deskripsi, urutan, aktif)
@@ -24,7 +24,7 @@ alt Tambah fasilitas
   C --> UI : redirect dengan pesan berhasil
   deactivate C
 else Ubah fasilitas
-  UI -> C : PUT /admin/fasilitas/{id}
+  UI -> C : PUT /backend/fasilitas/{id}
   activate C
   C -> C : validasi input
   C -> F : update(data)
@@ -34,7 +34,7 @@ else Ubah fasilitas
   C --> UI : redirect dengan pesan berhasil
   deactivate C
 else Hapus fasilitas
-  UI -> C : DELETE /admin/fasilitas/{id}
+  UI -> C : DELETE /backend/fasilitas/{id}
   activate C
   C -> F : delete()
   activate F

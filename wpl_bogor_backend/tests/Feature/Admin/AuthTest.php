@@ -17,7 +17,7 @@ class AuthTest extends TestCase
             'password' => 'password123',
         ]);
 
-        $response = $this->post('/admin/login', [
+        $response = $this->post('/backend/login', [
             'email' => 'admin@example.com',
             'password' => 'password123',
         ]);
@@ -34,7 +34,7 @@ class AuthTest extends TestCase
             'password' => 'password123',
         ]);
 
-        $this->post('/admin/login', [
+        $this->post('/backend/login', [
             'email' => 'superadmin@example.com',
             'password' => 'password123',
         ])->assertRedirect(route('admin.dashboard'));
@@ -49,7 +49,7 @@ class AuthTest extends TestCase
             'password' => 'password123',
         ]);
 
-        $this->post('/admin/login', [
+        $this->post('/backend/login', [
             'email' => 'budi@example.com',
             'password' => 'password123',
         ])->assertSessionHasErrors('email');

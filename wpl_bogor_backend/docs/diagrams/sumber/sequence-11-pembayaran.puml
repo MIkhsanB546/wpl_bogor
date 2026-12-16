@@ -13,7 +13,7 @@ participant "Pembayaran" as PB
 participant "RiwayatPemesanan" as R
 
 A -> UI : klik catat pembayaran dan isi catatan
-UI -> C : POST /admin/pemesanan/{id}/pembayaran
+UI -> C : POST /backend/pemesanan/{id}/pembayaran
 activate C
 C -> C : otorisasi policy catatPembayaran
 C -> S : catatPembayaran(pemesanan, admin, catatan)

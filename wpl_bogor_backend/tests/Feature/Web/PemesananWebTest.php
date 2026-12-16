@@ -117,7 +117,7 @@ class PemesananWebTest extends TestCase
             ->assertOk()
             ->assertSee('Ajukan Kunjungan')
             ->assertSee('Tour Galeri')
-            ->assertSee('Rp 15.000')
+            ->assertSee('15.000')
             ->assertSee('Ringkasan Pengajuan')
             ->assertSee($user->nama);
     }

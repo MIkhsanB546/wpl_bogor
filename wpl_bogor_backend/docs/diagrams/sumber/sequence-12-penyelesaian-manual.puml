@@ -12,7 +12,7 @@ participant "Pemesanan" as PM
 participant "RiwayatPemesanan" as R
 
 A -> UI : klik selesaikan dan isi catatan
-UI -> C : POST /admin/pemesanan/{id}/selesai
+UI -> C : POST /backend/pemesanan/{id}/selesai
 activate C
 C -> C : otorisasi policy selesaikan
 C -> S : selesaikan(pemesanan, admin, catatan)

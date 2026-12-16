@@ -37,6 +37,12 @@
         </a>
 
         <div class="flex flex-wrap items-center gap-2">
+            @if (\Illuminate\Support\Facades\Gate::allows('ubah', $pemesanan))
+                <a href="{{ route('admin.pemesanan.edit', $pemesanan) }}" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
+                    Edit Pemesanan
+                </a>
+            @endif
+
             @if ($banner['perlu_tindakan'])
                 <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-200">
                     <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>

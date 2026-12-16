@@ -12,7 +12,7 @@ participant "Pemesanan" as PM
 participant "RiwayatPemesanan" as R
 
 A -> UI : klik tolak dan isi alasan
-UI -> C : POST /admin/pemesanan/{id}/tolak
+UI -> C : POST /backend/pemesanan/{id}/tolak
 activate C
 C -> C : otorisasi policy tolak
 

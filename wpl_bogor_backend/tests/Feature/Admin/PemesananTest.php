@@ -4,8 +4,10 @@ namespace Tests\Feature\Admin;
 
 use App\Enums\StatusPembayaran;
 use App\Enums\StatusPemesanan;
+use App\Models\Fasilitas;
 use App\Models\Pembayaran;
 use App\Models\Pemesanan;
+use App\Models\TarifFasilitas;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -135,6 +137,20 @@ class PemesananTest extends TestCase
             ->assertOk()
             ->assertSee('Petugas konfirmasi')
             ->assertSee('Petugas Konfirmasi');
+    }
+
+    public function test_kode_pemesanan_pada_daftar_menautkan_ke_halaman_detail(): void
+    {
+        $pemesanan = Pemesanan::factory()->create(['kode_pemesanan' => 'WPL-TEST-001']);
+
+        $response = $this->actingAs($this->admin())
+            ->get(route('admin.pemesanan.index'));
+
+        $response->assertOk();
+        $this->assertMatchesRegularExpression(
+            '/href="'.preg_quote(route('admin.pemesanan.show', $pemesanan), '/').'"[^>]*>\s*WPL-TEST-001/',
+            $response->getContent(),
+        );
     }
 
     public function test_admin_dapat_melihat_detail_pemesanan(): void
@@ -315,6 +331,197 @@ class PemesananTest extends TestCase
     {
         $this->actingAs(User::factory()->create())
             ->get(route('admin.pemesanan.index'))
+            ->assertForbidden();
+    }
+
+    public function test_admin_dapat_membuka_form_edit_pemesanan(): void
+    {
+        $pemesanan = Pemesanan::factory()->create(['nama_kelompok' => 'SMA Harapan']);
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.pemesanan.edit', $pemesanan))
+            ->assertOk()
+            ->assertSee('Edit Pemesanan')
+            ->assertSee('SMA Harapan');
+    }
+
+    public function test_pemesanan_disetujui_belum_dibayar_dapat_diubah(): void
+    {
+        $pemesanan = Pemesanan::factory()->disetujui()->create([
+            'status_pembayaran' => StatusPembayaran::BelumDibayar,
+        ]);
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.pemesanan.edit', $pemesanan))
+            ->assertOk()
+            ->assertSee('Edit Pemesanan');
+    }
+
+    public function test_admin_dapat_memperbarui_pemesanan_dan_total_dihitung_ulang(): void
+    {
+        $fasilitas = Fasilitas::factory()->create(['nama' => 'Tour Galeri']);
+        $tarif = TarifFasilitas::factory()->create([
+            'fasilitas_id' => $fasilitas->getKey(),
+            'nama' => 'Dewasa',
+            'harga' => 10000,
+        ]);
+        $pemesanan = Pemesanan::factory()->create([
+            'nama_kelompok' => 'Grup Lama',
+            'jumlah_anak' => 5,
+            'jumlah_dewasa' => 5,
+            'jumlah_snack' => 5,
+            'harga_snack' => 5000,
+            'subtotal_snack' => 25000,
+            'total_harga' => 125000,
+        ]);
+        $admin = $this->admin();
+
+        $this->actingAs($admin)
+            ->put(route('admin.pemesanan.update', $pemesanan), [
+                'nama_kelompok' => 'Grup Baru',
+                'jenis_kelompok' => 'Sekolah',
+                'tanggal_kunjungan' => now()->addDays(5)->toDateString(),
+                'jumlah_anak' => 10,
+                'jumlah_dewasa' => 2,
+                'jumlah_snack' => 10,
+                'catatan' => 'Catatan baru',
+                'catatan_perubahan' => 'Peserta diperbarui.',
+                'fasilitas' => [
+                    [
+                        'fasilitas_id' => $fasilitas->getKey(),
+                        'tarif_fasilitas_id' => $tarif->getKey(),
+                    ],
+                ],
+            ])
+            ->assertRedirect(route('admin.pemesanan.show', $pemesanan));
+
+        $this->assertDatabaseHas('pemesanan', [
+            'id_pemesanan' => $pemesanan->getKey(),
+            'nama_kelompok' => 'Grup Baru',
+            'jenis_kelompok' => 'Sekolah',
+            'jumlah_anak' => 10,
+            'jumlah_dewasa' => 2,
+            'jumlah_peserta' => 12,
+            'jumlah_snack' => 10,
+            'harga_snack' => 5000,
+            'subtotal_snack' => 50000,
+            'total_harga' => 170000,
+            'catatan' => 'Catatan baru',
+            'status' => StatusPemesanan::MenungguPersetujuan->value,
+        ]);
+
+        $this->assertDatabaseHas('pemesanan_fasilitas', [
+            'pemesanan_id' => $pemesanan->getKey(),
+            'fasilitas_id' => $fasilitas->getKey(),
+            'nama_fasilitas' => 'Tour Galeri',
+            'tarif_fasilitas_id' => $tarif->getKey(),
+            'nama_tarif' => 'Dewasa',
+            'harga_satuan' => 10000,
+            'subtotal' => 120000,
+        ]);
+
+        $this->assertDatabaseHas('riwayat_pemesanan', [
+            'pemesanan_id' => $pemesanan->getKey(),
+            'pengguna_id' => $admin->getKey(),
+            'status_lama' => StatusPemesanan::MenungguPersetujuan->value,
+            'status_baru' => StatusPemesanan::MenungguPersetujuan->value,
+            'catatan' => 'Data pemesanan diperbarui oleh admin. Catatan: Peserta diperbarui.',
+        ]);
+    }
+
+    public function test_snack_gratis_tetap_gratis_saat_pemesanan_diubah(): void
+    {
+        $fasilitas = Fasilitas::factory()->create();
+        $pemesanan = Pemesanan::factory()->create([
+            'nama_kelompok' => 'Grup Snack Gratis',
+            'jumlah_anak' => 4,
+            'jumlah_dewasa' => 1,
+            'jumlah_snack' => 4,
+            'harga_snack' => 0,
+            'subtotal_snack' => 0,
+            'total_harga' => 0,
+        ]);
+
+        $this->actingAs($this->admin())
+            ->put(route('admin.pemesanan.update', $pemesanan), [
+                'nama_kelompok' => 'Grup Snack Gratis',
+                'jenis_kelompok' => 'Sekolah',
+                'tanggal_kunjungan' => now()->addDays(3)->toDateString(),
+                'jumlah_anak' => 6,
+                'jumlah_dewasa' => 1,
+                'jumlah_snack' => 6,
+                'fasilitas' => [
+                    [
+                        'fasilitas_id' => $fasilitas->getKey(),
+                        'tarif_fasilitas_id' => null,
+                    ],
+                ],
+            ])
+            ->assertRedirect(route('admin.pemesanan.show', $pemesanan));
+
+        $this->assertDatabaseHas('pemesanan', [
+            'id_pemesanan' => $pemesanan->getKey(),
+            'jumlah_peserta' => 7,
+            'jumlah_snack' => 6,
+            'harga_snack' => 0,
+            'subtotal_snack' => 0,
+            'total_harga' => 0,
+        ]);
+    }
+
+    public function test_pemesanan_yang_sudah_lunas_tidak_dapat_diubah(): void
+    {
+        $pemesanan = Pemesanan::factory()->disetujui()->create([
+            'status_pembayaran' => StatusPembayaran::Lunas,
+        ]);
+
+        Pembayaran::factory()->create([
+            'pemesanan_id' => $pemesanan->getKey(),
+            'jumlah' => 90000,
+        ]);
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.pemesanan.edit', $pemesanan))
+            ->assertForbidden();
+
+        $this->actingAs($this->admin())
+            ->put(route('admin.pemesanan.update', $pemesanan), [])
+            ->assertForbidden();
+    }
+
+    public function test_pemesanan_yang_sudah_selesai_tidak_dapat_diubah(): void
+    {
+        $pemesanan = Pemesanan::factory()->create([
+            'status' => StatusPemesanan::Selesai,
+        ]);
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.pemesanan.edit', $pemesanan))
+            ->assertForbidden();
+    }
+
+    public function test_perubahan_pemesanan_wajib_mengisi_data_utama(): void
+    {
+        $pemesanan = Pemesanan::factory()->create();
+
+        $this->actingAs($this->admin())
+            ->put(route('admin.pemesanan.update', $pemesanan), [])
+            ->assertSessionHasErrors([
+                'nama_kelompok',
+                'jenis_kelompok',
+                'tanggal_kunjungan',
+                'jumlah_anak',
+                'jumlah_dewasa',
+                'fasilitas',
+            ]);
+    }
+
+    public function test_pengunjung_tidak_dapat_mengubah_pemesanan(): void
+    {
+        $pemesanan = Pemesanan::factory()->create();
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('admin.pemesanan.edit', $pemesanan))
             ->assertForbidden();
     }
 }

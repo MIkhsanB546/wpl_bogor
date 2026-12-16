@@ -114,7 +114,7 @@ class PenggunaTest extends TestCase
 
         $this->post(route('admin.logout'))->assertRedirect(route('admin.login'));
 
-        $this->post('/admin/login', [
+        $this->post('/backend/login', [
             'email' => 'adminbaru@example.com',
             'password' => 'password123',
         ])->assertRedirect(route('admin.dashboard'));
@@ -217,7 +217,7 @@ class PenggunaTest extends TestCase
 
         $this->post(route('admin.logout'))->assertRedirect(route('admin.login'));
 
-        $this->post('/admin/login', [
+        $this->post('/backend/login', [
             'email' => 'adminnonaktif@example.com',
             'password' => 'password123',
         ])->assertSessionHasErrors('email');

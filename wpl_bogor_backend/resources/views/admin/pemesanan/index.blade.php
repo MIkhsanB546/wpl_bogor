@@ -125,7 +125,12 @@
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($pemesanan as $item)
                         <tr>
-                            <td class="whitespace-nowrap px-4 py-3 font-medium text-slate-700">{{ $item->kode_pemesanan }}</td>
+                            <td class="whitespace-nowrap px-4 py-3">
+                                <a href="{{ route('admin.pemesanan.show', $item) }}"
+                                    class="font-medium text-slate-700 underline-offset-2 hover:text-slate-900 hover:underline">
+                                    {{ $item->kode_pemesanan }}
+                                </a>
+                            </td>
                             <td class="px-4 py-3">
                                 <p class="font-medium text-slate-800">{{ $item->nama_kelompok }}</p>
                                 <p class="text-xs text-slate-500">{{ $item->pengguna?->nama }}</p>
@@ -147,9 +152,33 @@
                                 @include('admin.pemesanan._status_pembayaran', ['status' => $item->status_pembayaran])
                             </td>
                             <td class="px-4 py-3 text-right">
-                                <a href="{{ route('admin.pemesanan.show', $item) }}" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
-                                    Detail
-                                </a>
+                                <div class="relative inline-block" data-dropdown>
+                                    <button type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false"
+                                        class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
+                                        Aksi
+                                        <svg class="h-3.5 w-3.5 text-slate-500" viewBox="0 0 20 20" fill="currentColor"
+                                            aria-hidden="true">
+                                            <path fill-rule="evenodd"
+                                                d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                    </button>
+
+                                    <div data-dropdown-menu role="menu" hidden
+                                        class="fixed z-50 w-48 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 text-left shadow-xl ring-1 ring-slate-900/5">
+                                        <a href="{{ route('admin.pemesanan.show', $item) }}" role="menuitem"
+                                            class="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50">
+                                            Detail Pemesanan
+                                        </a>
+
+                                        @can('ubah', $item)
+                                            <a href="{{ route('admin.pemesanan.edit', $item) }}" role="menuitem"
+                                                class="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50">
+                                                Edit Pemesanan
+                                            </a>
+                                        @endcan
+                                    </div>
+                                </div>
                             </td>
                         </tr>
                     @empty
@@ -167,4 +196,81 @@
     @if ($pemesanan->hasPages())
         <div class="mt-4">{{ $pemesanan->links() }}</div>
     @endif
+
+    <script>
+        (() => {
+            const dropdowns = Array.from(document.querySelectorAll('[data-dropdown]'));
+            if (!dropdowns.length) return;
+
+            const tutupSemua = (kecuali) => {
+                dropdowns.forEach((dropdown) => {
+                    if (dropdown === kecuali) return;
+
+                    dropdown.querySelector('[data-dropdown-menu]').hidden = true;
+                    dropdown.querySelector('[data-dropdown-trigger]').setAttribute('aria-expanded', 'false');
+                });
+            };
+
+            const posisikanMenu = (trigger, menu) => {
+                const margin = 8;
+                const tombol = trigger.getBoundingClientRect();
+
+                menu.hidden = false;
+                menu.style.visibility = 'hidden';
+
+                const ukuran = menu.getBoundingClientRect();
+                const kiri = Math.min(
+                    Math.max(tombol.right - ukuran.width, margin),
+                    window.innerWidth - ukuran.width - margin,
+                );
+
+                let atas = tombol.bottom + 4;
+
+                if (atas + ukuran.height > window.innerHeight - margin) {
+                    atas = Math.max(margin, tombol.top - ukuran.height - 4);
+                }
+
+                menu.style.left = `${kiri}px`;
+                menu.style.top = `${atas}px`;
+                menu.style.visibility = 'visible';
+            };
+
+            dropdowns.forEach((dropdown) => {
+                const trigger = dropdown.querySelector('[data-dropdown-trigger]');
+                const menu = dropdown.querySelector('[data-dropdown-menu]');
+
+                trigger.addEventListener('click', (event) => {
+                    event.stopPropagation();
+
+                    const akanTerbuka = menu.hidden;
+                    tutupSemua(dropdown);
+
+                    if (!akanTerbuka) {
+                        menu.hidden = true;
+                        trigger.setAttribute('aria-expanded', 'false');
+
+                        return;
+                    }
+
+                    posisikanMenu(trigger, menu);
+                    trigger.setAttribute('aria-expanded', 'true');
+                });
+            });
+
+            document.addEventListener('click', (event) => {
+                if (!event.target.closest('[data-dropdown]')) {
+                    tutupSemua();
+                }
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    tutupSemua();
+                }
+            });
+
+            window.addEventListener('resize', () => tutupSemua());
+            window.addEventListener('scroll', () => tutupSemua(), true);
+        })();
+    </script>
 @endsection

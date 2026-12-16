@@ -13,7 +13,7 @@ participant "AlternatifJadwal" as AJ
 participant "RiwayatPemesanan" as R
 
 A -> UI : isi satu atau lebih tanggal alternatif
-UI -> C : POST /admin/pemesanan/{id}/alternatif
+UI -> C : POST /backend/pemesanan/{id}/alternatif
 activate C
 C -> C : otorisasi policy tawarkanAlternatif
 C -> S : tawarkanAlternatif(pemesanan, admin, tanggal, catatan)

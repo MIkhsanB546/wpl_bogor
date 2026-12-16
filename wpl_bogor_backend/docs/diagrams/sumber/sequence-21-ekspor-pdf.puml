@@ -11,7 +11,7 @@ participant "PemesananService" as S
 participant "Pemesanan" as PM
 
 A -> UI : klik ekspor PDF
-UI -> C : GET /admin/laporan/pdf
+UI -> C : GET /backend/laporan/pdf
 activate C
 C -> S : selesaikanOtomatis()
 activate S

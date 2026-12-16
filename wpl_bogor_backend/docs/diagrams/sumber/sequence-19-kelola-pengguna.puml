@@ -13,7 +13,7 @@ A -> UI : pilih aksi pengelolaan
 activate UI
 
 alt Tambah pengguna
-  UI -> C : POST /admin/pengguna
+  UI -> C : POST /backend/pengguna
   activate C
   C -> C : validasi input
   C -> U : create(nama, email, role, password, aktif)
@@ -24,7 +24,7 @@ alt Tambah pengguna
   C --> UI : redirect dengan pesan berhasil
   deactivate C
 else Ubah pengguna
-  UI -> C : PUT /admin/pengguna/{id}
+  UI -> C : PUT /backend/pengguna/{id}
   activate C
   C -> C : validasi input
   C -> C : periksa perubahan aman
@@ -35,7 +35,7 @@ else Ubah pengguna
   C --> UI : redirect dengan pesan berhasil
   deactivate C
 else Ubah status aktif
-  UI -> C : POST /admin/pengguna/{id}/status
+  UI -> C : POST /backend/pengguna/{id}/status
   activate C
   C -> C : tolak bila akun sendiri
   C -> C : pastikan minimal satu super admin aktif

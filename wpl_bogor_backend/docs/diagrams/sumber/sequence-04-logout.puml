@@ -20,7 +20,7 @@ deactivate C
 UI --> P : tampilkan beranda dengan pesan keluar
 
 note right of C
-  Logout admin memakai POST /admin/logout dan
+  Logout admin memakai POST /backend/logout dan
   diarahkan ke halaman login admin.
   Logout API mobile (POST /api/v1/auth/logout)
   hanya menghapus token akses yang sedang dipakai.

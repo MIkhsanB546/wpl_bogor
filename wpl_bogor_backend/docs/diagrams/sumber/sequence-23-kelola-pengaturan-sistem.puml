@@ -10,7 +10,7 @@ participant "PengaturanController" as C
 participant "PengaturanSistem" as PS
 
 A -> UI : buka halaman pengaturan
-UI -> C : GET /admin/pengaturan
+UI -> C : GET /backend/pengaturan
 activate C
 C -> PS : ambil kontak dan harga snack
 activate PS
@@ -21,7 +21,7 @@ deactivate C
 UI --> A : form kontak dan harga snack
 
 A -> UI : ubah nilai dan simpan
-UI -> C : PUT /admin/pengaturan
+UI -> C : PUT /backend/pengaturan
 activate C
 C -> C : validasi input
 loop Setiap kunci pengaturan

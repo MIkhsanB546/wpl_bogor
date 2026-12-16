@@ -31,6 +31,13 @@ class PemesananPolicy
         return $this->setujui($user, $pemesanan);
     }
 
+    public function ubah(User $user, Pemesanan $pemesanan): bool
+    {
+        return $this->admin($user)
+            && (bool) $pemesanan->status?->bisaDiubah()
+            && $pemesanan->pembayaran === null;
+    }
+
     public function tawarkanAlternatif(User $user, Pemesanan $pemesanan): bool
     {
         return $this->admin($user)

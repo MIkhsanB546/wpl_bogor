@@ -56,7 +56,7 @@ Route::middleware(['auth', 'role:pengunjung'])
             ->name('alternatif.tolak');
     });
 
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::prefix('backend')->name('admin.')->group(function () {
     Route::middleware('guest')->group(function () {
         Route::get('login', [AuthController::class, 'create'])->name('login');
         Route::post('login', [AuthController::class, 'store'])
@@ -87,6 +87,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('pengaturan', [PengaturanController::class, 'update'])->name('pengaturan.update');
 
         Route::get('pemesanan', [PemesananController::class, 'index'])->name('pemesanan.index');
+        Route::get('pemesanan/{pemesanan}/edit', [PemesananController::class, 'edit'])->name('pemesanan.edit');
+        Route::put('pemesanan/{pemesanan}', [PemesananController::class, 'update'])->name('pemesanan.update');
         Route::get('pemesanan/{pemesanan}', [PemesananController::class, 'show'])->name('pemesanan.show');
         Route::post('pemesanan/{pemesanan}/setujui', [PemesananController::class, 'setujui'])
             ->name('pemesanan.setujui');

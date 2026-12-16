@@ -10,7 +10,7 @@ participant "AuthController" as C
 participant "User" as U
 
 A -> UI : isi email dan kata sandi
-UI -> C : POST /admin/login
+UI -> C : POST /backend/login
 activate C
 C -> C : validasi input
 C -> U : periksa kredensial

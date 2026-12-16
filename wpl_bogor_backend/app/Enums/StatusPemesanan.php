@@ -69,4 +69,12 @@ enum StatusPemesanan: string
     {
         return $this === self::MenungguKonfirmasiAlternatif;
     }
+
+    public function bisaDiubah(): bool
+    {
+        return in_array($this, [
+            self::MenungguPersetujuan,
+            self::Disetujui,
+        ], true);
+    }
 }
