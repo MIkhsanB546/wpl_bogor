@@ -63,5 +63,9 @@ class MasterDataSeederTest extends TestCase
         $this->assertDatabaseHas('pengaturan_sistem', [
             'kunci' => PengaturanSistem::KONTAK_INSTAGRAM,
         ]);
+        $this->assertDatabaseHas('pengaturan_sistem', [
+            'kunci' => PengaturanSistem::HARGA_SNACK,
+            'nilai' => '0',
+        ]);
     }
 }

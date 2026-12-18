@@ -30,7 +30,7 @@ class PengaturanSistemSeeder extends Seeder
             ],
             [
                 'kunci' => PengaturanSistem::HARGA_SNACK,
-                'nilai' => (string) (int) config('pemesanan.harga_snack', 0),
+                'nilai' => '0',
                 'keterangan' => 'Harga snack per porsi untuk pengajuan baru.',
             ],
         ];
