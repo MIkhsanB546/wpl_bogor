@@ -31,6 +31,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             FasilitasSeeder::class,
             PengaturanSistemSeeder::class,
+            PengunjungPemesananSeeder::class,
         ]);
     }
 }
