@@ -60,8 +60,6 @@ Catatan:
 - `SUPER_ADMIN_PASSWORD` wajib diisi sebelum `db:seed`.
 - Ganti password Super Admin setelah login pertama.
 - `SESSION_SECURE_COOKIE=true` hanya dipakai jika HTTPS sudah aktif.
-- Harga snack awal diisi `PengaturanSistemSeeder` sebesar `0` (gratis), bukan
-  dari `.env`/config. Ubah melalui menu **Pengaturan** bila diperlukan.
 
 > **Penting sebelum `db:seed` produksi:** `DatabaseSeeder` saat ini juga
 > memanggil `PengunjungPemesananSeeder`, yang membuat 20 pengunjung dan 24
