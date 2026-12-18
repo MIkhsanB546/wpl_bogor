@@ -29,6 +29,9 @@ publik dengan `security: []`.
 1. Jalankan backend: `php artisan serve`.
 2. Jalankan request **Auth → Registrasi pengunjung** atau **Auth → Login
    pengunjung**. Gunakan email dan kata sandi contoh, bukan akun sungguhan.
+   Jika database lokal diisi dengan `php artisan migrate --seed`, tersedia
+   akun contoh dari `PengunjungPemesananSeeder`, misalnya
+   `andi.pratama@example.com` dengan kata sandi `password`.
 3. Salin nilai `data.token` dari respons.
 4. Buka environment **Local**, isi variabel secret `token`, lalu simpan.
    Nilai secret tidak ditulis ke berkas environment.

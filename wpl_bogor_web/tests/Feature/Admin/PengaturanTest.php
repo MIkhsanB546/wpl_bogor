@@ -103,6 +103,9 @@ class PengaturanTest extends TestCase
 
     public function test_harga_snack_kosong_atau_nol_berarti_gratis(): void
     {
+        $this->assertSame(0, PengaturanSistem::hargaSnack());
+        $this->assertSame('Gratis', PengaturanSistem::labelHargaSnack());
+
         PengaturanSistem::simpan(PengaturanSistem::HARGA_SNACK, '');
 
         $this->assertSame(0, PengaturanSistem::hargaSnack());

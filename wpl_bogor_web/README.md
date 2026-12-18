@@ -69,9 +69,10 @@ SUPER_ADMIN_EMAIL=admin@example.com
 SUPER_ADMIN_PASSWORD=ganti-dengan-password-awal
 ```
 
-`SUPER_ADMIN_PASSWORD` wajib diisi sebelum menjalankan seeder. Nilai
-`HARGA_SNACK` opsional (default `5000` per porsi); harga ini juga dapat diubah
-melalui menu Pengaturan di dashboard admin.
+`SUPER_ADMIN_PASSWORD` wajib diisi sebelum menjalankan seeder. Harga snack
+awal ditentukan melalui seeder (`PengaturanSistemSeeder`) sebesar `0`
+(gratis)—tidak melalui `.env` maupun config—dan dapat diubah melalui menu
+Pengaturan di dashboard admin.
 
 Jalankan migrasi, seed, build aset, dan server:
 
@@ -82,6 +83,22 @@ npm run build
 php artisan storage:link
 php artisan serve
 ```
+
+### Data contoh
+
+`DatabaseSeeder` memanggil:
+
+1. `FasilitasSeeder` — 5 fasilitas dan tarif Tour Galeri.
+2. `PengaturanSistemSeeder` — kontak publik dan harga snack `0`.
+3. `PengunjungPemesananSeeder` — 20 pengunjung dan 24 pemesanan dengan status
+   beragam (`menunggu_persetujuan`, `menunggu_konfirmasi_alternatif`,
+   `disetujui`, `ditolak`, `dibatalkan`, `selesai`) beserta riwayat, alternatif
+   jadwal, dan pembayaran.
+
+Semua akun pengunjung contoh memakai domain `@example.com` dan kata sandi
+`password`, misalnya `andi.pratama@example.com` / `password`. Seeder ini
+idempoten dan hanya ditujukan untuk pengembangan/demo; lepaskan pemanggilannya
+dari `DatabaseSeeder` sebelum seeding produksi.
 
 ## Alamat penting
 

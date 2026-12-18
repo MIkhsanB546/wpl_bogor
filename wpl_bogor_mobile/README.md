@@ -101,7 +101,7 @@ flutter test
 - HTTP cleartext hanya diizinkan pada manifest `debug` dan `profile`.
   Build release menolak koneksi HTTP biasa; gunakan HTTPS untuk produksi.
 - URL API ditanam saat build melalui `--dart-define=API_BASE_URL=...`.
-- Harga snack dibaca dari API `/api/v1/pengaturan/kontak` dan disimpan sebagai snapshot saat pemesanan dibuat.
+- Harga snack dibaca dari API `/api/v1/pengaturan/kontak` dan disimpan sebagai snapshot saat pemesanan dibuat. Nilai awalnya diisi seeder sebesar `0` (gratis) dan dapat diubah admin melalui dashboard; tidak diatur lewat `.env` atau config.
 - Profil pengunjung dapat mengubah nama, email, dan nomor telepon. Perubahan email memerlukan kata sandi saat ini.
 - Ganti kata sandi dan hapus akun tersedia di menu Profil aplikasi mobile dan situs web pengunjung.
 - Panduan deploy lengkap ada di `../DEPLOYMENT.md`.

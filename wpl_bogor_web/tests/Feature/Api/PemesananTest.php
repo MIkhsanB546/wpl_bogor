@@ -6,6 +6,7 @@ use App\Enums\StatusPembayaran;
 use App\Enums\StatusPemesanan;
 use App\Models\Fasilitas;
 use App\Models\Pemesanan;
+use App\Models\PengaturanSistem;
 use App\Models\TarifFasilitas;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -32,6 +33,8 @@ class PemesananTest extends TestCase
 
     public function test_pengunjung_dapat_membuat_pemesanan_dengan_snapshot_harga(): void
     {
+        PengaturanSistem::simpan(PengaturanSistem::HARGA_SNACK, '5000');
+
         $user = User::factory()->create();
         Sanctum::actingAs($user);
 
@@ -93,6 +96,8 @@ class PemesananTest extends TestCase
 
     public function test_jumlah_snack_default_sama_dengan_jumlah_anak(): void
     {
+        PengaturanSistem::simpan(PengaturanSistem::HARGA_SNACK, '5000');
+
         Sanctum::actingAs(User::factory()->create());
         ['fasilitas' => $fasilitas] = $this->fasilitasBerbayar();
 

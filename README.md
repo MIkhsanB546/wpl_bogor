@@ -31,7 +31,10 @@ Isi bagian berikut di `.env`:
 
 - `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`
 - `SUPER_ADMIN_NAME`, `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD` — `SUPER_ADMIN_PASSWORD` wajib diisi sebelum `db:seed`; seeder akan gagal bila nilainya kosong.
-- `HARGA_SNACK` opsional, nilai bawaan `5000` per porsi.
+
+Harga snack **tidak diatur melalui `.env` atau config**. Nilai awalnya diisi
+oleh `PengaturanSistemSeeder` sebesar `0` (gratis) dan selanjutnya dapat diubah
+admin melalui menu **Pengaturan** di dashboard.
 
 Lanjutkan migrasi, seed, build aset, dan jalankan server:
 
@@ -42,6 +45,12 @@ npm run build
 php artisan storage:link
 php artisan serve
 ```
+
+Perintah `migrate --seed` juga menjalankan `PengunjungPemesananSeeder` yang
+mengisi data contoh lokal: 20 pengunjung dan 24 pemesanan dengan status
+beragam. Semua akun pengunjung contoh memakai domain `@example.com` dengan
+kata sandi `password`, misalnya `andi.pratama@example.com`. Data ini hanya untuk
+demo/pengembangan; jangan dijalankan di produksi.
 
 Setelah server berjalan:
 

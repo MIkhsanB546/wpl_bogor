@@ -97,7 +97,7 @@ class MasterDataTest extends TestCase
             ->assertJsonPath('data.whatsapp', '628123')
             ->assertJsonPath('data.email', 'info@example.com')
             ->assertJsonPath('data.instagram', '@wplbogor')
-            ->assertJsonPath('data.harga_snack', 5000);
+            ->assertJsonPath('data.harga_snack', 0);
     }
 
     public function test_api_kontak_mengembalikan_string_kosong_jika_belum_diatur(): void

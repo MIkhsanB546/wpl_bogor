@@ -153,6 +153,8 @@ class PemesananWebTest extends TestCase
 
     public function test_pengunjung_dapat_mengajukan_kunjungan(): void
     {
+        PengaturanSistem::simpan(PengaturanSistem::HARGA_SNACK, '5000');
+
         $user = User::factory()->create();
         ['fasilitas' => $fasilitas, 'tarif' => $tarif] = $this->fasilitasBerbayar(15000);
 

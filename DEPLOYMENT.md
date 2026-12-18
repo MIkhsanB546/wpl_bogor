@@ -60,6 +60,14 @@ Catatan:
 - `SUPER_ADMIN_PASSWORD` wajib diisi sebelum `db:seed`.
 - Ganti password Super Admin setelah login pertama.
 - `SESSION_SECURE_COOKIE=true` hanya dipakai jika HTTPS sudah aktif.
+- Harga snack awal diisi `PengaturanSistemSeeder` sebesar `0` (gratis), bukan
+  dari `.env`/config. Ubah melalui menu **Pengaturan** bila diperlukan.
+
+> **Penting sebelum `db:seed` produksi:** `DatabaseSeeder` saat ini juga
+> memanggil `PengunjungPemesananSeeder`, yang membuat 20 pengunjung dan 24
+> pemesanan contoh. Lepaskan pemanggilan seeder contoh tersebut dari
+> `DatabaseSeeder` sebelum menjalankan `db:seed --force` di produksi agar data
+> demo tidak ikut masuk.
 
 Lanjutkan migrasi, seed, dan optimasi:
 
@@ -232,7 +240,7 @@ Aplikasi Android:
 
 - Backup database harian: `mysqldump`, simpan minimal 14 hari.
 - Backup folder `storage/app` jika ada unggahan berkas.
-- Ganti data kontak bawaan seeder (email, nomor WhatsApp, dan akun Instagram contoh) serta harga snack melalui menu Pengaturan sebelum go-live.
+- Ganti data kontak bawaan seeder (email, nomor WhatsApp, dan akun Instagram contoh) serta harga snack (`0`/gratis dari seeder) melalui menu Pengaturan sebelum go-live.
 - Pantau `storage/logs/laravel.log` dan log Nginx.
 - Perbarui dependensi Composer/Flutter secara berkala di lingkungan uji.
 - Jangan pernah mengaktifkan `APP_DEBUG=true` di produksi.

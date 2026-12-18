@@ -31,19 +31,14 @@ class PengaturanSistem extends Model
     }
 
     /**
-     * Harga snack per porsi yang berlaku saat ini. Bila pengaturan sudah ada
-     * tetapi kosong atau nol, snack dianggap gratis. Bila pengaturan belum
-     * pernah dibuat, gunakan nilai bawaan konfigurasi.
+     * Harga snack per porsi yang berlaku saat ini. Bila pengaturan belum
+     * pernah dibuat, kosong, atau nol, snack dianggap gratis.
      */
     public static function hargaSnack(): int
     {
         $pengaturan = static::query()->where('kunci', self::HARGA_SNACK)->first();
 
-        if ($pengaturan === null) {
-            return (int) config('pemesanan.harga_snack', 5000);
-        }
-
-        $nilai = $pengaturan->nilai;
+        $nilai = $pengaturan?->nilai;
 
         if ($nilai === null || $nilai === '' || ! is_numeric($nilai)) {
             return 0;
