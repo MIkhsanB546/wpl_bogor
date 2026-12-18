@@ -26,30 +26,38 @@ Tabel bisnis yang dicakup ada sepuluh: `users`, `fasilitas`,
 
 ## Temuan dan perbaikan
 
-### 1. ERD Chen dan LRS
+### 1. ERD dan LRS
 
 Temuan:
 
-- ERD dan LRS lama dibuat dengan Graphviz. Graphviz menghubungkan relasi ke
-  kotak tabel, bukan ke atribut PK/FK, sehingga LRS tidak menunjukkan pasangan
-  kunci secara eksplisit.
-- Garis relasi ERD lama melengkung dan beberapa label kardinalitas bertumpuk
-  atau tidak berada di sisi relasi yang benar.
-- Perubahan koordinat sulit dilakukan karena posisi ditentukan otomatis oleh
-  Graphviz.
+- ERD dan LRS sebelumnya dihasilkan sebagai gambar SVG/PNG melalui generator
+  Python, sehingga tidak dapat disunting langsung di draw.io.
+- ERD lama hanya menampilkan sebagian atribut (terutama PK/FK), belum seluruh
+  atribut bisnis setiap tabel.
+- ERD dan LRS lama sempat memakai Graphviz; relasi tidak menunjukkan pasangan
+  kardinalitas dengan konsisten dan perubahan koordinat sulit dilakukan.
 
 Perbaikan:
 
-- ERD dan LRS digambar ulang memakai generator Python deterministik
-  (`sumber/erd-chen.py`, `sumber/lrs.py`, dan pustaka `sumber/_svgkit.py`).
-- ERD memakai notasi Chen: entitas persegi, atribut elips, atribut kunci
-  bergaris bawah, relasi belah ketupat, dan kardinalitas pada kedua sisi.
-  Kardinalitas minimum mengikuti nullable: relasi ke `pemesanan_fasilitas`
-  memakai `0..1` pada sisi `fasilitas`/`tarif_fasilitas`, dan relasi `users` ke
-  `riwayat_pemesanan`/`pembayaran` juga `0..1`.
-- LRS menampilkan seluruh kolom, tipe ringkas, penanda `(PK)`, `(FK)`,
-  `(unique)`, dan `(nullable)`. Garis relasi ditempel ke baris atribut PK dan FK
-  melalui lane vertikal/horizontal eksplisit.
+- ERD dan LRS sekarang ditulis sebagai sumber PlantUML mandiri:
+  `sumber/erd.puml` dan `sumber/lrs.puml`. Keduanya tidak memakai `!include`
+  agar dapat disalin langsung ke dialog PlantUML draw.io.
+- ERD memakai notasi Chen dengan `allowmixing`: persegi (`rectangle`) untuk
+  10 entitas, elips (`usecase`) untuk seluruh 99 atribut bisnis, dan belah
+  ketupat (`<>`) untuk 11 relasi. Atribut kunci digarisbawahi dan diberi
+  penanda `(PK)`; atribut lain memuat penanda `(FK)`, `(unique)`, dan
+  `(nullable)`.
+- Kardinalitas ERD ditulis sebagai teks di dekat ujung garis relasi: `1` untuk
+  relasi wajib, `0..1` untuk foreign key nullable atau relasi opsional, dan
+  `N`/`M` untuk sisi banyak. Relasi `pemesanan` ke `pembayaran` memakai `1`
+  dan `0..1` karena `pemesanan_id` unik. Nama relasi ditempatkan di samping
+  belah ketupat agar tetap terbaca setelah konversi draw.io.
+- LRS menampilkan seluruh kolom tabel bisnis beserta tipe data, penanda `(PK)`,
+  `(FK)`, `(unique)`, dan `(nullable)`, serta relasi antarentitas berupa panah
+  dengan kardinalitas teks `1`, `0..1`, dan `N`/`M` (tanpa simbol crow's foot).
+  Pasangan foreign key ke primary key dan unique komposit
+  `pemesanan_fasilitas(pemesanan_id, fasilitas_id)` serta
+  `alternatif_jadwal(pemesanan_id, tanggal)` dicatat pada keterangan.
 - Primary key setiap tabel bisnis memakai nama tabel: `users.id_user`,
   `fasilitas.id_fasilitas`, `tarif_fasilitas.id_tarif_fasilitas`,
   `pengaturan_sistem.id_pengaturan_sistem`, `pemesanan.id_pemesanan`,
@@ -58,15 +66,10 @@ Perbaikan:
   `alternatif_jadwal.id_alternatif_jadwal`, dan `pembayaran.id_pembayaran`.
   Foreign key tetap memakai nama relasi seperti `pengguna_id` dan
   `pemesanan_id`.
-- Setiap tabel memakai satu batang horizontal bersama pada baris PK; cabang ke
-  tabel anak keluar pada koridor X yang berbeda agar garis tidak menumpuk.
-  Label kardinalitas ditempatkan di sisi garis yang benar dan digeser keluar
-  dari header tabel: `1`/`0..1` berada di dekat baris PK asal, `N` di dekat
-  baris FK tujuan. Relasi `users → pembayaran` memakai margin kiri agar tidak
-  memotong tabel lain.
 - `pengaturan_sistem` dan `kode_sequence` digambar sebagai entitas/tabel
   berdiri sendiri karena tidak memiliki foreign key.
-- `erd-chen.dot` dan `lrs.dot` lama dihapus.
+- Generator Python lama (`erd-chen.py`, `lrs.py`, `_svgkit.py`) beserta output
+  `erd-chen.*` dihapus; output baru bernama `erd.*` dan `lrs.*`.
 
 ### 2. Use case
 
@@ -223,10 +226,11 @@ Perbaikan:
   `activity-01` sampai `activity-21`.
 - Sequence lama yang digabung dihapus dan diganti 23 berkas baru
   `sequence-01` sampai `sequence-23`.
-- ERD/LRS tidak lagi memakai `.dot`; sumbernya sekarang `.py`.
-- `scripts/render-diagrams.sh` tidak lagi memanggil Graphviz. Script menjalankan
-  generator Python, mengonversi SVG ke PNG, merender PlantUML, lalu menulis
-  metadata 300 DPI.
+- ERD/LRS tidak lagi memakai `.dot` maupun generator `.py`; sumbernya sekarang
+  `sumber/erd.puml` dan `sumber/lrs.puml` (PlantUML).
+- `scripts/render-diagrams.sh` merender seluruh `*.puml` dengan PlantUML ke
+  SVG dan PNG 300 DPI, lalu menulis metadata 300 DPI. Script tidak lagi
+  memanggil Graphviz, generator Python, atau konversi SVG eksternal.
 
 ## Hasil validasi
 
@@ -234,30 +238,40 @@ Perbaikan:
   2 diagram basis data, 3 use case, 21 activity, 23 sequence, dan 4 class.
 - Setiap diagram menghasilkan pasangan SVG dan PNG di `docs/diagrams/render/`.
 - Seluruh PNG memiliki metadata **300 DPI**. Contoh ukuran:
-  - `erd-chen.png` 6750 × 4500;
-  - `lrs.png` 5625 × 4875;
+  - `erd.png` 3549 × 8854;
+  - `lrs.png` 3508 × 3614;
   - `class-diagram.png` 3243 × 6415.
 - Tidak ada PNG yang terpotong; `PLANTUML_LIMIT_SIZE=12000` dipakai untuk
   diagram tinggi.
 - Pemeriksaan visual: tidak ada teks yang bertumpuk dengan garis secara
   material, tidak ada participant `Database`, dan tidak ada activity tanpa
   final node.
-- `php artisan test --compact`: **163 test lulus, 585 assertion**.
+- `php artisan test --compact`: **179 test lulus, 631 assertion**.
 - `vendor/bin/pint --dirty --format agent`: **lulus**.
+- Impor `erd.puml` dan `lrs.puml` melalui konverter PlantUML draw.io berhasil
+  tanpa error maupun peringatan, lalu dirender ulang dengan draw.io CLI.
+  Hasilnya berupa objek draw.io yang dapat disunting: ERD 146 vertex + 121
+  edge, LRS 135 vertex + 11 edge.
 
 ## Keterbatasan
 
 - Tata letak PlantUML ditentukan otomatis. Panjang garis dan posisi label
   tertentu masih mengikuti algoritme PlantUML, meskipun arah dan ortogonalitas
-  sudah konsisten. ERD dan LRS memakai koordinat manual sehingga lebih stabil.
+  sudah konsisten. Tata letak hasil impor draw.io dapat dipindahkan bebas oleh
+  pengguna karena setiap entitas dan relasi menjadi objek draw.io.
+- Konverter PlantUML draw.io belum mendukung teks di dalam belah ketupat
+  `<>`; karena itu nama relasi ERD ditempatkan di samping belah ketupat pada
+  garis relasi. Konverter juga menghapus markup tebal/garis bawah Creole pada
+  label elips, sehingga garis bawah atribut kunci memakai combining low line
+  dan tetap disertai penanda `(PK)`. Pada impor draw.io, tata letak ERD menjadi
+  sangat tinggi karena penempatan otomatis; objek tetap dapat dipindahkan dan
+  disunting bebas.
 - Activity diagram memakai swimlane, sehingga perpindahan tanggung jawab
   tergambar sebagai perpindahan lane. Perpindahan dibatasi pada blok
   tanggung jawab agar alur tidak bolak-balik.
-- LRS memakai satu batang horizontal pada baris PK di setiap sisi tabel dengan
-  cabang pada koridor X terpisah. Satu persilangan tersisa pada relasi
-  `users → riwayat_pemesanan` yang melewati batang kanan `pemesanan`; rute
-  alternatif yang dicoba menghasilkan putaran lebih panjang atau persilangan
-  lain yang lebih banyak.
+- LRS memakai tata letak otomatis PlantUML; beberapa garis relasi dapat
+  bersilangan atau melewati dekat label, dan posisinya dapat dirapikan setelah
+  impor ke draw.io.
 - Skenario "kelola" (fasilitas, tarif, pengguna) memakai `alt` untuk beberapa
   aksi CRUD dalam satu diagram karena merupakan satu kelompok pengelolaan.
   Aksi-aksi tersebut tetap ditulis sebagai cabang yang jelas.

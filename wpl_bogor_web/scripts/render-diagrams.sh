@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Render seluruh diagram WPL Bogor menjadi SVG dan PNG 300 DPI.
+# Render seluruh diagram WPL Bogor menjadi SVG dan PNG 300 DPI dengan PlantUML.
 # Kebutuhan:
-#   - Python 3 + Pillow (generator ERD Chen dan LRS)
-#   - Inkscape atau ImageMagick (konversi SVG ke PNG)
+#   - Python 3 + Pillow (menyimpan metadata 300 DPI pada PNG)
 #   - Java 17+ dan PlantUML jar, atau perintah `plantuml` di PATH
 #
 # Pemakaian:
@@ -35,31 +34,6 @@ fi
 
 mkdir -p "$RENDER"
 rm -f "$RENDER"/*.svg "$RENDER"/*.png
-
-# Konversi SVG hasil generator Python menjadi PNG 300 DPI.
-svg_ke_png() {
-  local svg="$1"
-  local png="${svg%.svg}.png"
-
-  if command -v inkscape >/dev/null 2>&1; then
-    inkscape "$svg" --export-type=png --export-filename="$png" --export-dpi=300 >/dev/null 2>&1
-  elif command -v rsvg-convert >/dev/null 2>&1; then
-    rsvg-convert --dpi-x=300 --dpi-y=300 -o "$png" "$svg"
-  elif command -v convert >/dev/null 2>&1; then
-    convert -density 300 -background white "$svg" "$png"
-  else
-    echo "Tidak ada Inkscape, rsvg-convert, atau ImageMagick untuk konversi PNG." >&2
-    exit 1
-  fi
-}
-
-echo "==> Render ERD Chen (Python)"
-python3 "$SUMBER/erd-chen.py"
-svg_ke_png "$RENDER/erd-chen.svg"
-
-echo "==> Render LRS (Python)"
-python3 "$SUMBER/lrs.py"
-svg_ke_png "$RENDER/lrs.svg"
 
 echo "==> Render diagram PlantUML (SVG)"
 "${PLANTUML[@]}" -tsvg -o "$RENDER" "$SUMBER"/*.puml

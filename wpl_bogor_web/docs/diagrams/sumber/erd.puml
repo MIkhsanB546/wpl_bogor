@@ -1,0 +1,302 @@
+@startuml
+allowmixing
+' ERD basis data WPL Bogor — notasi Chen (PlantUML allowmixing).
+' Berkas ini mandiri agar dapat disalin ke Arrange > Insert > Advanced > PlantUML
+' di draw.io tanpa bergantung pada berkas include terpisah.
+' Atribut kunci (PK) yang digarisbawahi: id_user, id_fasilitas,
+' id_tarif_fasilitas, id_pengaturan_sistem, prefix, id_pemesanan,
+' id_pemesanan_fasilitas, id_riwayat_pemesanan, id_alternatif_jadwal,
+' id_pembayaran.
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 11
+skinparam linetype ortho
+skinparam nodesep 28
+skinparam ranksep 42
+skinparam arrowColor black
+skinparam arrowFontColor black
+skinparam rectangleBackgroundColor white
+skinparam rectangleBorderColor black
+skinparam rectangleFontColor black
+skinparam usecaseBackgroundColor white
+skinparam usecaseBorderColor black
+skinparam usecaseFontColor black
+skinparam labelFontColor black
+skinparam legendBackgroundColor white
+skinparam legendBorderColor black
+skinparam legendFontColor black
+hide circle
+hide empty members
+
+left to right direction
+
+title ERD — Basis Data Sistem Informasi WPL Bogor (Notasi Chen)
+
+rectangle "users" as users
+rectangle "fasilitas" as fasilitas
+rectangle "tarif_fasilitas" as tarif_fasilitas
+rectangle "pengaturan_sistem" as pengaturan_sistem
+rectangle "kode_sequence" as kode_sequence
+rectangle "pemesanan" as pemesanan
+rectangle "pemesanan_fasilitas" as pemesanan_fasilitas
+rectangle "riwayat_pemesanan" as riwayat_pemesanan
+rectangle "alternatif_jadwal" as alternatif_jadwal
+rectangle "pembayaran" as pembayaran
+
+usecase "i̲d̲_̲u̲s̲e̲r̲ (PK)" as attr_users_id_user
+usecase "kode_pengguna (unique)" as attr_users_kode_pengguna
+usecase "nama" as attr_users_nama
+usecase "email (unique)" as attr_users_email
+usecase "password" as attr_users_password
+usecase "role" as attr_users_role
+usecase "nomor_telepon (nullable)" as attr_users_nomor_telepon
+usecase "aktif" as attr_users_aktif
+usecase "token_ingat (nullable)" as attr_users_token_ingat
+usecase "created_at (nullable)" as attr_users_created_at
+usecase "updated_at (nullable)" as attr_users_updated_at
+usecase "deleted_at (nullable)" as attr_users_deleted_at
+
+usecase "i̲d̲_̲f̲a̲s̲i̲l̲i̲t̲a̲s̲ (PK)" as attr_fasilitas_id_fasilitas
+usecase "kode_fasilitas (unique)" as attr_fasilitas_kode_fasilitas
+usecase "nama" as attr_fasilitas_nama
+usecase "slug (unique)" as attr_fasilitas_slug
+usecase "deskripsi (nullable)" as attr_fasilitas_deskripsi
+usecase "aktif" as attr_fasilitas_aktif
+usecase "urutan" as attr_fasilitas_urutan
+usecase "created_at (nullable)" as attr_fasilitas_created_at
+usecase "updated_at (nullable)" as attr_fasilitas_updated_at
+
+usecase "i̲d̲_̲t̲a̲r̲i̲f̲_̲f̲a̲s̲i̲l̲i̲t̲a̲s̲ (PK)" as attr_tarif_fasilitas_id_tarif_fasilitas
+usecase "fasilitas_id (FK)" as attr_tarif_fasilitas_fasilitas_id
+usecase "nama" as attr_tarif_fasilitas_nama
+usecase "harga" as attr_tarif_fasilitas_harga
+usecase "satuan" as attr_tarif_fasilitas_satuan
+usecase "aktif" as attr_tarif_fasilitas_aktif
+usecase "urutan" as attr_tarif_fasilitas_urutan
+usecase "created_at (nullable)" as attr_tarif_fasilitas_created_at
+usecase "updated_at (nullable)" as attr_tarif_fasilitas_updated_at
+
+usecase "i̲d̲_̲p̲e̲n̲g̲a̲t̲u̲r̲a̲n̲_̲s̲i̲s̲t̲e̲m̲ (PK)" as attr_pengaturan_sistem_id_pengaturan_sistem
+usecase "kunci (unique)" as attr_pengaturan_sistem_kunci
+usecase "nilai (nullable)" as attr_pengaturan_sistem_nilai
+usecase "keterangan (nullable)" as attr_pengaturan_sistem_keterangan
+usecase "created_at (nullable)" as attr_pengaturan_sistem_created_at
+usecase "updated_at (nullable)" as attr_pengaturan_sistem_updated_at
+
+usecase "p̲r̲e̲f̲i̲x̲ (PK)" as attr_kode_sequence_prefix
+usecase "urutan" as attr_kode_sequence_urutan
+usecase "created_at (nullable)" as attr_kode_sequence_created_at
+usecase "updated_at (nullable)" as attr_kode_sequence_updated_at
+
+usecase "i̲d̲_̲p̲e̲m̲e̲s̲a̲n̲a̲n̲ (PK)" as attr_pemesanan_id_pemesanan
+usecase "kode_pemesanan (unique)" as attr_pemesanan_kode_pemesanan
+usecase "pengguna_id (FK)" as attr_pemesanan_pengguna_id
+usecase "nama_kelompok" as attr_pemesanan_nama_kelompok
+usecase "jenis_kelompok" as attr_pemesanan_jenis_kelompok
+usecase "tanggal_kunjungan" as attr_pemesanan_tanggal_kunjungan
+usecase "jumlah_anak" as attr_pemesanan_jumlah_anak
+usecase "jumlah_dewasa" as attr_pemesanan_jumlah_dewasa
+usecase "jumlah_peserta" as attr_pemesanan_jumlah_peserta
+usecase "jumlah_snack" as attr_pemesanan_jumlah_snack
+usecase "harga_snack" as attr_pemesanan_harga_snack
+usecase "subtotal_snack" as attr_pemesanan_subtotal_snack
+usecase "catatan (nullable)" as attr_pemesanan_catatan
+usecase "status" as attr_pemesanan_status
+usecase "status_pembayaran" as attr_pemesanan_status_pembayaran
+usecase "dikonfirmasi_oleh (FK, nullable)" as attr_pemesanan_dikonfirmasi_oleh
+usecase "total_harga" as attr_pemesanan_total_harga
+usecase "created_at (nullable)" as attr_pemesanan_created_at
+usecase "updated_at (nullable)" as attr_pemesanan_updated_at
+
+usecase "i̲d̲_̲p̲e̲m̲e̲s̲a̲n̲a̲n̲_̲f̲a̲s̲i̲l̲i̲t̲a̲s̲ (PK)" as attr_pemesanan_fasilitas_id_pemesanan_fasilitas
+usecase "pemesanan_id (FK)" as attr_pemesanan_fasilitas_pemesanan_id
+usecase "fasilitas_id (FK, nullable)" as attr_pemesanan_fasilitas_fasilitas_id
+usecase "nama_fasilitas" as attr_pemesanan_fasilitas_nama_fasilitas
+usecase "tarif_fasilitas_id (FK, nullable)" as attr_pemesanan_fasilitas_tarif_fasilitas_id
+usecase "nama_tarif (nullable)" as attr_pemesanan_fasilitas_nama_tarif
+usecase "harga_satuan" as attr_pemesanan_fasilitas_harga_satuan
+usecase "subtotal" as attr_pemesanan_fasilitas_subtotal
+usecase "created_at (nullable)" as attr_pemesanan_fasilitas_created_at
+usecase "updated_at (nullable)" as attr_pemesanan_fasilitas_updated_at
+
+usecase "i̲d̲_̲r̲i̲w̲a̲y̲a̲t̲_̲p̲e̲m̲e̲s̲a̲n̲a̲n̲ (PK)" as attr_riwayat_pemesanan_id_riwayat_pemesanan
+usecase "pemesanan_id (FK)" as attr_riwayat_pemesanan_pemesanan_id
+usecase "pengguna_id (FK, nullable)" as attr_riwayat_pemesanan_pengguna_id
+usecase "status_lama (nullable)" as attr_riwayat_pemesanan_status_lama
+usecase "status_baru" as attr_riwayat_pemesanan_status_baru
+usecase "status_pembayaran_lama (nullable)" as attr_riwayat_pemesanan_status_pembayaran_lama
+usecase "status_pembayaran_baru (nullable)" as attr_riwayat_pemesanan_status_pembayaran_baru
+usecase "tanggal_lama (nullable)" as attr_riwayat_pemesanan_tanggal_lama
+usecase "tanggal_baru (nullable)" as attr_riwayat_pemesanan_tanggal_baru
+usecase "catatan (nullable)" as attr_riwayat_pemesanan_catatan
+usecase "created_at (nullable)" as attr_riwayat_pemesanan_created_at
+usecase "updated_at (nullable)" as attr_riwayat_pemesanan_updated_at
+
+usecase "i̲d̲_̲a̲l̲t̲e̲r̲n̲a̲t̲i̲f̲_̲j̲a̲d̲w̲a̲l̲ (PK)" as attr_alternatif_jadwal_id_alternatif_jadwal
+usecase "pemesanan_id (FK)" as attr_alternatif_jadwal_pemesanan_id
+usecase "tanggal" as attr_alternatif_jadwal_tanggal
+usecase "status" as attr_alternatif_jadwal_status
+usecase "catatan (nullable)" as attr_alternatif_jadwal_catatan
+usecase "dijawab_pada (nullable)" as attr_alternatif_jadwal_dijawab_pada
+usecase "created_at (nullable)" as attr_alternatif_jadwal_created_at
+usecase "updated_at (nullable)" as attr_alternatif_jadwal_updated_at
+
+usecase "i̲d̲_̲p̲e̲m̲b̲a̲y̲a̲r̲a̲n̲ (PK)" as attr_pembayaran_id_pembayaran
+usecase "kode_pembayaran (unique)" as attr_pembayaran_kode_pembayaran
+usecase "pemesanan_id (FK, unique)" as attr_pembayaran_pemesanan_id
+usecase "jumlah" as attr_pembayaran_jumlah
+usecase "metode" as attr_pembayaran_metode
+usecase "dicatat_oleh (FK, nullable)" as attr_pembayaran_dicatat_oleh
+usecase "dibayar_pada" as attr_pembayaran_dibayar_pada
+usecase "catatan (nullable)" as attr_pembayaran_catatan
+usecase "created_at (nullable)" as attr_pembayaran_created_at
+usecase "updated_at (nullable)" as attr_pembayaran_updated_at
+
+<> r_fasilitas_tarif
+<> r_fasilitas_rincian
+<> r_tarif_rincian
+<> r_users_ajukan
+<> r_users_konfirmasi
+<> r_users_riwayat
+<> r_users_pembayaran
+<> r_pemesanan_rincian
+<> r_pemesanan_riwayat
+<> r_pemesanan_alternatif
+<> r_pemesanan_pembayaran
+
+users -- attr_users_id_user
+users -- attr_users_kode_pengguna
+users -- attr_users_nama
+users -- attr_users_email
+users -- attr_users_password
+users -- attr_users_role
+users -- attr_users_nomor_telepon
+users -- attr_users_aktif
+users -- attr_users_token_ingat
+users -- attr_users_created_at
+users -- attr_users_updated_at
+users -- attr_users_deleted_at
+fasilitas -- attr_fasilitas_id_fasilitas
+fasilitas -- attr_fasilitas_kode_fasilitas
+fasilitas -- attr_fasilitas_nama
+fasilitas -- attr_fasilitas_slug
+fasilitas -- attr_fasilitas_deskripsi
+fasilitas -- attr_fasilitas_aktif
+fasilitas -- attr_fasilitas_urutan
+fasilitas -- attr_fasilitas_created_at
+fasilitas -- attr_fasilitas_updated_at
+tarif_fasilitas -- attr_tarif_fasilitas_id_tarif_fasilitas
+tarif_fasilitas -- attr_tarif_fasilitas_fasilitas_id
+tarif_fasilitas -- attr_tarif_fasilitas_nama
+tarif_fasilitas -- attr_tarif_fasilitas_harga
+tarif_fasilitas -- attr_tarif_fasilitas_satuan
+tarif_fasilitas -- attr_tarif_fasilitas_aktif
+tarif_fasilitas -- attr_tarif_fasilitas_urutan
+tarif_fasilitas -- attr_tarif_fasilitas_created_at
+tarif_fasilitas -- attr_tarif_fasilitas_updated_at
+pengaturan_sistem -- attr_pengaturan_sistem_id_pengaturan_sistem
+pengaturan_sistem -- attr_pengaturan_sistem_kunci
+pengaturan_sistem -- attr_pengaturan_sistem_nilai
+pengaturan_sistem -- attr_pengaturan_sistem_keterangan
+pengaturan_sistem -- attr_pengaturan_sistem_created_at
+pengaturan_sistem -- attr_pengaturan_sistem_updated_at
+kode_sequence -- attr_kode_sequence_prefix
+kode_sequence -- attr_kode_sequence_urutan
+kode_sequence -- attr_kode_sequence_created_at
+kode_sequence -- attr_kode_sequence_updated_at
+pemesanan -- attr_pemesanan_id_pemesanan
+pemesanan -- attr_pemesanan_kode_pemesanan
+pemesanan -- attr_pemesanan_pengguna_id
+pemesanan -- attr_pemesanan_nama_kelompok
+pemesanan -- attr_pemesanan_jenis_kelompok
+pemesanan -- attr_pemesanan_tanggal_kunjungan
+pemesanan -- attr_pemesanan_jumlah_anak
+pemesanan -- attr_pemesanan_jumlah_dewasa
+pemesanan -- attr_pemesanan_jumlah_peserta
+pemesanan -- attr_pemesanan_jumlah_snack
+pemesanan -- attr_pemesanan_harga_snack
+pemesanan -- attr_pemesanan_subtotal_snack
+pemesanan -- attr_pemesanan_catatan
+pemesanan -- attr_pemesanan_status
+pemesanan -- attr_pemesanan_status_pembayaran
+pemesanan -- attr_pemesanan_dikonfirmasi_oleh
+pemesanan -- attr_pemesanan_total_harga
+pemesanan -- attr_pemesanan_created_at
+pemesanan -- attr_pemesanan_updated_at
+pemesanan_fasilitas -- attr_pemesanan_fasilitas_id_pemesanan_fasilitas
+pemesanan_fasilitas -- attr_pemesanan_fasilitas_pemesanan_id
+pemesanan_fasilitas -- attr_pemesanan_fasilitas_fasilitas_id
+pemesanan_fasilitas -- attr_pemesanan_fasilitas_nama_fasilitas
+pemesanan_fasilitas -- attr_pemesanan_fasilitas_tarif_fasilitas_id
+pemesanan_fasilitas -- attr_pemesanan_fasilitas_nama_tarif
+pemesanan_fasilitas -- attr_pemesanan_fasilitas_harga_satuan
+pemesanan_fasilitas -- attr_pemesanan_fasilitas_subtotal
+pemesanan_fasilitas -- attr_pemesanan_fasilitas_created_at
+pemesanan_fasilitas -- attr_pemesanan_fasilitas_updated_at
+riwayat_pemesanan -- attr_riwayat_pemesanan_id_riwayat_pemesanan
+riwayat_pemesanan -- attr_riwayat_pemesanan_pemesanan_id
+riwayat_pemesanan -- attr_riwayat_pemesanan_pengguna_id
+riwayat_pemesanan -- attr_riwayat_pemesanan_status_lama
+riwayat_pemesanan -- attr_riwayat_pemesanan_status_baru
+riwayat_pemesanan -- attr_riwayat_pemesanan_status_pembayaran_lama
+riwayat_pemesanan -- attr_riwayat_pemesanan_status_pembayaran_baru
+riwayat_pemesanan -- attr_riwayat_pemesanan_tanggal_lama
+riwayat_pemesanan -- attr_riwayat_pemesanan_tanggal_baru
+riwayat_pemesanan -- attr_riwayat_pemesanan_catatan
+riwayat_pemesanan -- attr_riwayat_pemesanan_created_at
+riwayat_pemesanan -- attr_riwayat_pemesanan_updated_at
+alternatif_jadwal -- attr_alternatif_jadwal_id_alternatif_jadwal
+alternatif_jadwal -- attr_alternatif_jadwal_pemesanan_id
+alternatif_jadwal -- attr_alternatif_jadwal_tanggal
+alternatif_jadwal -- attr_alternatif_jadwal_status
+alternatif_jadwal -- attr_alternatif_jadwal_catatan
+alternatif_jadwal -- attr_alternatif_jadwal_dijawab_pada
+alternatif_jadwal -- attr_alternatif_jadwal_created_at
+alternatif_jadwal -- attr_alternatif_jadwal_updated_at
+pembayaran -- attr_pembayaran_id_pembayaran
+pembayaran -- attr_pembayaran_kode_pembayaran
+pembayaran -- attr_pembayaran_pemesanan_id
+pembayaran -- attr_pembayaran_jumlah
+pembayaran -- attr_pembayaran_metode
+pembayaran -- attr_pembayaran_dicatat_oleh
+pembayaran -- attr_pembayaran_dibayar_pada
+pembayaran -- attr_pembayaran_catatan
+pembayaran -- attr_pembayaran_created_at
+pembayaran -- attr_pembayaran_updated_at
+
+' Relasi Chen: belah ketupat = relasi; nama relasi ditempel pada sisi garis
+' menuju belah ketupat agar tetap terbaca setelah konversi draw.io.
+fasilitas "1" -- r_fasilitas_tarif : memiliki
+r_fasilitas_tarif -- "N" tarif_fasilitas
+fasilitas "0..1" -- r_fasilitas_rincian : menyediakan
+r_fasilitas_rincian -- "N" pemesanan_fasilitas
+tarif_fasilitas "0..1" -- r_tarif_rincian : dirujuk
+r_tarif_rincian -- "N" pemesanan_fasilitas
+users "1" -- r_users_ajukan : mengajukan
+r_users_ajukan -- "N" pemesanan
+users "0..1" -- r_users_konfirmasi : mengonfirmasi
+r_users_konfirmasi -- "N" pemesanan
+users "0..1" -- r_users_riwayat : mencatat riwayat
+r_users_riwayat -- "N" riwayat_pemesanan
+users "0..1" -- r_users_pembayaran : mencatat pembayaran
+r_users_pembayaran -- "N" pembayaran
+pemesanan "1" -- r_pemesanan_rincian : memuat
+r_pemesanan_rincian -- "N" pemesanan_fasilitas
+pemesanan "1" -- r_pemesanan_riwayat : memiliki riwayat
+r_pemesanan_riwayat -- "N" riwayat_pemesanan
+pemesanan "1" -- r_pemesanan_alternatif : menawarkan
+r_pemesanan_alternatif -- "N" alternatif_jadwal
+pemesanan "1" -- r_pemesanan_pembayaran : dibayar
+r_pemesanan_pembayaran -- "0..1" pembayaran
+
+legend bottom
+  <b>Keterangan</b>
+  Notasi Chen: persegi = entitas, elips = atribut, belah ketupat = relasi.
+  Atribut kunci digarisbawahi dan bertanda (PK); atribut lain memuat penanda
+  (FK), (unique), atau (nullable). Seluruh atribut bisnis ditampilkan.
+  Kardinalitas ditulis sebagai teks: 1 = tepat satu, 0..1 = nol atau satu,
+  N/M = banyak. Nama relasi ditempatkan di samping belah ketupat.
+endlegend
+@enduml

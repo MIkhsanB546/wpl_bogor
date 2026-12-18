@@ -11,7 +11,7 @@ font `Liberation Sans`.
 
 ```
 docs/diagrams/
-├── sumber/     # sumber diagram: .puml (PlantUML) dan .py (ERD/LRS)
+├── sumber/     # sumber diagram PlantUML (.puml)
 ├── render/     # hasil render .svg dan .png 300 DPI
 ├── AUDIT.md    # ringkasan audit dan perbaikan diagram
 └── README.md
@@ -23,27 +23,52 @@ docs/diagrams/
 
 | Diagram | Sumber | Hasil | Keterangan |
 | --- | --- | --- | --- |
-| ERD Chen | `sumber/erd-chen.py` | `render/erd-chen.svg`, `.png` | Entitas persegi, atribut elips, relasi belah ketupat, kardinalitas pada kedua sisi relasi. |
-| LRS | `sumber/lrs.py` | `render/lrs.svg`, `.png` | Seluruh kolom tabel bisnis, PK/FK, nullability, dan garis PK menuju atribut FK. |
+| ERD | `sumber/erd.puml` | `render/erd.svg`, `.png` | Notasi Chen: persegi = entitas, elips = atribut, belah ketupat = relasi; atribut kunci digarisbawahi dan seluruh atribut bisnis ditampilkan dengan penanda PK/FK/unique/nullable; kardinalitas ditulis sebagai teks `1`, `0..1`, `N`/`M`. |
+| LRS | `sumber/lrs.puml` | `render/lrs.svg`, `.png` | Seluruh kolom tabel bisnis, tipe data, PK/FK/unique/nullable, serta relasi berpanah antarentitas dengan kardinalitas berupa teks `1`, `0..1`, `N`/`M`. |
 
-ERD dan LRS digambar dengan generator Python deterministik (`_svgkit.py`) agar
-koordinat, label, dan rute garis ortogonal dapat dipertahankan saat diperbarui.
-Keduanya tidak lagi memakai Graphviz.
+ERD dan LRS ditulis sebagai sumber PlantUML mandiri (tanpa `!include`) agar
+dapat disalin langsung ke draw.io. Keduanya memuat seluruh atribut tabel
+bisnis, bukan hanya primary/foreign key. Tata letak dirender oleh PlantUML;
+di draw.io diagram hasil impor dapat dipindahkan dan disunting sebagai objek
+draw.io biasa. ERD memakai `allowmixing` agar persegi (`rectangle`), elips
+(`usecase`), dan belah ketupat (`<>`) dapat tampil bersama.
+
+Konverter PlantUML draw.io memetakan belah ketupat `<>` menjadi objek
+rhombus, tetapi belum mendukung teks di dalam rhombus tersebut. Karena itu nama
+relasi pada ERD diletakkan pada sisi garis yang menuju belah ketupat. Atribut
+kunci memakai garis bawah karakter (combining low line) sekaligus penanda
+`(PK)` agar garis bawah tetap terlihat setelah dikonversi ke draw.io.
 
 Tabel yang dicakup: `users`, `fasilitas`, `tarif_fasilitas`,
 `pengaturan_sistem`, `kode_sequence`, `pemesanan`, `pemesanan_fasilitas`,
 `riwayat_pemesanan`, `alternatif_jadwal`, dan `pembayaran`.
 
 Primary key tabel bisnis memakai nama tabel, bukan `id` generik: `id_user`,
-`id_fasilitas`, `id_tarif_fasilitas`, `id_pengaturan_sistem`, `id_pemesanan`,
-`id_pemesanan_fasilitas`, `id_riwayat_pemesanan`, `id_alternatif_jadwal`, dan
-`id_pembayaran`. Foreign key tetap memakai nama relasi seperti `pengguna_id`,
-`pemesanan_id`, dan `fasilitas_id`.
+`id_fasilitas`, `id_tarif_fasilitas`, `id_pengaturan_sistem`, `prefix` pada
+`kode_sequence`, `id_pemesanan`, `id_pemesanan_fasilitas`,
+`id_riwayat_pemesanan`, `id_alternatif_jadwal`, dan `id_pembayaran`. Foreign
+key tetap memakai nama relasi seperti `pengguna_id`, `pemesanan_id`, dan
+`fasilitas_id`.
 
 Tabel infrastruktur framework (`sessions`, `cache`, `jobs`,
 `personal_access_tokens`) tidak digambarkan karena bukan entitas bisnis.
 `users` memakai *soft delete* melalui kolom `deleted_at`; penghapusan akun juga
 menganonimkan data pribadi dan mencabut token/sesi.
+
+### Mengimpor ERD dan LRS ke draw.io
+
+1. Buka draw.io, lalu pilih **Arrange > Insert > Advanced > PlantUML**
+   (atau **+ > Advanced > PlantUML**).
+2. Pada dialog PlantUML, pilih opsi **Diagram** agar hasilnya dapat disunting
+   sebagai bentuk draw.io, bukan gambar statis.
+3. Salin seluruh isi `sumber/erd.puml` atau `sumber/lrs.puml`, tempel ke kotak
+   teks, lalu klik **Insert**.
+4. Setelah masuk kanvas, klik ikon pensil pada kontainer PlantUML untuk
+   mengubah kode, atau pindahkan dan sunting objek di dalamnya secara langsung.
+
+Berkas ERD dan LRS sengaja tidak memakai `!include` karena impor PlantUML di
+draw.io tidak membaca berkas gaya terpisah. Gaya yang diperlukan sudah ditulis
+di masing-masing berkas.
 
 ### Use case
 
@@ -155,8 +180,7 @@ pada diagram controller diletakkan sebagai `legend` di bawah diagram.
 
 Prasyarat:
 
-- Python 3 dan Pillow (untuk generator ERD/LRS dan metadata PNG)
-- Inkscape, `rsvg-convert`, atau ImageMagick (konversi SVG ke PNG)
+- Python 3 dan Pillow (untuk metadata 300 DPI pada PNG)
 - Java 17 atau lebih baru
 - PlantUML jar, misalnya dari
   <https://github.com/plantuml/plantuml/releases>
@@ -173,10 +197,8 @@ perintah `plantuml` tersedia di `PATH`, script memakai perintah tersebut.
 
 Script akan:
 
-1. Menjalankan `sumber/erd-chen.py` dan `sumber/lrs.py` untuk menghasilkan SVG,
-   lalu mengonversinya menjadi PNG 300 DPI.
-2. Merender seluruh `*.puml` dengan PlantUML ke SVG dan PNG 300 DPI.
-3. Menyimpan metadata 300 DPI pada semua PNG dan menulis hasil ke
+1. Merender seluruh `*.puml` dengan PlantUML ke SVG dan PNG 300 DPI.
+2. Menyimpan metadata 300 DPI pada semua PNG dan menulis hasil ke
    `docs/diagrams/render/`.
 
 PlantUML dijalankan dengan `PLANTUML_LIMIT_SIZE=12000` agar diagram yang tinggi
@@ -184,12 +206,15 @@ tidak terpotong pada batas bawaan 4096 piksel.
 
 ## Catatan notasi
 
-- ERD memakai notasi Chen: entitas persegi, atribut elips (atribut kunci
-  bergaris bawah), relasi belah ketupat, dan kardinalitas `1`, `N`, `0..1`,
-  `0..N` pada kedua sisi relasi.
-- LRS menampilkan tipe data ringkas, penanda `(PK)`, `(FK)`, `(unique)`, dan
-  `(nullable)`. Garis relasi menghubungkan atribut PK ke atribut FK, bukan
-  sekadar kotak tabel.
+- ERD memakai notasi Chen: persegi untuk entitas, elips untuk seluruh atribut
+  bisnis, dan belah ketupat untuk relasi. Atribut kunci digarisbawahi dengan
+  penanda `(PK)`; atribut lain memuat penanda `(FK)`, `(unique)`, dan
+  `(nullable)`. Kardinalitas ditulis sebagai teks `1`, `0..1`, dan `N`/`M` di
+  dekat ujung garis relasi; nama relasi diletakkan di samping belah ketupat.
+- LRS menampilkan seluruh kolom, tipe data ringkas, dan penanda `(PK)`, `(FK)`,
+  `(unique)`, serta `(nullable)`. Garis relasi antarentitas memakai panah dengan
+  kardinalitas berupa teks `1`, `0..1`, dan `N`/`M`; tidak ada simbol crow's
+  foot. Pemetaan foreign key ke primary key dicantumkan pada keterangan.
 - Activity diagram memakai swimlane aktor dan `Sistem`; hanya pihak yang
   terlibat yang dibuatkan lane. Satu berkas = satu proses, dengan satu initial
   node dan satu final node, serta decision/merge yang eksplisit.

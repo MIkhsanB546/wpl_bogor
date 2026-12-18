@@ -1,0 +1,196 @@
+@startuml
+' LRS basis data WPL Bogor (PlantUML entity).
+' Berkas ini mandiri agar dapat disalin ke Arrange > Insert > Advanced > PlantUML
+' di draw.io tanpa bergantung pada berkas include terpisah.
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 11
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 45
+skinparam classAttributeIconSize 0
+skinparam arrowColor black
+skinparam arrowFontColor black
+skinparam entityBackgroundColor white
+skinparam entityBorderColor black
+skinparam entityFontColor black
+skinparam legendBackgroundColor white
+skinparam legendBorderColor black
+skinparam legendFontColor black
+hide circle
+hide empty members
+
+title LRS — Basis Data Sistem Informasi WPL Bogor
+
+entity "users" as users {
+  {field} **id_user** : bigint (PK)
+  {field} kode_pengguna : char(12) (unique)
+  {field} nama : varchar(100)
+  {field} email : varchar(150) (unique)
+  {field} password : varchar(255)
+  {field} role : enum('pengunjung','admin','super_admin')
+  {field} nomor_telepon : varchar(20) (nullable)
+  {field} aktif : boolean
+  {field} token_ingat : varchar(100) (nullable)
+  {field} created_at : timestamp (nullable)
+  {field} updated_at : timestamp (nullable)
+  {field} deleted_at : timestamp (nullable)
+}
+
+entity "fasilitas" as fasilitas {
+  {field} **id_fasilitas** : bigint (PK)
+  {field} kode_fasilitas : char(5) (unique)
+  {field} nama : varchar(100)
+  {field} slug : varchar(120) (unique)
+  {field} deskripsi : text (nullable)
+  {field} aktif : boolean
+  {field} urutan : smallint
+  {field} created_at : timestamp (nullable)
+  {field} updated_at : timestamp (nullable)
+}
+
+entity "tarif_fasilitas" as tarif_fasilitas {
+  {field} **id_tarif_fasilitas** : bigint (PK)
+  {field} fasilitas_id : bigint (FK)
+  {field} nama : varchar(100)
+  {field} harga : integer
+  {field} satuan : varchar(20)
+  {field} aktif : boolean
+  {field} urutan : smallint
+  {field} created_at : timestamp (nullable)
+  {field} updated_at : timestamp (nullable)
+}
+
+entity "pengaturan_sistem" as pengaturan_sistem {
+  {field} **id_pengaturan_sistem** : bigint (PK)
+  {field} kunci : varchar(100) (unique)
+  {field} nilai : text (nullable)
+  {field} keterangan : varchar(150) (nullable)
+  {field} created_at : timestamp (nullable)
+  {field} updated_at : timestamp (nullable)
+}
+
+entity "kode_sequence" as kode_sequence {
+  {field} **prefix** : varchar(20) (PK)
+  {field} urutan : integer
+  {field} created_at : timestamp (nullable)
+  {field} updated_at : timestamp (nullable)
+}
+
+entity "pemesanan" as pemesanan {
+  {field} **id_pemesanan** : bigint (PK)
+  {field} kode_pemesanan : char(11) (unique)
+  {field} pengguna_id : bigint (FK)
+  {field} nama_kelompok : varchar(150)
+  {field} jenis_kelompok : varchar(100)
+  {field} tanggal_kunjungan : date
+  {field} jumlah_anak : smallint
+  {field} jumlah_dewasa : smallint
+  {field} jumlah_peserta : smallint
+  {field} jumlah_snack : smallint
+  {field} harga_snack : integer
+  {field} subtotal_snack : integer
+  {field} catatan : text (nullable)
+  {field} status : varchar(40)
+  {field} status_pembayaran : varchar(20)
+  {field} dikonfirmasi_oleh : bigint (FK, nullable)
+  {field} total_harga : integer
+  {field} created_at : timestamp (nullable)
+  {field} updated_at : timestamp (nullable)
+}
+
+entity "pemesanan_fasilitas" as pemesanan_fasilitas {
+  {field} **id_pemesanan_fasilitas** : bigint (PK)
+  {field} pemesanan_id : bigint (FK)
+  {field} fasilitas_id : bigint (FK, nullable)
+  {field} nama_fasilitas : varchar(100)
+  {field} tarif_fasilitas_id : bigint (FK, nullable)
+  {field} nama_tarif : varchar(100) (nullable)
+  {field} harga_satuan : integer
+  {field} subtotal : integer
+  {field} created_at : timestamp (nullable)
+  {field} updated_at : timestamp (nullable)
+}
+
+entity "riwayat_pemesanan" as riwayat_pemesanan {
+  {field} **id_riwayat_pemesanan** : bigint (PK)
+  {field} pemesanan_id : bigint (FK)
+  {field} pengguna_id : bigint (FK, nullable)
+  {field} status_lama : varchar(40) (nullable)
+  {field} status_baru : varchar(40)
+  {field} status_pembayaran_lama : varchar(20) (nullable)
+  {field} status_pembayaran_baru : varchar(20) (nullable)
+  {field} tanggal_lama : date (nullable)
+  {field} tanggal_baru : date (nullable)
+  {field} catatan : text (nullable)
+  {field} created_at : timestamp (nullable)
+  {field} updated_at : timestamp (nullable)
+}
+
+entity "alternatif_jadwal" as alternatif_jadwal {
+  {field} **id_alternatif_jadwal** : bigint (PK)
+  {field} pemesanan_id : bigint (FK)
+  {field} tanggal : date
+  {field} status : varchar(20)
+  {field} catatan : text (nullable)
+  {field} dijawab_pada : timestamp (nullable)
+  {field} created_at : timestamp (nullable)
+  {field} updated_at : timestamp (nullable)
+}
+
+entity "pembayaran" as pembayaran {
+  {field} **id_pembayaran** : bigint (PK)
+  {field} kode_pembayaran : char(11) (unique)
+  {field} pemesanan_id : bigint (FK, unique)
+  {field} jumlah : integer
+  {field} metode : varchar(30)
+  {field} dicatat_oleh : bigint (FK, nullable)
+  {field} dibayar_pada : datetime
+  {field} catatan : text (nullable)
+  {field} created_at : timestamp (nullable)
+  {field} updated_at : timestamp (nullable)
+}
+
+' ==================== RELASI ====================
+' Garis relasi memakai panah; kardinalitas ditulis sebagai teks di dekat
+' ujung panah: 1 = tepat satu, 0..1 = nol atau satu, N/M = banyak.
+users "1" --> "N" pemesanan : mengajukan
+users "0..1" --> "N" pemesanan : konfirmasi
+users "0..1" --> "N" riwayat_pemesanan : pelaku
+users "0..1" --> "N" pembayaran : pencatat
+
+fasilitas "1" --> "N" tarif_fasilitas : memiliki
+fasilitas "0..1" --> "N" pemesanan_fasilitas : rincian
+tarif_fasilitas "0..1" --> "N" pemesanan_fasilitas : dirujuk
+
+pemesanan "1" --> "N" pemesanan_fasilitas : memuat
+pemesanan "1" --> "N" riwayat_pemesanan : riwayat
+pemesanan "1" --> "N" alternatif_jadwal : alternatif
+pemesanan "1" --> "0..1" pembayaran : dibayar
+
+legend bottom
+  <b>Keterangan</b>
+  PK = primary key, FK = foreign key, unique = nilai unik, nullable = boleh kosong.
+  Garis relasi memakai panah; kardinalitas ditulis sebagai teks:
+  1 = tepat satu, 0..1 = nol atau satu, N/M = banyak.
+  Foreign key -> primary key:
+  pemesanan.pengguna_id, pemesanan.dikonfirmasi_oleh -> users.id_user
+  pemesanan_fasilitas.pemesanan_id -> pemesanan.id_pemesanan
+  pemesanan_fasilitas.fasilitas_id -> fasilitas.id_fasilitas
+  pemesanan_fasilitas.tarif_fasilitas_id -> tarif_fasilitas.id_tarif_fasilitas
+  riwayat_pemesanan.pemesanan_id -> pemesanan.id_pemesanan
+  riwayat_pemesanan.pengguna_id -> users.id_user
+  alternatif_jadwal.pemesanan_id -> pemesanan.id_pemesanan
+  pembayaran.pemesanan_id -> pemesanan.id_pemesanan
+  pembayaran.dicatat_oleh -> users.id_user
+  tarif_fasilitas.fasilitas_id -> fasilitas.id_fasilitas
+  Unique komposit: pemesanan_fasilitas(pemesanan_id, fasilitas_id) dan
+  alternatif_jadwal(pemesanan_id, tanggal).
+  Nilai status pemesanan: menunggu_persetujuan, menunggu_konfirmasi_alternatif,
+  disetujui, ditolak, dibatalkan, selesai. Status pembayaran: belum_dibayar, lunas.
+  Status alternatif jadwal: ditawarkan, diterima, ditolak.
+  Tabel <b>pengaturan_sistem</b> dan <b>kode_sequence</b> tidak memiliki foreign key.
+endlegend
+@enduml
