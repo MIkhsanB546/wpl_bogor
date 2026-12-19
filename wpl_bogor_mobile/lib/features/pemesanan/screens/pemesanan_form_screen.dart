@@ -45,7 +45,7 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
     _dewasaController.addListener(_perbaruiPerkiraan);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
-        context.read<MasterDataProvider>().load();
+        context.read<MasterDataProvider>().load(paksa: true);
       }
     });
   }
@@ -73,7 +73,7 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
   int get _hargaSnack {
     final harga = context.read<MasterDataProvider>().kontak?.hargaSnack ?? 0;
 
-    return harga > 0 ? harga : 5000;
+    return harga > 0 ? harga : 0;
   }
 
   int get _hargaLayananPerOrang {
@@ -100,7 +100,12 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
 
   int get _estimasiTotal => _biayaLayanan + _biayaSnack;
 
-  Widget _barisBiaya(String label, String rincian, int nilai) {
+  Widget _barisBiaya(
+    String label,
+    String rincian,
+    int nilai, {
+    String? nilaiTeks,
+  }) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -125,7 +130,7 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
         ),
         const SizedBox(width: 8),
         Text(
-          formatRupiah(nilai),
+          nilaiTeks ?? formatRupiah(nilai),
           style: const TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w600,
@@ -261,6 +266,9 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
   Widget build(BuildContext context) {
     final masterData = context.watch<MasterDataProvider>();
     final pemesanan = context.watch<PemesananProvider>();
+    final hargaSnack = _hargaSnack;
+    final jumlahSnack = _jumlahSnack;
+    final snackGratis = hargaSnack == 0;
 
     return Scaffold(
       appBar: AppBar(
@@ -425,10 +433,12 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
                       FilteringTextInputFormatter.digitsOnly,
                     ],
                     decoration: InputDecoration(
-                      labelText:
-                          'Jumlah snack (${formatRupiah(_hargaSnack)}/porsi)',
-                      helperText:
-                          'Otomatis mengikuti jumlah anak, bisa diubah.',
+                      labelText: snackGratis
+                          ? 'Jumlah snack (Gratis)'
+                          : 'Jumlah snack (${formatRupiah(hargaSnack)}/porsi)',
+                      helperText: snackGratis
+                          ? 'Snack gratis, terisi otomatis sesuai jumlah anak.'
+                          : 'Otomatis mengikuti jumlah anak, bisa diubah.',
                     ),
                     onChanged: (_) {
                       setState(() {
@@ -530,15 +540,24 @@ class _PemesananFormScreenState extends State<PemesananFormScreen> {
                           _barisBiaya(
                             'Biaya layanan',
                             '${formatRupiah(_hargaLayananPerOrang)}/orang × '
-                            '$_jumlahPeserta orang',
+                                '$_jumlahPeserta orang',
                             _biayaLayanan,
                           ),
                           const SizedBox(height: 4),
                           _barisBiaya(
                             'Biaya snack',
-                            '${formatRupiah(_hargaSnack)}/porsi × '
-                            '$_jumlahSnack porsi',
+                            jumlahSnack == 0
+                                ? 'Tidak memesan snack'
+                                : snackGratis
+                                ? 'Snack gratis'
+                                : '${formatRupiah(hargaSnack)}/porsi × '
+                                      '$jumlahSnack porsi',
                             _biayaSnack,
+                            nilaiTeks: jumlahSnack == 0
+                                ? formatRupiah(0)
+                                : snackGratis
+                                ? 'Gratis'
+                                : formatRupiah(_biayaSnack),
                           ),
                           const Divider(height: 14),
                           Row(
