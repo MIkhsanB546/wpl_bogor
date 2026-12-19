@@ -35,24 +35,20 @@
                 Kelola pemesanan, fasilitas, tarif, dan kontak yang tampil di aplikasi pengunjung.
             </p>
             <div class="mt-4 flex flex-wrap gap-2">
-                <a href="{{ route('admin.pemesanan.index') }}" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800">
+                <a href="{{ route('admin.pemesanan.index') }}"
+                    class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800">
                     Kelola Pemesanan
                 </a>
-                <a href="{{ route('admin.fasilitas.index') }}" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                <a href="{{ route('admin.fasilitas.index') }}"
+                    class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
                     Kelola Fasilitas
                 </a>
-                <a href="{{ route('admin.pengaturan.edit') }}" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                <a href="{{ route('admin.pengaturan.edit') }}"
+                    class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
                     Pengaturan Kontak
                 </a>
             </div>
         </div>
 
-        <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-            <h2 class="text-base font-semibold">Fondasi selesai</h2>
-            <p class="mt-2 text-sm leading-6 text-slate-600">
-                Autentikasi API, login admin, role, master data, dan alur pemesanan dasar sudah aktif.
-                Modul alternatif jadwal, pembayaran, dan laporan akan ditambahkan bertahap.
-            </p>
-        </div>
     </div>
 @endsection
