@@ -1,0 +1,207 @@
+@startuml
+' Gaya global diagram: hitam putih, tanpa bayangan, garis tegas.
+' Ditulis mandiri tanpa !include agar dapat disalin langsung ke draw.io.
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 11
+skinparam linetype ortho
+skinparam nodesep 80
+skinparam ranksep 90
+skinparam classAttributeIconSize 0
+skinparam arrowColor black
+skinparam arrowFontColor black
+skinparam legendBackgroundColor white
+skinparam legendBorderColor black
+skinparam legendFontColor black
+hide circle
+hide empty members
+top to bottom direction
+title Diagram Kelas — Tabel Basis Data (Sederhana)
+
+class "users" as users {
+  - id_user : bigint
+  - kode_pengguna : char(12)
+  - nama : varchar(100)
+  - email : varchar(150)
+  - password : varchar(255)
+  - role : Role
+  - nomor_telepon : varchar(20)
+  - aktif : boolean
+  - token_ingat : varchar(100)
+  - deleted_at : timestamp
+  --
+  + index()
+  + create()
+  + store()
+  + edit()
+  + update()
+  + ubahStatus()
+  + destroy()
+  + register()
+  + login()
+  + updatePassword()
+}
+
+class "pemesanan" as pemesanan {
+  - id_pemesanan : bigint
+  - kode_pemesanan : char(11)
+  - pengguna_id : bigint
+  - nama_kelompok : varchar(150)
+  - jenis_kelompok : varchar(100)
+  - tanggal_kunjungan : date
+  - jumlah_anak : smallint
+  - jumlah_dewasa : smallint
+  - jumlah_peserta : smallint
+  - jumlah_snack : smallint
+  - harga_snack : int
+  - subtotal_snack : int
+  - catatan : text
+  - status : StatusPemesanan
+  - status_pembayaran : StatusPembayaran
+  - dikonfirmasi_oleh : bigint
+  - total_harga : int
+  --
+  + index()
+  + create()
+  + store()
+  + show()
+  + edit()
+  + update()
+  + batalkan()
+  + setujui()
+  + tolak()
+  + tawarkanAlternatif()
+  + terimaAlternatif()
+  + tolakAlternatif()
+  + catatPembayaran()
+  + selesaikan()
+}
+
+class "pemesanan_fasilitas" as pemesanan_fasilitas {
+  - id_pemesanan_fasilitas : bigint
+  - pemesanan_id : bigint
+  - fasilitas_id : bigint
+  - tarif_fasilitas_id : bigint
+  - nama_fasilitas : varchar(100)
+  - nama_tarif : varchar(100)
+  - harga_satuan : int
+  - subtotal : int
+  --
+  + store()
+  + update()
+}
+
+class "fasilitas" as fasilitas {
+  - id_fasilitas : bigint
+  - kode_fasilitas : char(5)
+  - nama : varchar(100)
+  - slug : varchar(120)
+  - deskripsi : text
+  - aktif : boolean
+  - urutan : smallint
+  --
+  + index()
+  + create()
+  + store()
+  + edit()
+  + update()
+  + destroy()
+}
+
+class "tarif_fasilitas" as tarif_fasilitas {
+  - id_tarif_fasilitas : bigint
+  - fasilitas_id : bigint
+  - nama : varchar(100)
+  - harga : int
+  - satuan : varchar(20)
+  - aktif : boolean
+  - urutan : smallint
+  --
+  + create()
+  + store()
+  + edit()
+  + update()
+  + destroy()
+}
+
+class "pembayaran" as pembayaran {
+  - id_pembayaran : bigint
+  - kode_pembayaran : char(11)
+  - pemesanan_id : bigint
+  - jumlah : int
+  - metode : varchar(30)
+  - dicatat_oleh : bigint
+  - dibayar_pada : timestamp
+  - catatan : text
+  --
+  + catatPembayaran()
+}
+
+class "riwayat_pemesanan" as riwayat_pemesanan {
+  - id_riwayat_pemesanan : bigint
+  - pemesanan_id : bigint
+  - pengguna_id : bigint
+  - status_lama : varchar(40)
+  - status_baru : varchar(40)
+  - status_pembayaran_lama : varchar(20)
+  - status_pembayaran_baru : varchar(20)
+  - tanggal_lama : date
+  - tanggal_baru : date
+  - catatan : text
+  --
+  + store()
+  + update()
+  + batalkan()
+  + setujui()
+  + tolak()
+  + tawarkanAlternatif()
+  + terimaAlternatif()
+  + tolakAlternatif()
+  + catatPembayaran()
+  + selesaikan()
+}
+
+class "alternatif_jadwal" as alternatif_jadwal {
+  - id_alternatif_jadwal : bigint
+  - pemesanan_id : bigint
+  - tanggal : date
+  - status : StatusAlternatif
+  - catatan : text
+  - dijawab_pada : timestamp
+  --
+  + tawarkanAlternatif()
+  + terimaAlternatif()
+  + tolakAlternatif()
+  + batalkan()
+}
+
+' ==================== RELASI BASIS DATA ====================
+' FK nullable: pemesanan.dikonfirmasi_oleh, riwayat_pemesanan.pengguna_id,
+' pembayaran.dicatat_oleh, pemesanan_fasilitas.fasilitas_id,
+' dan pemesanan_fasilitas.tarif_fasilitas_id.
+users "1" -- "0..*" pemesanan : ajukan
+pemesanan "0..*" -- "0..1" users : konfirmasi
+users "0..1" -- "0..*" riwayat_pemesanan : pelaku
+users "0..1" -- "0..*" pembayaran : mencatat
+
+pemesanan "1" *-- "1..*" pemesanan_fasilitas : memuat
+pemesanan "1" *-- "0..*" riwayat_pemesanan : riwayat
+pemesanan "1" *-- "0..*" alternatif_jadwal : alternatif
+pemesanan "1" -- "0..1" pembayaran : pembayaran
+
+fasilitas "1" *-- "0..*" tarif_fasilitas : tarif
+fasilitas "0..1" -- "0..*" pemesanan_fasilitas : dirujuk
+tarif_fasilitas "0..1" -- "0..*" pemesanan_fasilitas : dirujuk
+
+legend bottom
+  **Keterangan**
+  * Nama kelas adalah nama tabel basis data, tanpa stereotype.
+  * Atribut adalah kolom tabel; operasi adalah method controller yang mengelola tabel tersebut.
+  * Untuk tabel rincian/riwayat, operasi mengikuti method controller pemicunya.
+  * Service, controller, enum, dan kelas utilitas tidak ditampilkan.
+  * `pengaturan_sistem` tidak ditampilkan karena tidak memiliki relasi foreign key.
+  * `*--` menandai komposisi dengan foreign key `ON DELETE CASCADE`.
+endlegend
+
+@enduml

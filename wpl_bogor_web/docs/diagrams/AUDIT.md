@@ -177,6 +177,14 @@ Perbaikan:
 
 - Empat class diagram ditulis ulang dengan tiga kompartemen: nama, atribut, dan
   operasi.
+- Diagram kelas model basis data sederhana ditambahkan sebagai view terpisah.
+  Nama kelas memakai nama tabel (`users`, `pemesanan`, `pemesanan_fasilitas`,
+  `fasilitas`, `tarif_fasilitas`, `pembayaran`, `riwayat_pemesanan`,
+  `alternatif_jadwal`) tanpa stereotype dan tanpa ikon kelas. Atribut memakai
+  kolom tabel, sedangkan operasi memakai method controller yang mengelola
+  tabel tersebut, termasuk CRUD dan transisi status. Tidak memuat service,
+  controller, enum, atau kelas utilitas; `pengaturan_sistem` dikecualikan
+  karena tidak memiliki relasi.
 - Visibility memakai `+` (publik), `-` (privat), dan `#` (proteksi), sesuai
   method nyata pada model, service, dan controller.
 - Asosiasi domain memakai multiplicity sesuai foreign key: `Pemesanan "1" --*
@@ -234,13 +242,15 @@ Perbaikan:
 
 ## Hasil validasi
 
-- Render penuh berhasil tanpa error PlantUML: **53 diagram** terdiri dari
-  2 diagram basis data, 3 use case, 21 activity, 23 sequence, dan 4 class.
+- Render penuh berhasil tanpa error PlantUML: **55 diagram** terdiri dari
+  2 diagram basis data, 3 use case, 21 activity, 24 sequence, dan 5 class.
 - Setiap diagram menghasilkan pasangan SVG dan PNG di `docs/diagrams/render/`.
 - Seluruh PNG memiliki metadata **300 DPI**. Contoh ukuran:
   - `erd.png` 3549 × 8854;
   - `lrs.png` 3508 × 3614;
-  - `class-diagram.png` 3243 × 6415.
+  - `class-diagram.png` 3243 × 6415;
+  - `class-diagram-database-simplified.png` 3048 × 4376;
+  - `sequence-24-pemesanan-kunjungan-baru.png` 3857 × 2463.
 - Tidak ada PNG yang terpotong; `PLANTUML_LIMIT_SIZE=12000` dipakai untuk
   diagram tinggi.
 - Pemeriksaan visual: tidak ada teks yang bertumpuk dengan garis secara

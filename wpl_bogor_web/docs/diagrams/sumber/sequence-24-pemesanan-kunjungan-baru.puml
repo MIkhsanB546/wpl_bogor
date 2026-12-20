@@ -1,0 +1,51 @@
+@startuml
+!include _style.iuml
+autonumber
+hide footbox
+title Sequence — Pemesanan Kunjungan Baru
+
+actor "Pengunjung" as P
+participant "Halaman Form Pemesanan" as UI
+participant "PemesananSayaController" as C
+participant "PemesananService" as S
+participant "Fasilitas" as F
+participant "Pemesanan" as PM
+participant "PemesananFasilitas" as PF
+participant "RiwayatPemesanan" as R
+
+P -> UI : buka halaman pemesanan
+UI -> C : GET /pemesanan/baru
+activate C
+C -> F : ambil fasilitas aktif
+F --> C : daftar fasilitas
+C --> UI : form pemesanan
+deactivate C
+UI --> P : tampilkan form
+
+P -> UI : isi data kunjungan dan pilih fasilitas
+UI -> C : POST /pemesanan
+activate C
+C -> S : buat(user, data)
+activate S
+S -> PM : create(status menunggu persetujuan,\nstatus pembayaran belum dibayar)
+activate PM
+PM -> PM : buat kode pemesanan otomatis
+PM --> S : pemesanan
+deactivate PM
+
+loop Setiap fasilitas terpilih
+  S -> PF : create(snapshot nama dan harga)
+  PF --> S : rincian fasilitas
+end
+
+S -> PM : update total harga
+PM --> S : total harga tersimpan
+S -> R : catat riwayat awal
+R --> S : riwayat
+S --> C : pemesanan beserta relasinya
+deactivate S
+C --> UI : redirect ke detail pemesanan
+UI --> P : tampilkan detail pemesanan\n(status menunggu persetujuan)
+deactivate C
+
+@enduml

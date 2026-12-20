@@ -55,20 +55,28 @@ Tabel infrastruktur framework (`sessions`, `cache`, `jobs`,
 `users` memakai *soft delete* melalui kolom `deleted_at`; penghapusan akun juga
 menganonimkan data pribadi dan mencabut token/sesi.
 
-### Mengimpor ERD dan LRS ke draw.io
+### Mengimpor diagram ke draw.io
 
 1. Buka draw.io, lalu pilih **Arrange > Insert > Advanced > PlantUML**
    (atau **+ > Advanced > PlantUML**).
 2. Pada dialog PlantUML, pilih opsi **Diagram** agar hasilnya dapat disunting
    sebagai bentuk draw.io, bukan gambar statis.
-3. Salin seluruh isi `sumber/erd.puml` atau `sumber/lrs.puml`, tempel ke kotak
-   teks, lalu klik **Insert**.
+3. Salin seluruh isi berkas sumber mandiri (ERD, LRS, atau diagram kelas model
+   basis data sederhana), tempel ke kotak teks, lalu klik **Insert**.
 4. Setelah masuk kanvas, klik ikon pensil pada kontainer PlantUML untuk
    mengubah kode, atau pindahkan dan sunting objek di dalamnya secara langsung.
 
-Berkas ERD dan LRS sengaja tidak memakai `!include` karena impor PlantUML di
-draw.io tidak membaca berkas gaya terpisah. Gaya yang diperlukan sudah ditulis
-di masing-masing berkas.
+Berkas ERD, LRS, dan diagram kelas model basis data sederhana sengaja tidak
+memakai `!include` karena impor PlantUML di draw.io tidak membaca berkas gaya
+terpisah. Gaya yang diperlukan sudah ditulis di masing-masing berkas.
+
+PlantUML di draw.io adalah implementasi parsial yang berjalan di browser, bukan
+renderer PlantUML resmi. Tata letak, `skinparam linetype ortho`, jarak node,
+gaya package, `legend`, dan sebagian direktif lain dapat diabaikan atau
+dirender berbeda, sehingga posisi kotak dan garis tidak identik dengan hasil
+`render/`. Untuk diagram kelas model basis data sederhana, `hide circle` sudah
+ditulis langsung di berkas agar ikon kelas tidak tampil, dan stereotype
+`<<entity>>` dihapus agar nama kelas hanya berupa nama tabel.
 
 ### Use case
 
@@ -155,17 +163,28 @@ validasi, keputusan, serta perulangan.
 | `sequence-21-ekspor-pdf` | Ekspor laporan ke PDF. |
 | `sequence-22-ekspor-excel` | Ekspor laporan ke Excel. |
 | `sequence-23-kelola-pengaturan-sistem` | Tampilan dan penyimpanan pengaturan sistem. |
+| `sequence-24-pemesanan-kunjungan-baru` | Pemesanan kunjungan baru: buka form, isi data, simpan pemesanan, rincian fasilitas, dan riwayat awal. |
 
 ### Class diagram
 
-Class diagram dipecah menjadi empat view agar tetap terbaca:
+Class diagram dipecah menjadi lima view agar tetap terbaca:
 
 | Diagram | Sumber | Cakupan |
 | --- | --- | --- |
+| Model basis data sederhana | `sumber/class-diagram-database-simplified.puml` | Hanya tabel basis data yang memiliki relasi; nama kelas = nama tabel, operasi = method controller pengelola tabel; tanpa service, controller, enum, atau kelas utilitas. |
 | Model domain dan layanan | `sumber/class-diagram.puml` | Model Eloquent, enum, service, dan utilitas kode. |
 | Controller Web | `sumber/class-diagram-controller-web.puml` | `BerandaController`, `AuthController`, `AkunController`, `PemesananSayaController`. |
 | Controller Admin | `sumber/class-diagram-controller-admin.puml` | 8 controller area admin. |
 | Controller API V1 | `sumber/class-diagram-controller-api.puml` | 5 controller API mobile. |
+
+Diagram model basis data sederhana memakai nama tabel sebagai nama kelas:
+`users`, `pemesanan`, `pemesanan_fasilitas`, `fasilitas`, `tarif_fasilitas`,
+`pembayaran`, `riwayat_pemesanan`, dan `alternatif_jadwal`. Nama kelas
+ditampilkan polos tanpa stereotype dan tanpa ikon kelas. Atribut adalah kolom
+tabel, sedangkan operasi adalah method controller yang mengelola tabel
+tersebut (CRUD dan transisi status); untuk tabel rincian/riwayat, operasi
+mengikuti method controller pemicunya. `pengaturan_sistem` tidak ditampilkan
+karena tidak memiliki relasi foreign key.
 
 Setiap class memakai tiga kompartemen (nama, atribut, operasi) dengan
 visibility `+`, `-`, atau `#`. Controller dan service pada kode aslinya
