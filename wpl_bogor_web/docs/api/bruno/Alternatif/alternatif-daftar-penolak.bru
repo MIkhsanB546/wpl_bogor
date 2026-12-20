@@ -1,0 +1,42 @@
+meta {
+  name: Daftar pemesanan menunggu konfirmasi alternatif (penolak)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/pemesanan
+  body: none
+  auth: bearer
+}
+
+params:query {
+  status: menunggu_konfirmasi_alternatif
+}
+
+auth:bearer {
+  token: {{tokenLarasati}}
+}
+
+script:post-response {
+  const daftar = res.getBody().data;
+  const target = daftar.find(function (pemesanan) {
+    return pemesanan.nama_kelompok === "Kelas 4B SD Harapan";
+  }) || daftar[0];
+
+  if (target) {
+    bru.setEnvVar("pemesananAltTolak", target.id);
+  }
+}
+
+tests {
+  test("status 200 dan ada pemesanan menunggu konfirmasi alternatif", function () {
+    expect(res.getStatus()).to.equal(200);
+    const body = res.getBody();
+    expect(body.success).to.equal(true);
+    expect(body.data).to.be.an("array").and.not.empty;
+    body.data.forEach(function (pemesanan) {
+      expect(pemesanan.status).to.equal("menunggu_konfirmasi_alternatif");
+    });
+  });
+}

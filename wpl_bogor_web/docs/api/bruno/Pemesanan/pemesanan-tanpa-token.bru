@@ -1,0 +1,18 @@
+meta {
+  name: Detail pemesanan tanpa token ditolak
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/pemesanan/{{pemesananId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 401 tanpa token", function () {
+    expect(res.getStatus()).to.equal(401);
+    expect(res.getBody().success).to.equal(false);
+  });
+}

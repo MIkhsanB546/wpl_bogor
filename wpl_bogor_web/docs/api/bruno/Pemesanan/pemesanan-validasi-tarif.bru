@@ -1,0 +1,39 @@
+meta {
+  name: Validasi fasilitas berbayar wajib memilih tarif
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/pemesanan
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "nama_kelompok": "Sekolah Uji Otomatis",
+    "jenis_kelompok": "Sekolah",
+    "tanggal_kunjungan": "2099-01-01",
+    "jumlah_anak": 1,
+    "jumlah_dewasa": 0,
+    "fasilitas": [
+      {
+        "fasilitas_id": {{fasilitasId}}
+      }
+    ]
+  }
+}
+
+tests {
+  test("status 422 dan pesan kesalahan tarif fasilitas", function () {
+    expect(res.getStatus()).to.equal(422);
+    const body = res.getBody();
+    expect(body.success).to.equal(false);
+    expect(body.errors).to.have.property("fasilitas.0.tarif_fasilitas_id");
+  });
+}

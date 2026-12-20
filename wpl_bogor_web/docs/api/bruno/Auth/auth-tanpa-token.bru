@@ -1,0 +1,20 @@
+meta {
+  name: Akses profil tanpa token ditolak
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/profil
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 401 tanpa token", function () {
+    expect(res.getStatus()).to.equal(401);
+    const body = res.getBody();
+    expect(body.success).to.equal(false);
+    expect(body.message).to.be.a("string").and.not.empty;
+  });
+}

@@ -1,12 +1,11 @@
 meta {
   name: Batalkan pemesanan
   type: http
-  seq: 4
+  seq: 5
 }
 
-
 post {
-  url: {{baseUrl}}/pemesanan/{{pemesanan}}/batalkan
+  url: {{baseUrl}}/pemesanan/{{pemesananId}}/batalkan
   body: json
   auth: inherit
 }
@@ -17,6 +16,18 @@ headers {
 
 body:json {
   {
-  "alasan": "Contoh alasan pembatalan."
+    "alasan": "Dibatalkan oleh pengujian Bruno."
+  }
 }
+
+tests {
+  test("status 200 dan status berubah menjadi dibatalkan", function () {
+    expect(res.getStatus()).to.equal(200);
+    const body = res.getBody();
+    expect(body.success).to.equal(true);
+    expect(body.data.status).to.equal("dibatalkan");
+    expect(body.data.riwayat.some(function (riwayat) {
+      return riwayat.status_baru === "dibatalkan";
+    })).to.equal(true);
+  });
 }

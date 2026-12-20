@@ -4,9 +4,22 @@ meta {
   seq: 3
 }
 
-
 get {
-  url: {{baseUrl}}/pemesanan/{{pemesanan}}
+  url: {{baseUrl}}/pemesanan/{{pemesananId}}
   body: none
   auth: inherit
+}
+
+tests {
+  test("status 200 dan detail pemesanan lengkap", function () {
+    expect(res.getStatus()).to.equal(200);
+    const body = res.getBody();
+    expect(body.success).to.equal(true);
+    expect(body.data.id).to.equal(Number(bru.getEnvVar("pemesananId")));
+    expect(body.data.status).to.equal("menunggu_persetujuan");
+    expect(body.data.fasilitas).to.be.an("array").with.lengthOf(2);
+    expect(body.data.riwayat).to.be.an("array").and.not.empty;
+    expect(body.data.alternatif_jadwal).to.be.an("array");
+    expect(body.data.pembayaran).to.equal(null);
+  });
 }

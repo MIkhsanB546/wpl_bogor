@@ -4,7 +4,6 @@ meta {
   seq: 2
 }
 
-
 post {
   url: {{baseUrl}}/auth/login
   body: json
@@ -17,7 +16,24 @@ headers {
 
 body:json {
   {
-  "email": "pengunjung@example.test",
-  "password": "kata-sandi-contoh"
+    "email": "{{testEmail}}",
+    "password": "{{testPassword}}"
+  }
 }
+
+script:post-response {
+  bru.setEnvVar("token", res.getBody().data.token);
+}
+
+tests {
+  test("status 200 dan response sukses", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().success).to.equal(true);
+  });
+
+  test("login mengembalikan token untuk user yang terdaftar", function () {
+    const data = res.getBody().data;
+    expect(data.user.email).to.equal(bru.getEnvVar("testEmail"));
+    expect(data.token).to.be.a("string").and.not.empty;
+  });
 }

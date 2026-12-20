@@ -1,0 +1,39 @@
+meta {
+  name: Tolak semua alternatif jadwal
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/pemesanan/{{pemesananAltTolak}}/alternatif/tolak
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "alasan": "Jadwal alternatif tidak sesuai."
+  }
+}
+
+auth:bearer {
+  token: {{tokenLarasati}}
+}
+
+tests {
+  test("status 200 dan semua alternatif berstatus ditolak", function () {
+    expect(res.getStatus()).to.equal(200);
+    const body = res.getBody();
+    expect(body.success).to.equal(true);
+    expect(body.message).to.include("Semua alternatif jadwal ditolak");
+    expect(body.data.status).to.equal("menunggu_persetujuan");
+    expect(body.data.alternatif_jadwal).to.be.an("array").and.not.empty;
+    body.data.alternatif_jadwal.forEach(function (alternatif) {
+      expect(alternatif.status).to.equal("ditolak");
+    });
+  });
+}

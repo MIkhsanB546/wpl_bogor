@@ -1,0 +1,18 @@
+meta {
+  name: Token akun yang dihapus ditolak
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/profil
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status 401 setelah akun dihapus", function () {
+    expect(res.getStatus()).to.equal(401);
+    expect(res.getBody().success).to.equal(false);
+  });
+}

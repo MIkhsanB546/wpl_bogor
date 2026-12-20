@@ -1,9 +1,8 @@
 meta {
   name: Hapus akun pengunjung
   type: http
-  seq: 4
+  seq: 3
 }
-
 
 delete {
   url: {{baseUrl}}/profil
@@ -17,12 +16,21 @@ headers {
 
 body:json {
   {
-  "password": "kata-sandi-contoh"
-}
+    "password": "{{testPasswordBaru}}"
+  }
 }
 
 docs {
   Akun dihapus lunak dan data pribadinya dianonimkan; riwayat pemesanan tetap
   disimpan untuk admin. Penghapusan ditolak selama masih ada pemesanan
   menunggu persetujuan, menunggu konfirmasi alternatif, atau disetujui.
+}
+
+tests {
+  test("status 200 dan akun berhasil dihapus", function () {
+    expect(res.getStatus()).to.equal(200);
+    const body = res.getBody();
+    expect(body.success).to.equal(true);
+    expect(body.message).to.equal("Akun berhasil dihapus.");
+  });
 }

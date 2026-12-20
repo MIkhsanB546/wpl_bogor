@@ -1,0 +1,22 @@
+meta {
+  name: Token yang sudah logout ditolak
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/profil
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenLarasati}}
+}
+
+tests {
+  test("status 401 setelah token dicabut", function () {
+    expect(res.getStatus()).to.equal(401);
+    expect(res.getBody().success).to.equal(false);
+  });
+}

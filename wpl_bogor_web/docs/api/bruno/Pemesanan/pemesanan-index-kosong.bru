@@ -1,0 +1,21 @@
+meta {
+  name: Daftar pemesanan pengunjung baru masih kosong
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/pemesanan
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status 200 dan pengunjung baru belum memiliki pemesanan", function () {
+    expect(res.getStatus()).to.equal(200);
+    const body = res.getBody();
+    expect(body.success).to.equal(true);
+    expect(body.data).to.be.an("array").and.empty;
+    expect(body.meta.total).to.equal(0);
+  });
+}

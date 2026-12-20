@@ -1,9 +1,8 @@
 meta {
   name: Daftar pemesanan pengunjung
   type: http
-  seq: 1
+  seq: 4
 }
-
 
 get {
   url: {{baseUrl}}/pemesanan
@@ -12,5 +11,25 @@ get {
 }
 
 params:query {
-  ~status: menunggu_persetujuan
+  status: menunggu_persetujuan
+}
+
+tests {
+  test("status 200 dan filter status bekerja", function () {
+    expect(res.getStatus()).to.equal(200);
+    const body = res.getBody();
+    expect(body.success).to.equal(true);
+    expect(body.data).to.be.an("array").and.not.empty;
+    expect(body.meta.total).to.be.at.least(1);
+
+    body.data.forEach(function (pemesanan) {
+      expect(pemesanan.status).to.equal("menunggu_persetujuan");
+    });
+  });
+
+  test("pemesanan yang baru dibuat muncul di daftar", function () {
+    const daftar = res.getBody().data;
+    const id = Number(bru.getEnvVar("pemesananId"));
+    expect(daftar.some(function (pemesanan) { return pemesanan.id === id; })).to.equal(true);
+  });
 }

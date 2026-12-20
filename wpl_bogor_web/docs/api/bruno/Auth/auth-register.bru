@@ -4,7 +4,6 @@ meta {
   seq: 1
 }
 
-
 post {
   url: {{baseUrl}}/auth/register
   body: json
@@ -17,10 +16,24 @@ headers {
 
 body:json {
   {
-  "nama": "Nama Pengunjung Contoh",
-  "email": "pengunjung@example.test",
-  "nomor_telepon": "081200000000",
-  "password": "kata-sandi-contoh",
-  "password_confirmation": "kata-sandi-contoh"
+    "nama": "{{testNama}}",
+    "email": "{{testEmail}}",
+    "nomor_telepon": "081200000000",
+    "password": "{{testPassword}}",
+    "password_confirmation": "{{testPassword}}"
+  }
 }
+
+tests {
+  test("status 201 dan response sukses", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().success).to.equal(true);
+  });
+
+  test("registrasi mengembalikan user pengunjung dan token", function () {
+    const data = res.getBody().data;
+    expect(data.user.email).to.equal(bru.getEnvVar("testEmail"));
+    expect(data.user.role).to.equal("pengunjung");
+    expect(data.token).to.be.a("string").and.not.empty;
+  });
 }

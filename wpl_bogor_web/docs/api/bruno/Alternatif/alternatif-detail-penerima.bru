@@ -1,0 +1,41 @@
+meta {
+  name: Detail pemesanan dan daftar alternatif jadwal
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/pemesanan/{{pemesananAltTerima}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenYoga}}
+}
+
+script:post-response {
+  const data = res.getBody().data;
+  const ditawarkan = (data.alternatif_jadwal || []).find(function (alternatif) {
+    return alternatif.status === "ditawarkan";
+  });
+
+  if (ditawarkan) {
+    bru.setEnvVar("alternatifId", ditawarkan.id);
+    bru.setEnvVar("alternatifTanggal", ditawarkan.tanggal);
+  }
+}
+
+tests {
+  test("status 200 dan alternatif jadwal ditawarkan", function () {
+    expect(res.getStatus()).to.equal(200);
+    const body = res.getBody();
+    expect(body.success).to.equal(true);
+    expect(body.data.id).to.equal(Number(bru.getEnvVar("pemesananAltTerima")));
+    expect(body.data.status).to.equal("menunggu_konfirmasi_alternatif");
+    expect(body.data.alternatif_jadwal).to.be.an("array").and.not.empty;
+    expect(body.data.alternatif_jadwal.some(function (alternatif) {
+      return alternatif.status === "ditawarkan";
+    })).to.equal(true);
+  });
+}

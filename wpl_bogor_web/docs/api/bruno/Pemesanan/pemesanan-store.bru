@@ -4,7 +4,6 @@ meta {
   seq: 2
 }
 
-
 post {
   url: {{baseUrl}}/pemesanan
   body: json
@@ -17,18 +16,61 @@ headers {
 
 body:json {
   {
-  "nama_kelompok": "Sekolah Contoh",
-  "jenis_kelompok": "Sekolah",
-  "tanggal_kunjungan": "2099-01-01",
-  "jumlah_anak": 20,
-  "jumlah_dewasa": 5,
-  "jumlah_snack": 20,
-  "catatan": "Contoh catatan kunjungan.",
-  "fasilitas": [
-    {
-      "fasilitas_id": 1,
-      "tarif_fasilitas_id": 1
-    }
-  ]
+    "nama_kelompok": "Sekolah Uji Otomatis",
+    "jenis_kelompok": "Sekolah",
+    "tanggal_kunjungan": "2099-01-01",
+    "jumlah_anak": 2,
+    "jumlah_dewasa": 1,
+    "jumlah_snack": 2,
+    "catatan": "Dibuat oleh pengujian Bruno.",
+    "fasilitas": [
+      {
+        "fasilitas_id": {{fasilitasId}},
+        "tarif_fasilitas_id": {{tarifFasilitasId}}
+      },
+      {
+        "fasilitas_id": {{fasilitasGratisId}}
+      }
+    ]
+  }
 }
+
+script:post-response {
+  bru.setEnvVar("pemesananId", res.getBody().data.id);
+}
+
+tests {
+  test("status 201 dan pemesanan berstatus menunggu persetujuan", function () {
+    expect(res.getStatus()).to.equal(201);
+    const body = res.getBody();
+    expect(body.success).to.equal(true);
+    expect(body.data.status).to.equal("menunggu_persetujuan");
+    expect(body.data.status_pembayaran).to.equal("belum_dibayar");
+    expect(body.data.kode_pemesanan).to.be.a("string").and.not.empty;
+  });
+
+  test("peserta, snack, dan rincian fasilitas sesuai", function () {
+    const data = res.getBody().data;
+    const hargaSnack = Number(bru.getEnvVar("hargaSnack"));
+
+    expect(data.jumlah_peserta).to.equal(3);
+    expect(data.jumlah_snack).to.equal(2);
+    expect(data.harga_snack).to.equal(hargaSnack);
+    expect(data.subtotal_snack).to.equal(2 * hargaSnack);
+    expect(data.fasilitas).to.be.an("array").with.lengthOf(2);
+
+    const berbayar = data.fasilitas.find(function (item) {
+      return item.harga_satuan > 0;
+    });
+    const gratis = data.fasilitas.find(function (item) {
+      return item.harga_satuan === 0;
+    });
+
+    expect(berbayar).to.not.equal(undefined);
+    expect(gratis).to.not.equal(undefined);
+    expect(berbayar.subtotal).to.equal(berbayar.harga_satuan * data.jumlah_peserta);
+    expect(gratis.subtotal).to.equal(0);
+    expect(data.total_harga).to.equal(berbayar.subtotal + data.subtotal_snack);
+    expect(data.riwayat).to.be.an("array").and.not.empty;
+  });
 }

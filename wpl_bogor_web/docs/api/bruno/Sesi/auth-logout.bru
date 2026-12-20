@@ -1,0 +1,24 @@
+meta {
+  name: Logout pengunjung
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auth/logout
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenLarasati}}
+}
+
+tests {
+  test("status 200 dan logout berhasil", function () {
+    expect(res.getStatus()).to.equal(200);
+    const body = res.getBody();
+    expect(body.success).to.equal(true);
+    expect(body.message).to.equal("Logout berhasil.");
+  });
+}

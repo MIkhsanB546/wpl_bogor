@@ -1,0 +1,37 @@
+meta {
+  name: Terima salah satu alternatif jadwal
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/pemesanan/{{pemesananAltTerima}}/alternatif/{{alternatifId}}/terima
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenYoga}}
+}
+
+tests {
+  test("status 200 dan tanggal kunjungan mengikuti alternatif yang dipilih", function () {
+    expect(res.getStatus()).to.equal(200);
+    const body = res.getBody();
+    expect(body.success).to.equal(true);
+    expect(body.message).to.include("Alternatif jadwal diterima");
+    expect(body.data.status).to.equal("menunggu_persetujuan");
+    expect(body.data.tanggal_kunjungan).to.equal(bru.getEnvVar("alternatifTanggal"));
+
+    const dipilih = body.data.alternatif_jadwal.find(function (alternatif) {
+      return alternatif.id === Number(bru.getEnvVar("alternatifId"));
+    });
+    expect(dipilih).to.not.equal(undefined);
+    expect(dipilih.status).to.equal("diterima");
+    body.data.alternatif_jadwal.forEach(function (alternatif) {
+      if (alternatif.id !== Number(bru.getEnvVar("alternatifId"))) {
+        expect(alternatif.status).to.equal("ditolak");
+      }
+    });
+  });
+}

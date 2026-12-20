@@ -4,9 +4,55 @@ meta {
   seq: 1
 }
 
-
 get {
   url: {{baseUrl}}/fasilitas
   body: none
   auth: none
+}
+
+script:post-response {
+  const daftar = res.getBody().data;
+  const berbayar = daftar.find(function (fasilitas) {
+    return fasilitas.tarif.length > 0;
+  });
+  const gratis = daftar.find(function (fasilitas) {
+    return fasilitas.tarif.length === 0;
+  });
+
+  if (berbayar) {
+    bru.setEnvVar("fasilitasId", berbayar.id);
+    bru.setEnvVar("tarifFasilitasId", berbayar.tarif[0].id);
+  }
+  if (gratis) {
+    bru.setEnvVar("fasilitasGratisId", gratis.id);
+  }
+}
+
+tests {
+  test("status 200 dan daftar fasilitas tidak kosong", function () {
+    expect(res.getStatus()).to.equal(200);
+    const body = res.getBody();
+    expect(body.success).to.equal(true);
+    expect(body.data).to.be.an("array").and.not.empty;
+  });
+
+  test("setiap fasilitas memiliki struktur dan tarif yang lengkap", function () {
+    const daftar = res.getBody().data;
+    daftar.forEach(function (fasilitas) {
+      expect(fasilitas).to.have.property("id");
+      expect(fasilitas.nama).to.be.a("string").and.not.empty;
+      expect(fasilitas.harga_mulai).to.be.a("number");
+      expect(fasilitas.tarif).to.be.an("array");
+      fasilitas.tarif.forEach(function (tarif) {
+        expect(tarif).to.have.property("id");
+        expect(tarif.harga).to.be.a("number");
+      });
+    });
+  });
+
+  test("tersedia fasilitas berbayar dan fasilitas tanpa tarif", function () {
+    const daftar = res.getBody().data;
+    expect(daftar.some(function (f) { return f.tarif.length > 0; })).to.equal(true);
+    expect(daftar.some(function (f) { return f.tarif.length === 0; })).to.equal(true);
+  });
 }

@@ -1,14 +1,33 @@
 vars {
-  @description('''Base URL API WPL Bogor versi 1''')
   baseUrl: http://localhost:8000/api/v1
-
-  @description('''ID pemesanan milik pengguna untuk request detail, batal, dan alternatif.''')
-  pemesanan: 1
-
-  @description('''ID alternatif jadwal yang akan diterima.''')
-  alternatif: 1
+  testEmail: pengunjung.uji@example.test
+  testNama: Pengunjung Uji
+  testNamaBaru: Pengunjung Uji Diperbarui
+  testPassword: kata-sandi-contoh
+  testPasswordBaru: kata-sandi-baru-contoh
+  seedEmailTerima: yoga.prasetyo@example.com
+  seedEmailTolak: larasati.wibowo@example.com
+  seedPassword: password
+  @number
+  fasilitasId: 1
+  @number
+  tarifFasilitasId: 1
+  @number
+  fasilitasGratisId: 2
+  @number
+  hargaSnack: 0
+  @number
+  pemesananId: 25
+  @number
+  pemesananAltTerima: 16
+  @number
+  pemesananAltTolak: 17
+  @number
+  alternatifId: 3
+  alternatifTanggal: 2027-01-04
 }
-
 vars:secret [
-  token
+  token,
+  tokenYoga,
+  tokenLarasati
 ]

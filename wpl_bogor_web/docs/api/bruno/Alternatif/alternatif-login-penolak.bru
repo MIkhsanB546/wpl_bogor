@@ -1,0 +1,36 @@
+meta {
+  name: Login pengunjung dengan alternatif jadwal (penolak)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "{{seedEmailTolak}}",
+    "password": "{{seedPassword}}"
+  }
+}
+
+script:post-response {
+  bru.setEnvVar("tokenLarasati", res.getBody().data.token);
+}
+
+tests {
+  test("status 200 dan token penolak alternatif tersimpan", function () {
+    expect(res.getStatus()).to.equal(200);
+    const body = res.getBody();
+    expect(body.success).to.equal(true);
+    expect(body.data.user.email).to.equal(bru.getEnvVar("seedEmailTolak"));
+    expect(body.data.token).to.be.a("string").and.not.empty;
+  });
+}

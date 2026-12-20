@@ -4,7 +4,6 @@ meta {
   seq: 2
 }
 
-
 put {
   url: {{baseUrl}}/profil
   body: json
@@ -17,14 +16,20 @@ headers {
 
 body:json {
   {
-  "nama": "Nama Pengunjung Contoh",
-  "email": "pengunjung-baru@example.test",
-  "nomor_telepon": "081200000000",
-  "current_password": "kata-sandi-contoh"
-}
+    "nama": "{{testNamaBaru}}",
+    "email": "{{testEmail}}",
+    "nomor_telepon": "081299990000",
+    "current_password": "{{testPassword}}"
+  }
 }
 
-docs {
-  `current_password` wajib diisi dengan kata sandi akun saat ini hanya jika
-  alamat email diubah. Bila email tetap, field tersebut boleh dihilangkan.
+tests {
+  test("status 200 dan data profil diperbarui", function () {
+    expect(res.getStatus()).to.equal(200);
+    const body = res.getBody();
+    expect(body.success).to.equal(true);
+    expect(body.data.nama).to.equal(bru.getEnvVar("testNamaBaru"));
+    expect(body.data.email).to.equal(bru.getEnvVar("testEmail"));
+    expect(body.data.nomor_telepon).to.equal("081299990000");
+  });
 }

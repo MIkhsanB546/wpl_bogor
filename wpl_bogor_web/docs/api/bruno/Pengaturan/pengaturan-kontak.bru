@@ -4,9 +4,25 @@ meta {
   seq: 1
 }
 
-
 get {
   url: {{baseUrl}}/pengaturan/kontak
   body: none
   auth: none
+}
+
+script:post-response {
+  bru.setEnvVar("hargaSnack", res.getBody().data.harga_snack);
+}
+
+tests {
+  test("status 200 dan response sukses", function () {
+    expect(res.getStatus()).to.equal(200);
+    const body = res.getBody();
+    expect(body.success).to.equal(true);
+    expect(body.data).to.have.property("whatsapp");
+    expect(body.data).to.have.property("email");
+    expect(body.data).to.have.property("instagram");
+    expect(body.data.harga_snack).to.be.a("number");
+    expect(body.data.harga_snack).to.be.at.least(0);
+  });
 }

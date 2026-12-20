@@ -1,0 +1,40 @@
+meta {
+  name: Validasi tanggal kunjungan tidak boleh masa lalu
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/pemesanan
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "nama_kelompok": "Sekolah Uji Otomatis",
+    "jenis_kelompok": "Sekolah",
+    "tanggal_kunjungan": "2020-01-01",
+    "jumlah_anak": 1,
+    "jumlah_dewasa": 0,
+    "fasilitas": [
+      {
+        "fasilitas_id": {{fasilitasId}},
+        "tarif_fasilitas_id": {{tarifFasilitasId}}
+      }
+    ]
+  }
+}
+
+tests {
+  test("status 422 dan pesan kesalahan tanggal kunjungan", function () {
+    expect(res.getStatus()).to.equal(422);
+    const body = res.getBody();
+    expect(body.success).to.equal(false);
+    expect(body.errors).to.have.property("tanggal_kunjungan");
+  });
+}
